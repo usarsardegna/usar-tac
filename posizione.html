@@ -60,6 +60,7 @@ h1{font-size:21px;margin:4px 0 4px}
 .onoff .go.pulse{animation:pulse 1.2s infinite;border-color:#fff}
 .ritmo{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:#0b1322;border:1px solid var(--line)}
 .onoff a:active{transform:scale(.98)}
+.onoff a.spento{opacity:.35;filter:grayscale(.6)}
 details.setup>summary{cursor:pointer;font-weight:800;font-size:15px;list-style:none}
 details.setup>summary::before{content:'▸ ';color:var(--mute)} details.setup[open]>summary::before{content:'▾ '}
 label{display:block;font-size:13px;color:var(--mute);margin:2px 0 6px}
@@ -114,14 +115,12 @@ footer{text-align:center;font-size:11.5px;color:var(--mute);padding:14px 10px ca
         <p class="note" style="margin-top:10px">Si apre Traccar: premi <b>OK</b>, poi <b>◁ Indietro</b>. Poi fai il passo <b>2</b>.</p>
       </div>
 
-      <div class="card"><div class="sh"><span class="n">2</span>Accendi o spegni</div>
+      <div class="card" id="c2"><div class="sh"><span class="n">2</span><span id="c2t">Accendi o spegni</span></div>
         <div class="onoff">
           <a class="go" id="bStart" href="#" onclick="flag('on')">▶ ATTIVA<small>invio la posizione</small></a>
           <a class="st" id="bStop" href="#" onclick="stopMe()">■ DISATTIVA<small>smetto di inviare</small></a>
         </div>
-        <p class="note" style="margin-top:10px">Si apre Traccar un attimo: <b>premi ◁ Indietro</b> per tornare qui. <b>Dopo ogni cambio di ritmo premi sempre ▶ ATTIVA.</b></p>
-      </div>
-        <p class="note" style="margin-top:10px">Si apre Traccar ed esegue il comando: <b>premi ◁ Indietro</b> per tornare qui. Dopo qualche secondo il pallino diventa <b>verde</b> (attiva) o <b>grigio</b> (disattivata).</p>
+        <p class="note" style="margin-top:10px" id="c2n">Si apre Traccar un attimo: <b>premi ◁ Indietro</b> per tornare qui. <b>Dopo ogni cambio di ritmo premi sempre ▶ ATTIVA.</b></p>
       </div>
 
       <details class="card setup" id="setup"><summary>Prima volta su questo telefono</summary>
@@ -129,8 +128,8 @@ footer{text-align:center;font-size:11.5px;color:var(--mute);padding:14px 10px ca
           <a class="btn" id="bPlay" href="https://play.google.com/store/apps/details?id=org.traccar.client" target="_blank" rel="noopener">Google Play</a>
           <a class="btn" id="bStore" href="https://apps.apple.com/app/traccar-client/id843156974" target="_blank" rel="noopener">App Store</a></div></div>
         <div class="step"><span class="n">2</span><div><p class="h">Configura con un tocco</p><p>Si apre Traccar e chiede di applicare la configurazione: premi <b>OK</b>, poi <b>◁ Indietro</b> per tornare qui. Il server del team e il tuo codice si impostano da soli.</p>
-          <a class="btn pri" id="bCfg" href="#" onclick="st.set('cfg','1')">⚙️ Configura Traccar</a></div></div>
-        <div class="step"><span class="n">3</span><div><p class="h">Permessi (importante)</p><p>Posizione: <b>Consenti sempre</b>.<br>Batteria: <b>nessuna restrizione</b> per Traccar, altrimenti il telefono la spegne in tasca.</p></div></div>
+          <a class="btn pri" id="bCfg" href="#" onclick="st.set('cfg','1');st.set('cfgv',CFG_VER);st.set('need','1')">⚙️ Configura Traccar</a></div></div>
+        <div class="step"><span class="n">3</span><div><p class="h">Permessi (importante: senza, a schermo spento si ferma)</p><p>Impostazioni del telefono → <b>App</b> → <b>Traccar Client</b>:<br>· <b>Autorizzazioni → Posizione → Consenti sempre</b> e <b>Usa posizione precisa</b> acceso<br>· <b>Batteria → Senza restrizioni</b><br><b>Samsung</b>: anche Impostazioni → <b>Assistenza dispositivo e batteria → Batteria → Limiti utilizzo in background</b>: Traccar <b>non</b> deve essere tra le "App in sospensione" (meglio aggiungerlo a "App mai in sospensione").<br><b>Xiaomi / Huawei / Oppo</b>: attiva anche "Avvio automatico" per Traccar.</p></div></div>
         <div class="step"><span class="n">4</span><div><p class="h">Prova</p><p>Torna qui e premi <b>▶ ATTIVA</b>: la prima volta Traccar chiede il permesso di usare la posizione. Quando il pallino è verde, è tutto pronto. Poi premi <b>■ DISATTIVA</b>.</p>
           <a class="btn" id="bOpen" href="#">Apri Traccar</a></div></div>
       </details>
@@ -158,10 +157,15 @@ function changeCode(){ $('code').value=st.get('code'); st.del('code'); show(); }
 // RITMI DEFINITIVI (uguali per tutte le app): intervento 30 s · campo 120 s (predefinito) · risparmio 300 s
 const MODI={int:{interval:'30',nome:'🔴 IN INTERVENTO · ogni 30 s'},campo:{interval:'120',nome:'🏕️ AL CAMPO · ogni 2 min'},risp:{interval:'300',nome:'🔋 RISPARMIO · ogni 5 min'}};
 function mode(){ const m=st.get('mode'); return MODI[m]?m:'campo'; }
-function cfgLink(c,m){ const o=MODI[m]||MODI.campo, P=new URLSearchParams({url:SERVER+'/t/'+KT,id:c,interval:o.interval,accuracy:'highest',distance:'0'}).toString();
+// CFG_VER: se cambia, chi ha già configurato Traccar viene invitato una volta a ritoccare il ritmo
+const CFG_VER='2';
+// stop_detection=false: invia anche da FERMO (altrimenti Traccar "dorme" se il telefono è appoggiato) · wakelock: non si addormenta a schermo spento
+// heartbeat = stesso ritmo anche da fermo · buffer: senza rete conserva le posizioni e le manda quando torna
+function cfgLink(c,m){ const o=MODI[m]||MODI.campo, P=new URLSearchParams({url:SERVER+'/t/'+KT,id:c,interval:o.interval,accuracy:'highest',distance:'0',heartbeat:o.interval,stop_detection:'false',wakelock:'true',buffer:'true'}).toString();
   return isIOS?'org.traccar.client://config?'+P:`intent://config?${P}#Intent;scheme=org.traccar.client;package=org.traccar.client;S.browser_fallback_url=${encodeURIComponent(play)};end`; }
-function setMode(m){ st.set('mode',m); st.set('cfg','1'); st.set('need','1'); show(); }   // dopo il cambio di ritmo Traccar si ferma: serve ▶ ATTIVA
+function setMode(m){ st.set('mode',m); st.set('cfg','1'); st.set('cfgv',CFG_VER); st.set('need','1'); show(); }   // dopo il cambio di ritmo Traccar si ferma: serve ▶ ATTIVA
 function soglia(){ return Math.max(150000, (+MODI[mode()].interval)*2500); }   // "Posizione ferma" dopo 2,5 intervalli (minimo 2,5 min)
+function ACT(a){ return isIOS?'org.traccar.client://action/'+a:`intent://action/${a}#Intent;scheme=org.traccar.client;package=org.traccar.client;S.browser_fallback_url=${encodeURIComponent(play)};end`; }
 function show(){
   if(!KT){ $('noKey').classList.remove('hide'); return; }
   $('app').classList.remove('hide'); const c=st.get('code');
@@ -173,7 +177,7 @@ function show(){
   $('ritmo').innerHTML='Ritmo attivo: <b>'+MODI[mode()].nome+'</b>';
   $('bOpen').href=isIOS?'org.traccar.client://':`intent://#Intent;scheme=org.traccar.client;package=org.traccar.client;S.browser_fallback_url=${encodeURIComponent(play)};end`;
   $('manUrl').textContent=url;
-  const act=a=>isIOS?'org.traccar.client://action/'+a:`intent://action/${a}#Intent;scheme=org.traccar.client;package=org.traccar.client;S.browser_fallback_url=${encodeURIComponent(play)};end`;
+  const act=ACT;
   $('bStart').href=act('start'); $('bStop').href=act('stop'); $('todo').href=act('start');
   $('setup').open=!st.get('cfg');
   if(isIOS) $('bPlay').classList.add('hide'); if(isAnd) $('bStore').classList.add('hide');
@@ -186,19 +190,25 @@ function flag(v){ st.set('want',v); st.set('wantT',String(Date.now())); if(v==='
 async function off(){ const c=st.get('code'); if(!c||!KT) return; try{ await fetch(`${SERVER}/off/${KT}/${encodeURIComponent(c)}`,{method:'POST'}); }catch(e){} }
 function stopMe(){ st.del('need'); flag('off'); off(); }
 // riquadro di stato: dice SEMPRE cosa fare, con il pulsante ▶ ATTIVA lì sotto (niente da cercare nella pagina)
-function stato(cls,tit,sub,todo,pulse,aiuto,calmo){ $('stCard').className='card stcard '+(cls||''); $('dot').className='dot'+(cls==='ok'?' on':cls?' old':'');
-  $('stT').textContent=tit; $('stS').textContent=sub||''; const t=$('todo'); t.innerHTML=todo||''; t.classList.toggle('on',!!todo); t.classList.toggle('calmo',!!calmo);
-  $('aiuto').textContent=aiuto||''; $('bStart').classList.toggle('pulse',!!pulse); }
+function stato(cls,tit,sub,todo,pulse,aiuto,calmo,href){ $('stCard').className='card stcard '+(cls||''); $('dot').className='dot'+(cls==='ok'?' on':cls?' old':'');
+  $('stT').textContent=tit; $('stS').textContent=sub||''; const t=$('todo'); t.innerHTML=todo||''; t.classList.toggle('on',!!todo); t.classList.toggle('calmo',!!calmo); t.href=href||ACT('start'); t.onclick=href?(()=>{ setTimeout(()=>setMode(mode()),0); }):(()=>flag('on'));   // dopo il clic: il link si apre prima, poi si aggiorna la pagina
+  $('aiuto').textContent=aiuto||''; $('bStart').classList.toggle('pulse',!!pulse);
+  // passo 2: se l'invio è già attivo non deve sembrare un'altra cosa da fare
+  const on=cls==='ok'||cls==='wait';
+  $('c2t').textContent=on?'Già acceso ✓ · a fine servizio spegni':'Accendi o spegni';
+  $('bStart').classList.toggle('spento',on); $('bStart').querySelector('small').textContent=on?'già attivo':'invio la posizione';
+  $('c2n').innerHTML=on?'Ora non devi fare niente: metti il telefono in tasca. A fine servizio premi <b>■ DISATTIVA</b>, poi <b>◁ Indietro</b>.':'Si apre Traccar un attimo: <b>premi ◁ Indietro</b> per tornare qui. <b>Dopo ogni cambio di ritmo premi sempre ▶ ATTIVA.</b>'; }
 async function poll(){ clearTimeout(pt); const c=st.get('code'); if(!c||!KT||document.hidden) return;
   const w=st.get('want'), need=st.get('need')==='1', dopoOn=w==='on'&&Date.now()-(+st.get('wantT')||0)<180000;
   let rapido=false;
   try{ const r=await fetch(`${SERVER}/me/${KT}/${encodeURIComponent(c)}`,{cache:'no-store'}); const j=await r.json(); if(!j.ok) throw new Error(j.err||'errore');
     const p=j.pos, R=MODI[mode()].nome, fresca=p&&(j.ora-p.ts)<soglia();
     const BTN='▶ TOCCA QUI PER ATTIVARE<small>poi premi ◁ Indietro per tornare qui</small>';
-    if(need) stato('warn','Ritmo cambiato: manca un passo',R,BTN,true);
-    else if(fresca) stato('ok','INVIO ATTIVO ✓',`${R} · ultima ${ago(j.ora-p.ts)} fa${p.acc?' · ±'+Math.round(p.acc)+' m':''}${p.batt!=null?' · batteria '+Math.round(p.batt)+'%':''}`);
+    if(st.get('cfg')&&st.get('cfgv')!==CFG_VER) stato('warn','🔧 Aggiornamento da fare (una volta sola)',R,'▶ TOCCA QUI PER AGGIORNARE<small>Traccar chiede: premi OK, poi ◁ Indietro</small>',false,'Serve perché la posizione parta anche a telefono fermo e a schermo spento. Dopo, il riquadro ti chiede ▶ ATTIVA.',false,cfgLink(c,mode()));
+    else if(need) stato('warn','Ritmo cambiato: manca un passo',R,BTN,true);
+    else if(fresca) stato('ok','INVIO ATTIVO ✓ · non devi fare niente',`${R} · ultima ${ago(j.ora-p.ts)} fa${p.acc?' · ±'+Math.round(p.acc)+' m':''}${p.batt!=null?' · batteria '+Math.round(p.batt)+'%':''}`);
     else if(dopoOn){ rapido=true; stato('wait','Sto aspettando la prima posizione…',R+' · può volerci fino a un minuto','',false); }
-    else if(p) stato('warn','⚠ TRACCAR SI È FERMATO',`ultima posizione ${ago(j.ora-p.ts)} fa · ${R}`,BTN,true,'Se dopo 1 minuto è ancora rosso: apri Traccar e accendi "Tracciamento continuo"; controlla posizione "Consenti sempre" e batteria "senza restrizioni".');
+    else if(p) stato('warn','⚠ TRACCAR SI È FERMATO',`ultima posizione ${ago(j.ora-p.ts)} fa · ${R}`,BTN,true,'Se succede spesso a schermo spento: Impostazioni → App → Traccar Client → Batteria → "Senza restrizioni" e Posizione → "Consenti sempre" (vedi "Prima volta", punto 3).');
     else if(w==='on') stato('warn','⚠ NESSUNA POSIZIONE RICEVUTA',R,BTN,true,'Se dopo 1 minuto è ancora rosso: apri Traccar e accendi "Tracciamento continuo"; controlla i permessi (vedi "Prima volta").');
     else if(st.get('cfg')) stato('','Posizione SPENTA',R,'▶ ATTIVA LA POSIZIONE<small>ritmo: '+R+' · per cambiarlo usa il passo 1</small>',false,'',true);
     else stato('','Posizione SPENTA','Prima volta su questo telefono? Apri "Prima volta su questo telefono" in fondo alla pagina.');
