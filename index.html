@@ -242,6 +242,11 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 #opTip{position:fixed;z-index:60;pointer-events:none;background:#0b1220f2;border:1px solid #2563eb;border-radius:10px;padding:6px;display:flex;gap:8px;align-items:center;max-width:260px}
 #opTip img,#opTip .ini{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#2563eb;display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
 #opTip b{display:block;font-size:12.5px}#opTip span{font-size:10.5px;color:var(--mute)}
+.oplegend{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:#0a101c}
+.oplegend summary{cursor:pointer;list-style:none;padding:6px 9px;font-size:11.5px;font-weight:800;color:#93c5fd;display:flex;align-items:center;gap:6px}
+.oplegend summary::-webkit-details-marker{display:none}.oplegend summary::after{content:'▾';margin-left:auto;color:var(--mute)}.oplegend[open] summary::after{content:'▴'}
+.oplegend .lg{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding:2px 10px 9px;font-size:11px;color:var(--mute);line-height:1.35;align-items:start}
+.oplegend .lg b{color:var(--text)}.oplegend .k{font-weight:800;white-space:nowrap;text-align:center;min-width:54px;padding:1px 5px;border-radius:5px;background:#111a2b;border:1px solid var(--line);color:var(--text)}
 .oprow{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#0a101c;border:1px solid var(--line);border-radius:8px}
 .oprow .av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#2563eb;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0;border:2px solid #fff3}
 .oprow .t{flex:1;min-width:0}.oprow .t div{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oprow .t small{font-size:10.5px;color:var(--mute)}
@@ -554,6 +559,17 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
           <button class="btn sm" onclick="openRoster()"><i data-lucide="contact"></i>Elenco operatori</button>
         </div>
         <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:8px"><span class="hint" style="margin-right:2px">Mostra su pianta e 3D:</span><span id="opLabBtns" style="display:contents"></span></div>
+        <details class="oplegend" id="opLegend" ontoggle="try{localStorage.setItem(LS_KEY+'_leg',this.open?'1':'0')}catch(e){}"><summary>ⓘ Legenda: cosa vuol dire</summary>
+          <div class="lg">
+            <span class="k">⏱ 12 min</span><span><b>Tempo in area</b>. Si ferma con ⟶ (uscita) o da solo se resta fuori dal perimetro più di 5 min</span>
+            <span class="k" style="color:#ff8a80;border-color:#dc2626">⏱ 45 min</span><span><b>Rosso</b> = oltre l'avviso (sotto, es. 40 min): <b>dare il cambio</b></span>
+            <span class="k" style="color:#fbbf24;border-color:#b45309">⏸ pausa</span><span><b>Fuori dal perimetro</b> da più di 5 min (GPS): cronometro fermo, riparte quando rientra</span>
+            <span class="k" style="color:#4ade80">📶 LIVE</span><span>Posizione <b>in tempo reale</b>: 📶 telefono · 📡 nodo Meshtastic · 📻 radio</span>
+            <span class="k">ult. 6 min</span><span><b>Segnale fermo</b>: ultima posizione ricevuta 6 min fa</span>
+            <span class="k" style="color:#93c5fd">✋ a mano</span><span>Posizione messa a mano sulla pianta</span>
+            <span class="k">⊕ &nbsp; ⟶</span><span>⊕ <b>mostra</b> sulla pianta · ⟶ <b>registra l'uscita</b> dall'area</span>
+            <span class="k" style="border-style:dashed">- - -</span><span>Riquadro tratteggiato: <b>trasmette ma non è in area</b> → "In area" per farlo entrare</span>
+          </div></details>
         <div class="mlist" id="opList"></div>
         <div class="row" style="margin-top:8px;gap:8px"><span class="hint" style="flex:1">Avviso tempo in area dopo</span><input class="inp mono" id="opLimit" type="number" min="5" max="240" style="width:74px;height:32px" onchange="setOpLimit(this.value)"><span class="hint">min</span></div>
       </div>
@@ -615,7 +631,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.3.4</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.4</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -699,7 +715,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.3.4</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.4</p>
     </div>
   </div>
 </div>
@@ -750,7 +766,7 @@ const TOOLS = [
 ];
 const SHORT = {select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.3.4 · 29/11/2026'; const APP_V='v4.3.4';
+const APP_VER = '4.4 · 29/11/2026'; const APP_V='v4.4';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -1539,7 +1555,7 @@ function drawPlan(g,W,H,V,opt={}){
     const R0=15; g.save(); g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=7; g.beginPath(); g.arc(x,y,R0+3,0,7); g.fillStyle='#fff'; g.fill(); g.restore();
     g.save(); g.beginPath(); g.arc(x,y,R0,0,7); g.clip();
     if(opLab.foto&&img&&img.complete&&img.naturalWidth) g.drawImage(img,x-R0,y-R0,R0*2,R0*2); else { g.fillStyle='#2563eb'; g.fillRect(x-R0,y-R0,R0*2,R0*2); g.fillStyle='#fff'; g.font='800 12px Inter,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(initials(o.nome),x,y+1); }
-    g.restore(); g.beginPath(); g.arc(x,y,R0+3,0,7); g.lineWidth=3; g.strokeStyle=ui.movingOp===o.opId?'#f59e0b':(opOver(o)?'#dc2626':(lv?(lv.stale?'#9ca3af':'#16a34a'):'#2563eb')); g.stroke();
+    g.restore(); g.beginPath(); g.arc(x,y,R0+3,0,7); g.lineWidth=3; g.strokeStyle=ui.movingOp===o.opId?'#f59e0b':(o.paused?'#f59e0b':opOver(o)?'#dc2626':(lv?(lv.stale?'#9ca3af':'#16a34a'):'#2563eb')); g.stroke();
     if(lv){ const tx=lv.stale?liveAgeTxt(lv.age):'LIVE'; g.font='800 9px Inter,sans-serif'; const tw=g.measureText(tx).width+16; g.fillStyle=lv.stale?'#6b7280':'#16a34a'; g.beginPath(); g.roundRect?g.roundRect(x-tw/2,y-R0-17,tw,13,6):g.rect(x-tw/2,y-R0-17,tw,13); g.fill(); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(srcIcon(o.src)+' '+tx,x,y-R0-10); }
     if(V.s>3) opLines(o).forEach((t0,k)=>{ const lab=t0.length>26?t0.slice(0,25)+'…':t0; g.font=(k?'600 9.5px':'700 10.5px')+' Inter,sans-serif'; const w=g.measureText(lab).width+10, yy=y+R0+6+k*17; g.fillStyle=k?'#1e3a8a':'#2563eb'; g.beginPath(); g.roundRect?g.roundRect(x-w/2,yy,w,16,5):g.rect(x-w/2,yy,w,16); g.fill(); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(lab,x,yy+8); }); g.globalAlpha=1; });
   // anteprime strumenti
@@ -2170,7 +2186,7 @@ function openReport(){
     <div class="pg"><h2>Vista 3D</h2>${img3?`<img src="${img3}" style="max-height:110mm;object-fit:contain">`:''}
     <h2>Settori per piano (A–D orari dal lato 1, E centro)</h2><table><tr><th>Piano</th>${QUADS.map(q=>`<th>${q}</th>`).join('')}</tr>${secRows}</table>
     <h2>Marcature</h2><table><tr><th>ID</th><th>Tipo</th><th>Piano</th><th>Coordinate</th><th>Nota</th><th>Ora</th></tr>${mRows}</table>
-    ${(S.opLog||[]).length?`<h2>Registro uscite dall'area</h2><table><tr><th>Nome</th><th>Squadra</th><th>Entrato</th><th>Uscito</th><th>Minuti</th></tr>${S.opLog.map(l=>`<tr><td>${esc(l.nome)}</td><td>${esc(l.squadra)}</td><td>${new Date(l.tIn).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td><td>${new Date(l.tOut).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td><td>${Math.round((new Date(l.tOut)-new Date(l.tIn))/60000)}</td></tr>`).join('')}</table>`:''}
+    ${(S.opLog||[]).length?`<h2>Registro uscite dall'area</h2><table><tr><th>Nome</th><th>Squadra</th><th>Entrato</th><th>Uscito</th><th>Minuti</th></tr>${S.opLog.map(l=>`<tr><td>${esc(l.nome)}</td><td>${esc(l.squadra)}</td><td>${new Date(l.tIn).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td><td>${new Date(l.tOut).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}${l.auto?' <small>(auto GPS)</small>':''}</td><td>${Math.round((new Date(l.tOut)-new Date(l.tIn))/60000)}</td></tr>`).join('')}</table>${S.opLog.some(l=>l.auto)?'<p style="font-size:9pt;color:#555">(auto GPS) = uscita registrata da sola: operatore fuori dal perimetro da più di 5 minuti secondo la posizione in tempo reale.</p>':''}`:''}
     ${(S.ops||[]).length?`<h2>Operatori in area</h2><table><tr><th>Nome</th><th>Squadra</th><th>Ruolo</th><th>Piano</th><th>Entrato</th><th>Minuti</th></tr>${S.ops.map(o=>`<tr><td><b>${esc(o.nome)}</b></td><td>${esc(o.squadra||'')}</td><td>${esc(o.ruolo||'')}</td><td>${floorLong(o.floor)}</td><td>${new Date(o.tIn||o.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td><td>${minsIn(o)}</td></tr>`).join('')}</table>`:''}
     ${S.meta.note?`<h2>Note operative</h2><p style="font-size:10pt;white-space:pre-wrap">${esc(S.meta.note)}</p>`:''}
     <p style="font-size:8pt;color:#666;margin-top:14px">Generato con USAR-TAC v${APP_VER} · Ideata e realizzata da Alessio Corvino · Edifici © contributori OpenStreetMap · Iniziativa non ufficiale: non sostituisce la documentazione ufficiale CNVVF.</p></div>`;
@@ -2328,7 +2344,7 @@ function opPlace(id){ const r=rosterOf(id), p=window._opXZ; if(!r||!p) return; p
 function afterOps(){ renderOps(); build3D(); drawPlanLive(); save(); }
 function renderOps(){ renderOpLab(); const el=$('#opList'); if(!el) return; const ops=(S.ops||[]).slice().sort((a,b)=>b.floor-a.floor);
   $('#opCount').textContent=ops.length?ops.length+' in area':'';
-  el.innerHTML=ops.length?ops.map(o=>{ const r=rosterOf(o.opId)||o; const ov=opOver(o); return `<div class="oprow" style="${ov?'border-color:#dc2626;background:#2a0f0d':''}">${avatarHtml(r)}<div class="t"><div>${esc(o.nome)}</div><small>${esc(o.squadra||'')} · ${floorLabel(o.floor)} · <b style="color:${ov?'#ff8a80':'var(--text)'}">⏱ ${minsIn(o)} min</b>${liveBadge(o)}</small></div>
+  el.innerHTML=ops.length?ops.map(o=>{ const r=rosterOf(o.opId)||o; const ov=opOver(o), pz=!!o.paused; return `<div class="oprow" style="${pz?'border-color:#b45309;background:#221a08':ov?'border-color:#dc2626;background:#2a0f0d':''}">${avatarHtml(r)}<div class="t"><div>${esc(o.nome)}</div><small>${esc(o.squadra||'')} · ${floorLabel(o.floor)} · <b style="color:${pz?'#fbbf24':ov?'#ff8a80':'var(--text)'}">${pz?'⏸':'⏱'} ${minsIn(o)} min</b>${pz?` · <b style="color:#fbbf24">fuori da ${Math.max(1,Math.round((Date.now()-o.paused)/60000))} min · in pausa</b>`:''}${liveBadge(o)}</small></div>
     <button class="ib" title="Mostra" onclick="focusOp('${o.opId}')"><i data-lucide="crosshair"></i></button><button class="ib" title="Esce dall'area" onclick="opRemove('${o.opId}')"><i data-lucide="log-out"></i></button></div>`; }).join('')
     :`<div class="empty">Nessun operatore posizionato.<br>${roster.length?'Premi <b>Posiziona</b> e tocca la pianta o il 3D.':'Prima crea l\'<b>Elenco operatori</b> (una volta sola).'}</div>`;
   const A=LIVE.arr||[]; if(A.length) el.innerHTML+=`<div class="hint" style="margin:10px 0 4px">📶 <b>Trasmettono la posizione</b> ma non sono in area (${A.length})</div>`+A.map(a=>`<div class="oprow" style="border-style:dashed">${avatarHtml(rosterOf(a.opId)||a)}<div class="t"><div>${esc(a.nome)}</div><small>${srcIcon(a.src)} ${a._stale?'ultima posizione '+liveAgeTxt(a._age):'LIVE'} · ${Math.round(a._dist)} m dall'obiettivo</small></div><button class="btn sm" onclick="liveEnter('${a.opId}')"><i data-lucide="log-in"></i>In area</button></div>`).join('');
@@ -2338,10 +2354,19 @@ function opCard(id){ const o=S.ops.find(o=>o.opId===id); if(!o) return; const r=
     <div style="margin-top:10px;font-family:var(--mono);font-size:13px">${floorLong(o.floor)}<br><b style="color:${opOver(o)?'#ff8a80':'#5ee69a'}">in area da ${minsIn(o)} min</b> (entrato alle ${new Date(o.tIn||o.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})})<br>${lv?`<b style="color:${lv.stale?'#cbd5e1':'#5ee69a'}">${srcIcon(o.src)} ${lv.stale?'segnale perso · ultima posizione '+liveAgeTxt(lv.age):'posizione in tempo reale ('+srcName(o.src)+')'}</b>${lv.p&&lv.p.acc?' · ±'+Math.round(lv.p.acc)+' m':''}${lv.p&&lv.p.batt!=null?' · 🔋'+Math.round(lv.p.batt)+'%':''}`:`posizione inserita a mano alle ${new Date(o.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})} (${minsAgo(o.t)})${liveFor(r)?' · arriverà la prossima posizione in tempo reale':''}`}</div></div></div>`,
     `<button class="btn sm amb" onclick="opMove('${id}')"><i data-lucide="move"></i>Sposta</button><button class="btn sm" onclick="opRemove('${id}')"><i data-lucide="log-out"></i>Esce dall'area</button>`); }
 function opMove(id){ closeModal(); setTool('oper'); ui.movingOp=id; drawPlanLive(); toast('Tocca il nuovo punto (cambia piano prima, se serve)'); }
-function opRemove(id){ const o=S.ops.find(o=>o.opId===id); pushUndo(); if(o){ S.opLog=S.opLog||[]; S.opLog.push({nome:o.nome,squadra:o.squadra||'',tIn:o.tIn||o.t,tOut:new Date().toISOString()}); }
+function opRemove(id){ const o=S.ops.find(o=>o.opId===id); pushUndo(); if(o){ S.opLog=S.opLog||[]; if(!o.paused) S.opLog.push({nome:o.nome,squadra:o.squadra||'',tIn:o.segIn||o.tIn||o.t,tOut:new Date().toISOString()}); }
   S.ops=S.ops.filter(o=>o.opId!==id); closeModal(); afterOps(); toast((o?o.nome:'Operatore')+' uscito dall\'area'+(o?' dopo '+minsIn(o)+' min':'')); }
-function minsIn(o){ return Math.max(0,Math.round((Date.now()-new Date(o.tIn||o.t))/60000)); }
-function opOver(o){ return minsIn(o)>=(S.opLimit||40); }
+function minsIn(o){ const now=Date.now(); const ms=now-new Date(o.tIn||o.t)-(o.pauseMs||0)-(o.paused?now-o.paused:0); return Math.max(0,Math.round(ms/60000)); }
+// PAUSA AUTOMATICA: operatore con posizione in tempo reale fuori dal perimetro da più di 5 min → cronometro fermo e uscita nel registro;
+// quando rientra nel perimetro il cronometro riparte da dove era (tempo totale passato dentro).
+const OUT_PAUSE_MS=5*60000;
+function opAutoPause(){ const now=Date.now(); let ch=false;
+  (S.ops||[]).forEach(o=>{ const lv=opLive(o); if(!lv||lv.stale) return; const out=opOut(o);
+    if(out){ if(!o.outSince){ o.outSince=lv.p&&lv.p.ts?Math.min(now,lv.p.ts+LIVE.skew):now; }
+      if(!o.paused&&now-o.outSince>=OUT_PAUSE_MS){ o.paused=o.outSince; S.opLog=S.opLog||[]; S.opLog.push({nome:o.nome,squadra:o.squadra||'',tIn:o.segIn||o.tIn||o.t,tOut:new Date(o.paused).toISOString(),auto:1}); ch=true; } }
+    else { o.outSince=0; if(o.paused){ o.pauseMs=(o.pauseMs||0)+(now-o.paused); o.paused=0; o.segIn=new Date().toISOString(); ch=true; toast(o.nome+' rientrato: cronometro ripartito'); } } });
+  if(ch) save(); return ch; }
+function opOver(o){ return !o.paused&&minsIn(o)>=(S.opLimit||40); }
 function setOpLimit(v){ S.opLimit=Math.max(5,Math.min(240,parseInt(v)||40)); renderOps(); drawPlanLive(); save(); }
 function opTick(){ (S.ops||[]).forEach(o=>{ if(opOver(o)&&!o.alerted){ o.alerted=1; toast(`⏱ ${o.nome} è in area da ${minsIn(o)} min`); } }); renderOps(); drawPlanLive(); }
 function focusOp(id){ const o=S.ops.find(o=>o.opId===id); if(!o) return; if(o.floor!==S.floor) setFloor(o.floor); setView('plan'); plan.cx=o.x; plan.cz=o.z; plan.s=Math.max(plan.s,20); drawPlanLive(); }
@@ -2607,7 +2632,7 @@ async function livePoll(){ clearTimeout(livePoll.t); const base=liveBase();
   if(document.hidden){ livePoll.t=setTimeout(livePoll,60000); return; }   // pagina nascosta: ogni 60 s
   try{ const c=new AbortController(), tm=setTimeout(()=>c.abort(),9000); const r=await fetch(base+'/live/'+LINK.key,{cache:'no-store',signal:c.signal}); clearTimeout(tm);
     const j=await r.json(); if(!j.ok) throw new Error(j.err||'errore'); LIVE.list=j.list||[]; LIVE.byId=new Map(LIVE.list.map(p=>[String(p.id).toUpperCase(),p])); LIVE.skew=Date.now()-j.ora; LIVE.t=Date.now(); LIVE.err='';
-    const ch=applyLive(); const st=(S.ops||[]).map(o=>{ const lv=opLive(o); return lv?(lv.stale?'s':'l'):'m'; }).join('');
+    const ch=applyLive()|opAutoPause(); const st=(S.ops||[]).map(o=>{ const lv=opLive(o); return lv?(lv.stale?'s':'l'):'m'; }).join('');
     // ridisegno SEMPRE della vista attiva quando ci sono posizioni (3D, pianta, elenco): nessun bisogno di toccare
     if(ch||st!==_liveSig||(S.ops||[]).length||(LIVE.arr||[]).length){ _liveSig=st; renderOps(); drawPlanLive(); build3D(); needs3D=true; }
     if(VIS.on) renderVis(); if($('#trcStatus')) trcStatus(); }
@@ -2761,7 +2786,7 @@ renderLink(); renderShareBar();
 if(SHARE&&SHARE.mode==='follow') setTimeout(pollFollow,500);
 // elenco operatori sempre allineato all'app Accessi: all'avvio, quando torni sull'app e quando posizioni un operatore (al massimo una volta l'ora, in silenzio)
 function autoRoster(){ if(!LINK||!LINK.url||!navigator.onLine) return; let last=0; try{ last=+localStorage.getItem(LS_KEY+'_rsync')||0; }catch(e){} if(Date.now()-last>3600000){ try{ localStorage.setItem(LS_KEY+'_rsync',String(Date.now())); }catch(e){} syncRoster(true); } }
-setTimeout(autoRoster,3000); setTimeout(livePoll,2500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ autoRoster(); livePoll(); } });   // al ritorno sulla pagina: posizioni subito
+setTimeout(autoRoster,3000); setTimeout(livePoll,2500); try{ const lg=localStorage.getItem(LS_KEY+'_leg'); if($('#opLegend')) $('#opLegend').open=lg==='1';   /* chiusa di base: si apre con un tocco */ }catch(e){} document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ autoRoster(); livePoll(); } });   // al ritorno sulla pagina: posizioni subito
 const homeState=restored&&S.source==='none'&&!S.buildings.length;
 if(homeState){ try{ refreshAll(true); }catch(e){} }
 else if(restored&&S.buildings.length&&S.source!=='demo'){ refreshAll(true); toast('Scenario ripristinato'); loadWeather(false); }

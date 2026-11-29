@@ -58,6 +58,16 @@ h1{font-size:21px;margin:4px 0 4px}
 .sh .n{width:28px;height:28px;font-size:15px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #22c55eaa}50%{box-shadow:0 0 0 12px #22c55e00}}
 .onoff .go.pulse{animation:pulse 1.2s infinite;border-color:#fff}
+.batt summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.batt summary::-webkit-details-marker{display:none}
+.batt .bsum{flex:1}.batt .bsum b{font-size:15px;display:block}.batt .bsum small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.batt .bmore{flex:none;font-size:12px;font-weight:800;color:var(--amb);border:1px solid var(--amb);border-radius:999px;padding:4px 10px}
+.batt[open] .bmore{color:var(--mute);border-color:var(--line)}
+.batt table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+.batt th{font-size:11px;color:var(--mute);text-align:left;font-weight:700;padding:4px 6px}
+.batt td{padding:8px 6px;border-top:1px solid var(--line)}
+.batt tr.cur td{background:#1b2538;font-weight:800}.batt tr.cur td:first-child{border-left:3px solid var(--amb)}
+.batt .mis{margin-top:10px;padding:9px 11px;border-radius:10px;background:#0b1322;border:1px solid var(--line);font-size:13px;line-height:1.45}
 .ritmo{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:#0b1322;border:1px solid var(--line)}
 .onoff a:active{transform:scale(.98)}
 .onoff a.spento{opacity:.35;filter:grayscale(.6)}
@@ -123,6 +133,11 @@ footer{text-align:center;font-size:11.5px;color:var(--mute);padding:14px 10px ca
         <p class="note" style="margin-top:10px" id="c2n">Si apre Traccar un attimo: <b>premi ◁ Indietro</b> per tornare qui. <b>Dopo ogni cambio di ritmo premi sempre ▶ ATTIVA.</b></p>
       </div>
 
+      <details class="card batt" id="battDet" ontoggle="st.set('battOpen',this.open?'1':'0')"><summary><span class="bsum"><b>🔋 Batteria: quanto dura</b><small id="battSum">tocca per vedere i consumi dei tre ritmi</small></span><span class="bmore">apri ▾</span></summary>
+        <div id="battBox"></div>
+        <p class="note" style="margin-top:8px">Stime per un telefono recente in tasca a schermo spento. Chiamate, altre app, freddo e segnale debole consumano di più: con il passare del tempo qui sotto compare il <b>consumo misurato sul tuo telefono</b>. Per i turni lunghi tieni un <b>power bank</b>.</p>
+      </details>
+
       <details class="card setup" id="setup"><summary>Prima volta su questo telefono</summary>
         <div class="step" style="margin-top:8px"><span class="n">1</span><div><p class="h">Installa Traccar Client</p><p>Gratis, una volta sola.</p>
           <a class="btn" id="bPlay" href="https://play.google.com/store/apps/details?id=org.traccar.client" target="_blank" rel="noopener">Google Play</a>
@@ -164,8 +179,28 @@ const CFG_VER='2';
 function cfgLink(c,m){ const o=MODI[m]||MODI.campo, P=new URLSearchParams({url:SERVER+'/t/'+KT,id:c,interval:o.interval,accuracy:'highest',distance:'0',heartbeat:o.interval,stop_detection:'false',wakelock:'true',buffer:'true'}).toString();
   return isIOS?'org.traccar.client://config?'+P:`intent://config?${P}#Intent;scheme=org.traccar.client;package=org.traccar.client;S.browser_fallback_url=${encodeURIComponent(play)};end`; }
 function setMode(m){ st.set('mode',m); st.set('cfg','1'); st.set('cfgv',CFG_VER); st.set('need','1'); show(); }   // dopo il cambio di ritmo Traccar si ferma: serve ▶ ATTIVA
+// consumo indicativo di Traccar in %/ora per ritmo (telefono recente, schermo spento, GPS massima precisione)
+const CONSUMO={int:5,campo:2.5,risp:1.2};
+const ore=h=>h>=48?Math.round(h/24)+' giorni':h>=10?Math.round(h)+' ore':(Math.round(h*2)/2).toString().replace('.',',')+' ore';
+function battCampioni(p,ora){ if(!p||p.batt==null) return; let a=[]; try{ a=JSON.parse(st.get('bs')||'[]'); }catch(e){}
+  const t=p.ts, b=Math.round(p.batt); if(a.length&&b>a[a.length-1][1]) a=[];                 // in carica: si ricomincia
+  if(a.length&&st.get('bsm')!==mode()) a=[]; st.set('bsm',mode());                         // cambiato ritmo: si ricomincia
+  if(!a.length||t>a[a.length-1][0]) a.push([t,b]); a=a.filter(x=>ora-x[0]<8*3600000).slice(-200); st.set('bs',JSON.stringify(a)); }
+function battMisura(){ let a=[]; try{ a=JSON.parse(st.get('bs')||'[]'); }catch(e){} if(a.length<2) return null;
+  const h=(a[a.length-1][0]-a[0][0])/3600000, d=a[0][1]-a[a.length-1][1]; if(h<0.33||d<1) return {attesa:Math.round(h*60)}; return {rate:d/h,min:Math.round(h*60)}; }
+function battRender(batt){ const m=mode(), M=battMisura();
+  const righe=[['int','🔴 IN INTERVENTO','30 s'],['campo','🏕️ AL CAMPO','2 min'],['risp','🔋 RISPARMIO','5 min']].map(([k,n,iv])=>{ const r=CONSUMO[k];
+    return `<tr class="${k===m?'cur':''}"><td>${n}${k===m?' ✔':''}<br><small style="color:var(--mute);font-weight:600">ogni ${iv}</small></td><td>~${String(r).replace('.',',')}% l'ora</td><td>${ore(100/r)}${batt!=null?`<br><small style="color:var(--mute);font-weight:600">col ${batt}%: ${ore(batt/r)}</small>`:''}</td></tr>`; }).join('');
+  let mis='';
+  if(M&&M.rate) mis=`<div class="mis">📏 <b>Misurato sul tuo telefono</b> (ultimi ${M.min} min, ${MODI[m].nome}): <b>−${M.rate.toFixed(1).replace('.',',')}% l'ora</b>${batt!=null?` → col ${batt}% ti restano circa <b>${ore(batt/M.rate)}</b>`:''}.</div>`;
+  else if(batt!=null) mis=`<div class="mis">📏 Consumo misurato sul tuo telefono: <b>in calcolo</b>… (serve almeno 20 minuti di invio e 1% di calo${M&&M.attesa!=null?`; ora ${M.attesa} min`:''}).</div>`;
+  const rr=M&&M.rate?M.rate:CONSUMO[m];
+  $('battSum').innerHTML=batt!=null?`Ora ${batt}% · con ${MODI[m].nome.split(' · ')[0]} circa <b style="color:var(--ink)">${ore(batt/rr)}</b>${M&&M.rate?' (misurato)':''} · tocca per i dettagli`:'tocca per vedere i consumi dei tre ritmi';
+  $('battDet').querySelector('.bmore').textContent=$('battDet').open?'chiudi ▴':'apri ▾';
+  $('battBox').innerHTML=`<table><tr><th>Ritmo</th><th>Consumo</th><th>Durata da carica piena</th></tr>${righe}</table>${mis}`; }
 function soglia(){ return Math.max(150000, (+MODI[mode()].interval)*2500); }   // "Posizione ferma" dopo 2,5 intervalli (minimo 2,5 min)
 function ACT(a){ return isIOS?'org.traccar.client://action/'+a:`intent://action/${a}#Intent;scheme=org.traccar.client;package=org.traccar.client;S.browser_fallback_url=${encodeURIComponent(play)};end`; }
+function battInit(){ const d=$('battDet'); if(!d) return; d.open=st.get('battOpen')==='1'; d.addEventListener('toggle',()=>{ d.querySelector('.bmore').textContent=d.open?'chiudi ▴':'apri ▾'; }); }
 function show(){
   if(!KT){ $('noKey').classList.remove('hide'); return; }
   $('app').classList.remove('hide'); const c=st.get('code');
@@ -202,7 +237,7 @@ async function poll(){ clearTimeout(pt); const c=st.get('code'); if(!c||!KT||doc
   const w=st.get('want'), need=st.get('need')==='1', dopoOn=w==='on'&&Date.now()-(+st.get('wantT')||0)<180000;
   let rapido=false;
   try{ const r=await fetch(`${SERVER}/me/${KT}/${encodeURIComponent(c)}`,{cache:'no-store'}); const j=await r.json(); if(!j.ok) throw new Error(j.err||'errore');
-    const p=j.pos, R=MODI[mode()].nome, fresca=p&&(j.ora-p.ts)<soglia();
+    const p=j.pos, R=MODI[mode()].nome, fresca=p&&(j.ora-p.ts)<soglia(); if(fresca) battCampioni(p,j.ora); battRender(p&&p.batt!=null?Math.round(p.batt):null);
     const BTN='▶ TOCCA QUI PER ATTIVARE<small>poi premi ◁ Indietro per tornare qui</small>';
     if(st.get('cfg')&&st.get('cfgv')!==CFG_VER) stato('warn','🔧 Aggiornamento da fare (una volta sola)',R,'▶ TOCCA QUI PER AGGIORNARE<small>Traccar chiede: premi OK, poi ◁ Indietro</small>',false,'Serve perché la posizione parta anche a telefono fermo e a schermo spento. Dopo, il riquadro ti chiede ▶ ATTIVA.',false,cfgLink(c,mode()));
     else if(need) stato('warn','Ritmo cambiato: manca un passo',R,BTN,true);
@@ -216,7 +251,7 @@ async function poll(){ clearTimeout(pt); const c=st.get('code'); if(!c||!KT||doc
   if(!document.hidden) pt=setTimeout(poll,rapido?10000:30000); }   // stato ogni 30 s (10 s solo mentre aspetta la prima posizione), solo a pagina visibile   // stato ogni 30 s, solo a pagina visibile
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ if(st.get('want')==='off') off().then(()=>{ st.set('want','offok'); poll(); }); else poll(); } });
 $('code').addEventListener('keydown',e=>{ if(e.key==='Enter') saveCode(); });
-show();
+battInit(); show();
 </script>
 </body>
 </html>
