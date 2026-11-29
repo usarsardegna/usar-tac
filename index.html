@@ -615,7 +615,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.3.2</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.3.3</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -699,7 +699,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.3.2</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.3.3</p>
     </div>
   </div>
 </div>
@@ -750,7 +750,7 @@ const TOOLS = [
 ];
 const SHORT = {select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.3.2 · 29/11/2026'; const APP_V='v4.3.2';
+const APP_VER = '4.3.3 · 29/11/2026'; const APP_V='v4.3.3';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -2646,7 +2646,7 @@ function traccarSetup(){ const base=liveBase(); if(!WHO){ whoAsk(); return; }
   const step=(n,t,b)=>`<div style="display:flex;gap:10px;margin:10px 0"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#a6101e;color:#fff;font-weight:800;display:grid;place-items:center">${n}</span><div style="flex:1;font-size:13px;line-height:1.45"><b>${t}</b><br>${b}</div></div>`;
   openModal('📶 La mia posizione in tempo reale',`<div class="row" style="gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--panel2,#141c2c);border:1px solid var(--line,#26324a)"><span class="trc-av">${esc(initials(WHO.nome))}</span><div><div style="font-weight:800">${esc(WHO.nome)}</div><div class="hint">codice tessera <b style="font-family:var(--mono)">${esc(code)}</b></div></div><div id="trcStatus" style="margin-left:auto;text-align:right;font-size:12px"></div></div>
     ${step(1,'Installa Traccar Client (gratis, una volta sola)',`<a class="btn sm" href="${isIOS?store:play}" target="_blank" rel="noopener" style="margin-top:6px">${isIOS?'App Store':'Google Play'}</a>${!isIOS&&!isAnd?' <a class="btn sm" href="'+store+'" target="_blank" rel="noopener">App Store</a>':''}`)}
-    ${step(2,'Scegli il ritmo (configura Traccar con un tocco)',`<div style="display:grid;gap:6px;margin-top:6px">${RITMI.map(r=>`<a class="btn sm" href="${cfgOf(r[3])}" onclick="try{localStorage.setItem(LS_KEY+'_ritmo','${r[0]}')}catch(e){} setTimeout(traccarSetup,300)" style="justify-content:flex-start;${rit===r[0]?`background:${r[4]};border-color:${r[5]};color:#fff`:''}">${r[1]} ${r[2]}${rit===r[0]?' · ✔ attivo':''}</a>`).join('')}</div><span class="hint">Si apre Traccar già impostato con il server di USAR-TAC, il tuo codice e il ritmo scelto: premi OK, poi torna qui. Se la posizione era già attiva, ripremi ▶ ATTIVA.</span>`)}
+    ${step(2,'Scegli il ritmo (configura Traccar con un tocco)',`<div style="display:grid;gap:6px;margin-top:6px">${RITMI.map(r=>`<a class="btn sm" href="${cfgOf(r[3])}" onclick="try{localStorage.setItem(LS_KEY+'_ritmo','${r[0]}')}catch(e){} setTimeout(traccarSetup,300)" style="justify-content:flex-start;${rit===r[0]?`background:${r[4]};border-color:${r[5]};color:#fff`:''}">${r[1]} ${r[2]}${rit===r[0]?' · ✔ attivo':''}</a>`).join('')}</div><span class="hint">Si apre Traccar già impostato con il server di USAR-TAC, il tuo codice e il ritmo scelto: premi OK, poi torna qui. <b>Dopo aver scelto il ritmo premi sempre ▶ ATTIVA</b> (passo 4).</span>`)}
     ${step(3,'Permessi (importante)',`Posizione: <b>Consenti sempre</b> · Batteria: <b>nessuna restrizione</b> per Traccar (altrimenti il telefono la spegne in tasca).`)}
     ${step(4,'In intervento: attiva / disattiva',`<a class="btn sm" href="${act('start')}" style="margin-top:6px;background:#15803d;border-color:#22c55e;color:#fff">▶ ATTIVA</a> <a class="btn sm" href="${act('stop')}" style="margin-top:6px;background:#991b1b;border-color:#ef4444;color:#fff">■ DISATTIVA</a> <a class="btn sm" href="${openApp}" style="margin-top:6px">Apri Traccar</a><br><span class="hint">Traccar si apre un attimo ed esegue il comando: torna pure qui.</span>`)}
     <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Il tasto "Configura" non funziona? Impostazione manuale</summary><div style="font-size:12px;margin-top:6px;line-height:1.6">In Traccar → Impostazioni:<br>• <b>Identificativo dispositivo</b>: <code>${esc(code)}</code><br>• <b>URL del server</b>: <code style="word-break:break-all">${esc(base+'/t/'+LINK.key)}</code> <button class="btn sm" style="height:24px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${base}/t/${LINK.key}');toast('Indirizzo copiato')">Copia</button><br>• <b>Frequenza</b>: 30 s in intervento · 120 s al campo · 300 s risparmio · <b>Precisione</b>: massima</div></details>
