@@ -1,7 +1,7 @@
 /* USAR-TAC · uso senza rete (service worker)
    Ideata e realizzata da Alessio Corvino */
-const VER = 'usartac-v4.4';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-apple.png'];
+const VER = 'usartac-v4.5';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-apple.png','./simboli.js','./geo.js'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js',

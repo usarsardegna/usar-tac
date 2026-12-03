@@ -15,6 +15,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<script src="simboli.js"></script>
+<script src="geo.js"></script>
 <style>
 :root{
   --bg:#080d17; --panel:#0f1625; --panel2:#151e31; --panel3:#1b2640; --line:#24304a; --line2:#2f3d5c;
@@ -136,6 +138,21 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .legend-row{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;font-size:10.5px;color:var(--mute)}
 .legend-row i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .mlist{display:flex;flex-direction:column;gap:6px}
+.msym{width:30px;height:30px;flex:none;display:block}.msym svg{width:100%;height:100%}
+.sympal .scat{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.sympal .scat button{padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#111a2b;color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.sympal .scat button.on{background:var(--amber);color:#111;border-color:var(--amber)}
+.sympal .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px;max-height:52vh;overflow:auto;padding:2px}
+.sympal .sgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:#f3f4f6;color:#111;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;text-align:center}
+.sympal .sgrid button:hover{border-color:var(--amber);box-shadow:0 0 0 2px #f5a52455}.sympal .sgrid .sv{width:52px;height:52px}.sympal .sgrid .sv svg{width:100%;height:100%}
+.sympal h4{margin:10px 0 4px;font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+.symf{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}.symf .pv{background:#f3f4f6;border-radius:10px;padding:8px}.symf .pv svg{width:100%;height:auto;display:block}
+.symf .fl{display:grid;gap:7px}.symf .fr{display:flex;align-items:center;gap:6px}.symf .fr label{flex:1;font-size:12px;color:var(--mute)}.symf .fr .inp{max-width:170px}
+.symf .num{display:flex;align-items:center;gap:4px}.symf .num b{min-width:30px;text-align:center;font-size:16px}
+.symact{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.coordall{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#0a101c}
+.coordall summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:12px;font-weight:800;color:#93c5fd}.coordall summary::-webkit-details-marker{display:none}
+.coordall .cr{display:flex;align-items:center;gap:6px;padding:5px 10px;border-top:1px solid var(--line)}.coordall .cr div{flex:1;min-width:0}.coordall .cr small{display:block;font-size:10.5px;color:var(--mute)}
+.coordall .cr code{font-family:var(--mono);font-size:12px;word-break:break-all}
 .mitem{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#0a101c;border:1px solid var(--line);border-radius:8px}
 .mdot{min-width:30px;height:24px;padding:0 5px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:10.5px;color:#fff;border:1.5px solid #ffffff55}
 .mitem .t{flex:1;min-width:0}
@@ -445,8 +462,9 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         </div>
         <div class="georesults" id="geoRes"></div>
         <div class="coordbox"><span id="coordTxt">—</span><button class="btn sm ghost" onclick="copyCoords()"><i data-lucide="copy"></i>Copia</button></div>
+        <div id="coordAll"></div>
         <div class="recent" id="recent"></div>
-        <p class="hint" style="margin-top:10px">Accetta <b>Via Roma 10, Cagliari</b> · <b>39.2163, 9.1104</b> · <b>39°12'58"N 9°06'37"E</b>. Oppure clicca un punto nella vista <b>MAPPA</b>.</p>
+        <p class="hint" style="margin-top:10px">Accetta <b>Via Roma 10, Cagliari</b> · <b>39.2163, 9.1104</b> · <b>39°12'58"N 9°06'37"E</b> · UTM <b>32S 506000 4340000</b> · MGRS · Gauss-Boaga · link Google Maps. Oppure clicca un punto nella vista <b>MAPPA</b>.</p>
       </div>
 
       <div class="card">
@@ -631,7 +649,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.4</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.5</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -715,7 +733,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.4</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.5</p>
     </div>
   </div>
 </div>
@@ -747,6 +765,7 @@ const MT = { // tipi marcatura
   void:    {label:'Spazio vuoto',         code:'SV',  color:'#2f80ed'},
   shore:   {label:'Puntellamento',        code:'P',   color:'#8b5cf6'},
   cleared: {label:'Area bonificata',      code:'OK',  color:'#0ea5a4'},
+  sym:     {label:'Simbolo USAR',         code:'S',   color:'#ff6a00'},   // simboli condivisi (simboli.js)
 };
 const ST = { // stato settori
   todo:     {label:'Da ispez.',   full:'Da ispezionare',  color:'#475569'},
@@ -760,13 +779,13 @@ const DMG = {nd:'Non valutato', none:'Nessun danno visibile', lieve:'Danno lieve
 const QUADS = ['A','B','C','D','E'];
 const TOOLS = [
   ['select','mouse-pointer-2','Seleziona'],['side1','flag','Lato 1'],['oper','user-round','Operatore'],
-  '|','access','hazard','victimL','victimV','victimD','void','shore','cleared','|',
+  '|',['sym','shapes','Simboli USAR'],'access','hazard','victimL','victimV','victimD','void','shore','cleared','|',
   ['wall','pen-line','Muro'],['wing','square-dashed','Ala'],['footprint','pentagon','Sagoma'],['measure','ruler','Misura'],['erase','eraser','Gomma'],
   '|',['undo','undo-2','Annulla']
 ];
-const SHORT = {select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
+const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.4 · 29/11/2026'; const APP_V='v4.4';
+const APP_VER = '4.5 · 03/12/2026'; const APP_V='v4.5';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -982,6 +1001,8 @@ async function doSearch(){
   const q=$('#q').value.trim(); if(!q) return; $('#geoRes').innerHTML='';
   const c=parseCoords(q);
   if(c){ goTo(c.lat,c.lng,`Coord. ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`); return; }
+  const gg=window.USAR_GEO?USAR_GEO.leggi(q):null;   // UTM, MGRS, Gauss-Boaga, gradi, Plus Code, QTH, link Google Maps/OSM
+  if(gg&&isFinite(gg.lat)&&isFinite(gg.lon)){ goTo(gg.lat,gg.lon,`${gg.f}: ${gg.lat.toFixed(5)}, ${gg.lon.toFixed(5)}`); toast('Letto come '+gg.f); return; }
   loading(true,'Ricerca indirizzo (OpenStreetMap)…');
   try{
     const r=await fetchJSON(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=it&accept-language=it&q=${encodeURIComponent(q)}`);
@@ -1220,6 +1241,7 @@ function renderHeader(){
 function renderLinks(){
   const {lat,lng}=S.center; const t=target(); const ll=t?toLatLng(t.c.x,t.c.z):S.center;
   $('#coordTxt').textContent=`${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`;
+  if($('#coordAll')){ const op=$('#coordAll details')&&$('#coordAll details').open; $('#coordAll').innerHTML=coordList(ll.lat,ll.lng,'Tutti i formati'); if(op) $('#coordAll details').open=true; icons(); }
   $('#lnkGmaps').href=`https://www.google.com/maps/search/?api=1&query=${ll.lat},${ll.lng}`;
   $('#lnkSV').href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ll.lat},${ll.lng}`;
   $('#lnkOSM').href=`https://www.openstreetmap.org/?mlat=${ll.lat}&mlon=${ll.lng}#map=19/${ll.lat}/${ll.lng}`;
@@ -1334,8 +1356,8 @@ function renderMarkers(){
   const only=$('#mOnlyFloor').checked; const list=S.markers.filter(m=>!only||m.floor===S.floor);
   const cnt={}; S.markers.forEach(m=>cnt[m.type]=(cnt[m.type]||0)+1);
   if(!list.length){ $('#mList').innerHTML=`<div class="empty">Nessuna marcatura. Scegli un simbolo nella barra strumenti e clicca sulla pianta o sul 3D.</div>`; return; }
-  $('#mList').innerHTML=list.map(m=>`<div class="mitem"><span class="mdot" style="background:${MT[m.type].color}">${MT[m.type].code}${m.n}</span>
-    <div class="t"><div>${MT[m.type].label} · ${floorLabel(m.floor)}</div><input value="${esc(m.note||'')}" placeholder="nota…" oninput="noteM('${m.id}',this.value)"></div>
+  $('#mList').innerHTML=list.map(m=>`<div class="mitem">${m.type==='sym'?`<span class="msym" onclick="symCard('${m.id}')" style="cursor:pointer" title="S${m.n}">${symSvg(m.sym,m.d)}</span>`:`<span class="mdot" style="background:${MT[m.type].color}">${MT[m.type].code}${m.n}</span>`}
+    <div class="t"><div>${m.type==='sym'?`<b>S${m.n}</b> ${esc(symName(m))}${symLabel(m)?' · '+esc(symLabel(m)):''}`:MT[m.type].label} · ${floorLabel(m.floor)}${m.quad&&m.quad!=='—'?' · '+(m.quad==='esterno'?'esterno':'quad. '+m.quad):''}</div><input value="${esc(m.note||'')}" placeholder="nota…" oninput="noteM('${m.id}',this.value)"></div>
     ${m.foto?`<img src="${m.foto}" onclick="markerCard('${m.id}')" style="width:34px;height:34px;border-radius:6px;object-fit:cover;cursor:pointer">`:`<label class="ib" title="Aggiungi foto"><i data-lucide="camera"></i><input type="file" accept="image/*" class="hidden" onchange="photoM('${m.id}',this.files[0])"></label>`}
     <button class="ib" title="Mostra" onclick="focusM('${m.id}')"><i data-lucide="crosshair"></i></button>
     <button class="ib" title="Elimina" onclick="delM('${m.id}')"><i data-lucide="trash-2"></i></button></div>`).join('');
@@ -1343,10 +1365,10 @@ function renderMarkers(){
 }
 function noteM(id,v){ const m=S.markers.find(x=>x.id===id); if(m){ m.note=v; save(); } }
 function photoM(id,f){ const m=S.markers.find(x=>x.id===id); if(!m||!f) return; const fr=new FileReader(); fr.onload=e=>downscale(e.target.result,720,u=>{ m.foto=u; renderMarkers(); drawPlanLive(); save(); if($('#modal')&&!$('#modal').classList.contains('hidden')) markerCard(id); toast('Foto aggiunta a '+MT[m.type].code+m.n); }); fr.readAsDataURL(f); }
-function markerCard(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; const M=MT[m.type];
+function markerCard(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; if(m.type==='sym'){ symCard(id); return; } const M=MT[m.type];
   openModal(`${M.code}${m.n} · ${M.label}`,`<div class="row" style="gap:8px;margin-bottom:10px"><span class="mdot" style="background:${M.color};height:30px;min-width:44px">${M.code}${m.n}</span><div class="hint">${floorLong(m.floor)} · segnata alle ${new Date(m.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</div></div>
     ${m.foto?`<img src="${m.foto}" style="width:100%;max-height:56vh;object-fit:contain;border-radius:8px;background:#000">`:`<div class="empty">Nessuna foto</div>`}
-    <label class="lb">Nota</label><input class="inp" value="${esc(m.note||'')}" oninput="noteM('${m.id}',this.value);renderMarkers();drawPlanLive()" placeholder="es. voce udita sotto la scala">`,
+    <label class="lb">Nota</label><input class="inp" value="${esc(m.note||'')}" oninput="noteM('${m.id}',this.value);renderMarkers();drawPlanLive()" placeholder="es. voce udita sotto la scala">${(ll=>coordList(ll.lat,ll.lng,'Coordinate della marcatura'))(toLatLng(m.x,m.z))}`,
     `<label class="btn sm amb"><i data-lucide="camera"></i>${m.foto?'Cambia foto':'Aggiungi foto'}<input type="file" accept="image/*" class="hidden" onchange="photoM('${m.id}',this.files[0])"></label>${m.foto?`<button class="btn sm" onclick="delPhotoM('${m.id}')"><i data-lucide="image-off"></i>Togli foto</button>`:''}<button class="btn sm" onclick="closeModal();delM('${m.id}')"><i data-lucide="trash-2"></i>Elimina</button>`); }
 function delPhotoM(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; m.foto=''; renderMarkers(); save(); markerCard(id); }
 function hitMarker(px,py){ let best=null,bd=18; S.markers.filter(m=>m.floor===S.floor).forEach(m=>{ const [x,y]=w2s(plan,plan.w,plan.h)(m.x,m.z); const d=Math.hypot(x-px,y-py); if(d<bd){bd=d;best=m;} }); return best; }
@@ -1357,7 +1379,8 @@ function renderTools(){
   $('#tools').innerHTML=TOOLS.map(t=>{
     if(t==='|') return '<span class="div"></span>';
     if(typeof t==='string'){ const m=MT[t]; return `<button data-tool="${t}" class="${ui.tool===t?'on':''}" onclick="setTool('${t}')" title="${m.label}"><span class="tdot" style="background:${m.color}">${m.code}</span><span class="ts">${SHORT[t]}</span><span class="tl">${m.label.replace(/ \(.\)/,'').replace('Potenziale vittima','Potenziale').replace('Vittima deceduta','Deceduta').replace('Vittima viva','Viva')}</span></button>`; }
-    const [id,ic,lab]=t; return `<button data-tool="${id}" class="${ui.tool===id?'on':''}" onclick="${id==='undo'?'undo()':`setTool('${id}')`}" title="${lab}"><i data-lucide="${ic}"></i><span class="ts">${SHORT[id]||lab}</span><span class="tl">${lab}</span></button>`;
+    const [id,ic,lab]=t; if(id==='sym'&&ui.symK&&SYMOK()) return `<button data-tool="sym" class="${ui.tool==='sym'?'on':''}" onclick="symPalette()" title="Simboli USAR · scelto: ${esc(SYM().simboli[ui.symK].n)}"><span class="msym" style="width:22px;height:22px">${SYM().svg(ui.symK,ui.symD)}</span><span class="ts">Simboli</span><span class="tl">Simboli USAR</span></button>`;
+    return `<button data-tool="${id}" class="${ui.tool===id?'on':''}" onclick="${id==='undo'?'undo()':id==='sym'?'symPalette()':`setTool('${id}')`}" title="${lab}"><i data-lucide="${ic}"></i><span class="ts">${SHORT[id]||lab}</span><span class="tl">${lab}</span></button>`;
   }).join('');
   icons();
 }
@@ -1381,6 +1404,7 @@ function syncToolUi(){
 }
 function renderHint(){
   let h=HINTS[ui.tool]; if(MT[ui.tool]) h=`Clic sul punto da marcare come «${MT[ui.tool].label}» · piano attivo: ${floorLong(S.floor)}`;
+  if(ui.tool==='sym'&&ui.symK&&SYMOK()) h=`Clic sul punto dove mettere «${SYM().simboli[ui.symK].n}» · piano attivo: ${floorLong(S.floor)} · il quadrante A–E si calcola da solo`;
   if(ui.view==='map') h='Clic su un punto della mappa per analizzare quell\'edificio · attiva Catasto per foglio/particella';
   if(ui.view==='plan'&&ui.tool==='select') h=matchMedia('(pointer:fine)').matches?'Mouse: trascina = sposta · rotella = zoom · tasto destro (o Maiusc) + trascina = ruota · clic su un settore per selezionarlo':'Trascina = sposta · due dita = zoom e rotazione · pulsanti a destra: ruota, centra, Lato 1 giù · tocca un settore per selezionarlo';
   if(ui.view==='meteo') h='Windy centrato sull\'obiettivo · vento al suolo (modello ECMWF)';
@@ -1539,6 +1563,11 @@ function drawPlan(g,W,H,V,opt={}){
   // marcature
   S.markers.forEach(m=>{ const [x,y]=T(m.x,m.z); const M=MT[m.type];
     if(m.floor!==f){ g.beginPath(); g.arc(x,y,4,0,7); g.fillStyle=hexA(M.color,0.35); g.fill(); return; }
+    if(m.type==='sym'){ const im=symImage(m.sym,m.d), sz=Math.round(Math.max(26,Math.min(46,V.s*1.6))*(opt.print?1.15:1));
+      g.save(); g.translate(x,y-sz*0.55); if(symRot(m.sym)&&V.rot) g.rotate(V.rot); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=5; if(im._ok) g.drawImage(im,-sz/2,-sz/2,sz,sz); else { g.fillStyle=M.color; g.fillRect(-sz/2,-sz/2,sz,sz); } g.restore();
+      const lab=`S${m.n}${symLabel(m)?' · '+symLabel(m):''}`; g.font='800 10px "JetBrains Mono",monospace'; g.textAlign='center'; g.textBaseline='middle'; g.lineWidth=3; g.strokeStyle='rgba(255,255,255,.95)'; g.strokeText(lab,x,y+8); g.fillStyle='#111'; g.fillText(lab,x,y+8);
+      if(m.foto){ g.beginPath(); g.arc(x+sz/2,y-sz,6,0,7); g.fillStyle='#0f172a'; g.fill(); g.lineWidth=1.5; g.strokeStyle='#fff'; g.stroke(); }
+      if(m.note&&V.s>8){ g.font='600 10px Inter'; g.fillStyle=C.ink; g.fillText(m.note.slice(0,24),x,y+21); } return; }
     const lab=M.code+m.n; g.font='800 10.5px "JetBrains Mono"'; const w=Math.max(26,g.measureText(lab).width+12);
     g.save(); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=6; g.beginPath(); g.roundRect?g.roundRect(x-w/2,y-12,w,22,6):g.rect(x-w/2,y-12,w,22); g.fillStyle=M.color; g.fill(); g.restore();
     g.lineWidth=2; g.strokeStyle='#fff'; g.beginPath(); g.roundRect?g.roundRect(x-w/2,y-12,w,22,6):g.rect(x-w/2,y-12,w,22); g.stroke();
@@ -1676,9 +1705,74 @@ function planClick(w,px,py){
   }
 }
 function addMarker(type,x,z){
+  if(type==='sym'&&(!ui.symK||!SYMOK())){ symPalette(); return; }
   pushUndo(); const m={id:'m'+Date.now()+Math.floor(Math.random()*99),type,floor:S.floor,x,z,note:'',n:S.seq++,t:new Date().toISOString()};
-  S.markers.push(m); renderMarkers(); build3D(); drawPlanLive(); save(); toast(`${MT[type].code}${m.n} · ${MT[type].label} · ${floorLabel(S.floor)}`);
+  if(type==='sym'){ m.sym=ui.symK; m.d=Object.assign(SYM().defaults(ui.symK),ui.symD||{}); m.quad=quadAt(x,z); if(symRot(m.sym)&&m.sym!=='nord'){ const r=symAlign(m.sym); if(r!=null) m.d.rot=r; } symRecent(m.sym); }
+  S.markers.push(m); renderMarkers(); build3D(); drawPlanLive(); save();
+  if(type==='sym'){ toast(`S${m.n} · ${SYM().simboli[m.sym].n} · ${floorLabel(m.floor)}${m.quad&&m.quad!=='—'?' · quadrante '+m.quad:''}`); if(SYM().simboli[m.sym].campi.some(c=>c.k!=='q')) symCard(m.id); return; }
+  toast(`${MT[type].code}${m.n} · ${MT[type].label} · ${floorLabel(S.floor)}`);
 }
+/* ================= SIMBOLI USAR (simboli.js condiviso con USAR-BoO-MAP) ================= */
+const SYM=()=>window.USAR_SIMBOLI; const SYMOK=()=>!!(window.USAR_SIMBOLI&&window.USAR_SIMBOLI.simboli);
+const symImgs=new Map();
+function symSvg(k,d){ return SYMOK()&&SYM().simboli[k]?SYM().svg(k,d||{}):''; }
+function symRot(k){ return SYMOK()&&SYM().simboli[k]&&SYM().simboli[k].campi.some(c=>c.t==='rot'); }
+// immagine dello stesso SVG per la PIANTA (canvas) e per il 3D; quando è pronta ridisegna
+function symImage(k,d){ const key=k+'|'+JSON.stringify(d||{}); let im=symImgs.get(key);
+  if(!im){ im=new Image(); im.onload=()=>{ im._ok=1; if(typeof drawPlanLive==='function') drawPlanLive(); needs3D=true; }; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(symSvg(k,d)); symImgs.set(key,im); if(symImgs.size>400) symImgs.delete(symImgs.keys().next().value); }
+  return im; }
+function symPreload(){ const ims=S.markers.filter(m=>m.type==='sym').map(m=>symImage(m.sym,m.d)); return Promise.all(ims.map(im=>im._ok?1:new Promise(r=>{ im.addEventListener('load',r,{once:true}); im.addEventListener('error',r,{once:true}); setTimeout(r,1500); }))); }
+// quadrante INSARAG (A–E) del punto rispetto all'edificio obiettivo e al suo Lato 1
+function quadAt(x,z){ const t=target(); if(!t||!t.obb) return '—'; if(!pointInPoly({x,z},t.pts)) return 'esterno'; const g=quadGeom(t); if(!g) return '—';
+  const E=g.quads.find(q=>q.q==='E'); if(E&&pointInPoly({x,z},E.poly)) return 'E'; const q=g.quads.find(q=>q.q!=='E'&&pointInPoly({x,z},q.poly)); return q?q.q:'—'; }
+// rotazione che allinea Lato 1 / Quadranti al Lato 1 dell'edificio (gradi, senso orario dal nord)
+function symAlign(k){ const t=target(); const g=t&&quadGeom(t); if(!g) return null; const s1=g.sides[0]; const b=(Math.atan2(s1.nx,-s1.nz)*180/Math.PI+360)%360;
+  return Math.round(((k==='lato1'?b+180:k==='quad'?b+90:b)%360+360)%360); }
+function symRecent(k){ try{ const a=JSON.parse(localStorage.getItem(LS_KEY+'_symr')||'[]').filter(x=>x!==k); a.unshift(k); localStorage.setItem(LS_KEY+'_symr',JSON.stringify(a.slice(0,8))); }catch(e){} }
+function symLabel(m){ const et=SYMOK()?SYM().etichetta(m.sym,m.d||{}):''; const q=m.d&&+m.d.q>1?'×'+m.d.q:''; return [et,q].filter(Boolean).join(' '); }
+function symName(m){ return SYMOK()&&SYM().simboli[m.sym]?SYM().simboli[m.sym].n:'Simbolo'; }
+// tavolozza: categorie + ricerca + ultimi usati
+function symPalette(cat){ if(!SYMOK()){ toast('File simboli.js non caricato'); return; } ui.symCat=cat||ui.symCat||'';
+  openModal('Simboli USAR',`<div class="sympal"><input class="inp" id="symQ" placeholder="Cerca: vittime, gas, worksite, cancello, RCM…" oninput="symGrid()" autocomplete="off">
+    <div class="scat">${[['','Tutti','🔎']].concat(SYM().categorie.map(c=>[c.k,c.n,c.e])).map(([k,n,e])=>`<button class="${ui.symCat===k?'on':''}" onclick="ui.symCat='${k}';[...this.parentNode.children].forEach(b=>b.classList.remove('on'));this.classList.add('on');symGrid()">${e} ${n}</button>`).join('')}</div>
+    <div id="symG"></div><p class="hint" style="margin-top:8px">Scegli un simbolo, poi tocca la PIANTA o il 3D: resta legato al <b>piano</b> attivo e al <b>quadrante</b> dell'edificio. Le marcature classiche (Accesso, Pericolo, Viva…) restano nella barra.</p></div>`,
+    `<button class="btn sm" onclick="closeModal()">Chiudi</button>`);
+  symGrid(); setTimeout(()=>{ const q=$('#symQ'); if(q&&matchMedia('(pointer:fine)').matches) q.focus(); },50); }
+function symGrid(){ const q=(($('#symQ')||{}).value||'').trim().toLowerCase(); const S_=SYM().simboli; let rec=[]; try{ rec=JSON.parse(localStorage.getItem(LS_KEY+'_symr')||'[]').filter(k=>S_[k]); }catch(e){}
+  const btn=k=>`<button onclick="symPick('${k}')" title="${esc(S_[k].d||S_[k].n)}"><span class="sv">${symSvg(k)}</span>${esc(S_[k].n)}</button>`;
+  const ok=k=>(!ui.symCat||S_[k].c===ui.symCat)&&(!q||(S_[k].n+' '+(S_[k].d||'')+' '+k).toLowerCase().includes(q));
+  let h=''; if(!q&&!ui.symCat&&rec.length) h+=`<h4>Usati di recente</h4><div class="sgrid">${rec.map(btn).join('')}</div>`;
+  SYM().categorie.forEach(c=>{ const ks=Object.keys(S_).filter(k=>S_[k].c===c.k&&ok(k)); if(ks.length) h+=`<h4>${c.e} ${c.n}</h4><div class="sgrid">${ks.map(btn).join('')}</div>`; });
+  $('#symG').innerHTML=h||'<div class="empty">Nessun simbolo trovato</div>'; }
+function symPick(k){ ui.symK=k; ui.symD=SYM().defaults(k); closeModal(); setTool('sym'); renderTools(); toast('Tocca la pianta o il 3D per mettere: '+SYM().simboli[k].n); }
+// finestra del simbolo "intelligente": campi del simbolo + piano + quadrante + note/foto + coordinate
+function symCard(id){ const m=S.markers.find(x=>x.id===id); if(!m||!SYMOK()) return; const s=SYM().simboli[m.sym]; if(!s){ markerCard(id); return; } m.d=m.d||{};
+  const t=target(), fls=floorsOf(t);
+  const campo=c=>{ const v=m.d[c.k];
+    if(c.t==='num') return `<div class="fr"><label>${esc(c.n)}</label><div class="num"><button class="ib" onclick="symNum('${id}','${c.k}',-1)">−</button><b id="sf_${c.k}">${+v||0}</b><button class="ib" onclick="symNum('${id}','${c.k}',1)">+</button></div></div>`;
+    if(c.t==='sel') return `<div class="fr"><label>${esc(c.n)}</label><select class="inp" onchange="symSet('${id}','${c.k}',this.value)">${c.opt.map(([a,b])=>`<option value="${esc(a)}" ${String(v??'')===a?'selected':''}>${esc(b)}</option>`).join('')}</select></div>`;
+    if(c.t==='chk') return `<div class="fr"><label>${esc(c.n)}</label><input type="checkbox" ${v?'checked':''} onchange="symSet('${id}','${c.k}',this.checked?'1':'')" style="width:22px;height:22px"></div>`;
+    if(c.t==='rot') return `<div class="fr"><label>${esc(c.n)}</label><button class="ib" onclick="symSet('${id}','rot',((+(S.markers.find(x=>x.id==='${id}').d.rot)||0)+315)%360,1)">⟲</button><b id="sf_rot" style="min-width:42px;text-align:center">${+v||0}°</b><button class="ib" onclick="symSet('${id}','rot',((+(S.markers.find(x=>x.id==='${id}').d.rot)||0)+45)%360,1)">⟳</button></div>${m.sym!=='nord'&&t?`<div class="symact"><button class="btn sm" onclick="symSet('${id}','rot',symAlign('${m.sym}'),1)">Allinea al Lato 1 dell'edificio</button></div>`:''}`;
+    return `<div class="fr"><label>${esc(c.n)}</label><input class="inp" value="${esc(v??'')}" maxlength="${c.max||24}" oninput="symSet('${id}','${c.k}',this.value)"></div>`; };
+  const vit=m.sym==='vitt'?`<div class="symact"><button class="btn sm amb" onclick="symVitt('${id}','L')">🟢 Vivo estratto</button><button class="btn sm" onclick="symVitt('${id}','D')">⚫ Deceduto recuperato</button></div><div class="hint">Estratti: vivi ${+m.d.Lx||0} · deceduti ${+m.d.Dx||0}. Quando L e D arrivano a 0 il simbolo viene barrato.</div>`:'';
+  const ll=toLatLng(m.x,m.z);
+  openModal(`S${m.n} · ${s.n}`,`<div class="symf"><div class="pv" id="symPv">${symSvg(m.sym,m.d)}</div><div class="fl">
+      <div class="hint" style="margin:0">${esc(s.d||'')}</div>${s.campi.map(campo).join('')}${vit}
+      <div class="fr"><label>Piano</label><select class="inp" onchange="symMeta('${id}','floor',+this.value)">${fls.map(f=>`<option value="${f}" ${f===m.floor?'selected':''}>${floorLong(f)}</option>`).join('')}</select></div>
+      <div class="fr"><label>Quadrante (calcolato dal punto)</label><select class="inp" onchange="symMeta('${id}','quad',this.value)">${['A','B','C','D','E','esterno','—'].map(q=>`<option ${m.quad===q?'selected':''}>${q}</option>`).join('')}</select></div>
+      <div class="fr"><label>Nota</label><input class="inp" value="${esc(m.note||'')}" oninput="noteM('${id}',this.value);renderMarkers();drawPlanLive()" placeholder="es. sotto la scala"></div></div></div>
+    ${m.foto?`<img src="${m.foto}" style="width:100%;max-height:40vh;object-fit:contain;border-radius:8px;background:#000;margin-top:8px">`:''}
+    ${coordList(ll.lat,ll.lng,'Coordinate del simbolo')}`,
+    `<label class="btn sm amb"><i data-lucide="camera"></i>${m.foto?'Cambia foto':'Foto'}<input type="file" accept="image/*" class="hidden" onchange="photoM('${id}',this.files[0])"></label><button class="btn sm" onclick="closeModal();focusM('${id}')"><i data-lucide="crosshair"></i>Mostra</button><button class="btn sm" onclick="closeModal();delM('${id}')"><i data-lucide="trash-2"></i>Elimina</button><button class="btn sm pri" onclick="closeModal()">Fatto</button>`); }
+function symUpd(m){ const pv=$('#symPv'); if(pv) pv.innerHTML=symSvg(m.sym,m.d); renderMarkers(); drawPlanLive(); build3D(); save(); }
+function symSet(id,k,v,re){ const m=S.markers.find(x=>x.id===id); if(!m) return; m.d[k]=v; if(k==='rot'){ const e=$('#sf_rot'); if(e) e.textContent=(+v||0)+'°'; } symUpd(m); }
+function symNum(id,k,d){ const m=S.markers.find(x=>x.id===id); if(!m) return; const c=SYM().simboli[m.sym].campi.find(x=>x.k===k); m.d[k]=Math.max(c&&c.min!=null?c.min:0,(+m.d[k]||0)+d); const e=$('#sf_'+k); if(e) e.textContent=m.d[k]; symUpd(m); }
+function symVitt(id,w){ const m=S.markers.find(x=>x.id===id); if(!m) return; if(!(+m.d[w]>0)){ toast(w==='L'?'Nessun vivo da estrarre':'Nessun deceduto da recuperare'); return; } pushUndo(); m.d[w]=+m.d[w]-1; m.d[w+'x']=(+m.d[w+'x']||0)+1; m.note=(m.note?m.note+' · ':'')+(w==='L'?'vivo estratto ':'deceduto recuperato ')+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); symUpd(m); symCard(id); toast(w==='L'?'🟢 Vivo estratto registrato':'⚫ Recupero registrato'); }
+function symMeta(id,k,v){ const m=S.markers.find(x=>x.id===id); if(!m) return; m[k]=v; symUpd(m); }
+/* ================= COORDINATE (geo.js condiviso con USAR-BoO-MAP) ================= */
+function coordList(lat,lng,tit){ if(!window.USAR_GEO||lat==null) return ''; const L=USAR_GEO.tutti(lat,lng);
+  return `<details class="coordall"><summary>📍 ${tit||'Coordinate in tutti i formati'} (UTM, MGRS, Gauss-Boaga…) ▾</summary>${L.map(x=>`<div class="cr"><div><small>${esc(x.n)}</small><code>${esc(x.v)}</code></div><button class="ib" title="Copia" onclick="copyText('${esc(x.v).replace(/'/g,"\\'")}','Copiato: ${esc(x.n)}')"><i data-lucide="copy"></i></button></div>`).join('')}
+    <div class="cr"><div><small>Apri il punto</small></div><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}">Google Maps</a></div></details>`; }
 function closeFootprint(){
   if(plan.fp.length<3){ toast('Servono almeno 3 vertici'); return; }
   pushUndo(); const pts=plan.fp.slice(); plan.fp=[]; plan.hover=null;
@@ -1876,6 +1970,11 @@ function fit3D(animate){ if(!camera) return; const v=targetView();
 function disposeGroup(g){ g.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{ if(m.map&&!keepTex.has(m.map)) m.map.dispose(); m.dispose(); }); } }); while(g.children.length) g.remove(g.children[0]); }
 function shapeOf(pts){ const s=new THREE.Shape(); pts.forEach((p,i)=>i?s.lineTo(p.x,-p.z):s.moveTo(p.x,-p.z)); s.closePath(); return s; }
 function extrude(pts,h){ const g=new THREE.ExtrudeGeometry(shapeOf(pts),{depth:h,bevelEnabled:false}); g.rotateX(-Math.PI/2); return g; }
+const symTexCache=new Map();
+function symTex(k,d){ const key=k+'|'+JSON.stringify(d||{}); let tex=symTexCache.get(key); if(tex) return tex;
+  const c=document.createElement('canvas'); c.width=c.height=128; tex=new THREE.CanvasTexture(c); keepTex.add(tex); symTexCache.set(key,tex);
+  const im=symImage(k,d); const draw=()=>{ const g=c.getContext('2d'); g.clearRect(0,0,128,128); g.drawImage(im,4,4,120,120); tex.needsUpdate=true; needs3D=true; };
+  if(im._ok) draw(); else im.addEventListener('load',draw,{once:true}); return tex; }
 function sprite(txt,bg,fg='#fff',size=2.6,ring='#fff'){
   const key=txt+bg+fg+ring; let tex=spriteCache.get(key);
   if(!tex){ const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d'); g.beginPath(); g.arc(64,64,56,0,7); g.fillStyle=bg; g.fill(); g.lineWidth=8; g.strokeStyle=ring; g.stroke();
@@ -1977,6 +2076,9 @@ function build3DTarget(t){ const C=TC(); {
       const sp=opSprite(o,sz); sp.position.set(o.x,y+1.6+sz*0.3,o.z); const lv=opLive(o); if((o.floor!==S.floor&&!out)||(lv&&lv.stale)) sp.material.opacity=0.5; sp.userData.op=o.opId; world.add(sp); });
     (LIVE.arr||[]).forEach(a=>{ const sp=opSprite(a,sz*0.8); sp.position.set(a.x,1.6+sz*0.25,a.z); sp.material.opacity=0.6; world.add(sp); });
     S.markers.forEach(mk=>{ if(ui.cut&&mk.floor>S.floor) return; const M=MT[mk.type]; const y=floorBase(t,Math.max(-(t.basement||0),Math.min(t.levels-1,mk.floor)));
+      if(mk.type==='sym'){ const tex=symTex(mk.sym,mk.d); if(symRot(mk.sym)){ const d0=Object.assign({},mk.d,{rot:0}), tx0=symTex(mk.sym,d0); const gr=new THREE.Group(); const pl=new THREE.Mesh(new THREE.PlaneGeometry(sz*1.5,sz*1.5),new THREE.MeshBasicMaterial({map:tx0,transparent:true,depthTest:false,side:THREE.DoubleSide})); pl.rotation.x=-Math.PI/2; pl.renderOrder=19; gr.add(pl); gr.rotation.y=-(+mk.d.rot||0)*Math.PI/180; gr.position.set(mk.x,y+0.15,mk.z); world.add(gr); return; }
+        const pin=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,2.4,8),new THREE.MeshBasicMaterial({color:new THREE.Color('#ff6a00')})); pin.position.set(mk.x,y+1.2,mk.z); world.add(pin);
+        const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true})); sp.scale.set(sz*1.05,sz*1.05,1); sp.renderOrder=20; sp.position.set(mk.x,y+2.4+sz*0.5,mk.z); if(mk.floor!==S.floor) sp.material.opacity=0.45; world.add(sp); return; }
       const col=new THREE.Color(M.color); const pin=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,2.4,8),new THREE.MeshBasicMaterial({color:col})); pin.position.set(mk.x,y+1.2,mk.z); world.add(pin);
       const sp=sprite(M.code+mk.n,M.color,'#fff',sz*0.85); sp.position.set(mk.x,y+2.4+sz*0.4,mk.z); if(mk.floor!==S.floor) sp.material.opacity=0.45; world.add(sp); });
     // ombre adattate
@@ -2170,7 +2272,7 @@ function openReport(){
   let img3=null; try{ img3=snapshot3D(1400,900); }catch(e){}
   const ll=toLatLng(t.c.x,t.c.z); const fls=floorsOf(t).slice().reverse();
   const secRows=fls.map(f=>`<tr><td><b>${floorLong(f)}</b></td>${QUADS.map(q=>{const s=sec(f,q); return `<td style="background:${hexA(ST[s.st].color,0.18)}">${ST[s.st].full}${s.sq?'<br><b>'+esc(s.sq)+'</b>':''}${s.note?'<br><i>'+esc(s.note)+'</i>':''}</td>`;}).join('')}</tr>`).join('');
-  const mRows=S.markers.slice().sort((a,b)=>b.floor-a.floor).map(m=>{const p=toLatLng(m.x,m.z); return `<tr><td><b>${MT[m.type].code}${m.n}</b></td><td>${MT[m.type].label}</td><td>${floorLong(m.floor)}</td><td>${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</td><td>${esc(m.note||'')}${m.foto?`<br><img src="${m.foto}" style="width:42mm;border:1px solid #999;margin-top:3px">`:''}</td><td>${new Date(m.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td></tr>`;}).join('')||'<tr><td colspan="6">Nessuna marcatura</td></tr>';
+  const mRows=S.markers.slice().sort((a,b)=>b.floor-a.floor).map(m=>{const p=toLatLng(m.x,m.z); return `<tr><td>${m.type==='sym'?`<span style="display:inline-block;width:11mm;height:11mm;vertical-align:middle">${symSvg(m.sym,m.d)}</span><br>`:''}<b>${MT[m.type].code}${m.n}</b></td><td>${m.type==='sym'?esc(symName(m))+(symLabel(m)?' · <b>'+esc(symLabel(m))+'</b>':'')+(m.quad&&m.quad!=='—'?'<br>'+(m.quad==='esterno'?'esterno':'quadrante '+m.quad):''):MT[m.type].label}</td><td>${floorLong(m.floor)}</td><td>${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</td><td>${esc(m.note||'')}${m.foto?`<br><img src="${m.foto}" style="width:42mm;border:1px solid #999;margin-top:3px">`:''}</td><td>${new Date(m.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td></tr>`;}).join('')||'<tr><td colspan="6">Nessuna marcatura</td></tr>';
   const g1=quadGeom(t).sides[0];
   const lg=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 12px;background:linear-gradient(90deg,#a6101e,#7d0a16);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="${logoSrc(1)}" style="height:52px;width:52px;border:0;margin:0"><img src="${logoSrc(2)}" style="height:52px;width:52px;border:0;margin:0"><div style="flex:1;margin-left:6px"><div style="font-size:15pt;font-weight:800;letter-spacing:.08em">VIGILI DEL FUOCO</div><div style="font-size:10pt;letter-spacing:.12em">USAR M SARDEGNA</div></div><div style="text-align:right"><div style="font-size:13pt;font-weight:800">USAR-TAC</div><div style="font-size:8.5pt">Report strutturale e settorializzazione</div></div></div>`;
   const wxr=S.wx&&S.wx.cur?`<tr><th>Meteo</th><td colspan="3">Vento da ${card16(S.wx.cur.dir)} ${Math.round(S.wx.cur.ws)} km/h, raffiche ${Math.round(S.wx.cur.wg)} km/h · ${Math.round(S.wx.cur.t)}°C · ${wxText(S.wx.cur.code)} · ${esc(upwindSide()||'')} (ore ${new Date(S.wx.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})})</td></tr>`:'';
@@ -2207,7 +2309,9 @@ function summaryText(){
     if(act.length){ L.push('▦ Settori:'); act.forEach(a=>L.push('  • '+a)); } }
   if(S.wx&&S.wx.cur){ const w=S.wx.cur; L.push(`🌬${S.wx.demo?' [DEMO]':''} Vento da ${card16(w.dir)} ${Math.round(w.ws)} km/h (raff. ${Math.round(w.wg)}) · ${Math.round(w.t)}°C · ${wxIcon(w.code,w.day??1)} ${wxText(w.code)}`); const up=upwindSide(); if(up) L.push(`   ↳ ${up}`); }
   const c=k=>S.markers.filter(m=>m.type===k).length;
-  if(S.markers.length){ L.push(`🧍 Vittime: viva L ${c('victimL')} · potenz. V ${c('victimV')} · deced. D ${c('victimD')}`); L.push(`⚠️ Pericoli ${c('hazard')} · Accessi ${c('access')} · Spazi vuoti ${c('void')} · Puntell. ${c('shore')}`);
+  if(S.markers.length){ L.push(`🧍 Marcature vittime: viva L ${c('victimL')} · potenz. V ${c('victimV')} · deced. D ${c('victimD')}`); L.push(`⚠️ Pericoli ${c('hazard')} · Accessi ${c('access')} · Spazi vuoti ${c('void')} · Puntell. ${c('shore')}`);
+    const sy=S.markers.filter(m=>m.type==='sym'); if(sy.length&&SYMOK()){ const vv=sy.filter(m=>m.sym==='vitt'); if(vv.length){ const su=k=>vv.reduce((a,m)=>a+(+m.d[k]||0),0); L.push(`🧍 Simboli vittime: L ${su('L')} · D ${su('D')} · estratti vivi ${su('Lx')} · recuperati ${su('Dx')}`); }
+      L.push('🔶 Simboli USAR:'); sy.forEach(m=>L.push(`  • S${m.n} ${symName(m)}${symLabel(m)?' '+symLabel(m):''} – ${floorLabel(m.floor)}${m.quad&&m.quad!=='—'?' '+m.quad:''}`)); }
     S.markers.filter(m=>m.note).forEach(m=>L.push(`  • ${MT[m.type].code}${m.n} ${floorLabel(m.floor)}: ${m.note}`)); }
   if((S.ops||[]).length){ L.push(`👷 Operatori in area: ${S.ops.length}`); S.ops.slice().sort((a,b)=>b.floor-a.floor).forEach(o=>L.push(`  • ${o.nome}${o.squadra?' ('+o.squadra+')':''} – ${floorLabel(o.floor)} · ${minsIn(o)} min${opOver(o)?' ⏱':''}`)); }
   L.push(`🕒 ${nowStr()} · ${S.meta.team}${S.meta.op?' · '+S.meta.op:''}`);
