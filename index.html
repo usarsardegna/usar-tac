@@ -138,6 +138,8 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .legend-row{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;font-size:10.5px;color:var(--mute)}
 .legend-row i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .mlist{display:flex;flex-direction:column;gap:6px}
+.mmkw{background:none!important;border:0!important}.mmk{display:flex;flex-direction:column;align-items:center;cursor:pointer}.mmk .ms{width:36px;height:36px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}.mmk .ms svg{width:100%;height:100%}
+.mmk b{white-space:nowrap;font:800 10px var(--mono);color:#111;background:rgba(255,255,255,.92);border-radius:4px;padding:0 4px;margin-top:1px}.mmk .mc{color:#fff;font:800 11px var(--mono);padding:2px 6px;border-radius:6px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .msym{width:30px;height:30px;flex:none;display:block}.msym svg{width:100%;height:100%}
 .sympal .scat{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.sympal .scat button{padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#111a2b;color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
 .sympal .scat button.on{background:var(--amber);color:#111;border-color:var(--amber)}
@@ -149,6 +151,14 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .symf .fl{display:grid;gap:7px}.symf .fr{display:flex;align-items:center;gap:6px}.symf .fr label{flex:1;font-size:12px;color:var(--mute)}.symf .fr .inp{max-width:170px}
 .symf .num{display:flex;align-items:center;gap:4px}.symf .num b{min-width:30px;text-align:center;font-size:16px}
 .symact{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.symf .num .ib{width:38px;height:38px;font-size:20px;font-weight:900}.symf .num b{min-width:38px;font-size:20px;border-radius:8px;padding:2px 0}
+.flash{animation:flash 1.1s ease-out}@keyframes flash{0%{background:#22c55e;color:#04120a;transform:scale(1.25)}100%{background:transparent;transform:scale(1)}}
+.pvflash{animation:pvf 1.1s ease-out}@keyframes pvf{0%{box-shadow:0 0 0 6px #22c55e}100%{box-shadow:0 0 0 0 transparent}}
+.symok{display:none;margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#14532d;border:1px solid #22c55e;color:#dcfce7;font-size:13px;font-weight:700}.symok.on{display:block}
+.vbtn{flex:1;min-width:190px;padding:12px 10px;border-radius:10px;border:2px solid;font-weight:900;font-size:14px;cursor:pointer;text-align:center;line-height:1.25}
+.vbtn small{display:block;font-weight:600;font-size:11.5px;opacity:.9}.vbtn.v{background:#15803d;border-color:#22c55e;color:#fff}.vbtn.d{background:#1f2937;border-color:#94a3b8;color:#fff}
+.vbtn:disabled{opacity:.35;cursor:not-allowed}
+.symlog{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;font-size:12px;color:var(--mute)}.symlog div{padding:2px 0}.symlog b{color:var(--text);font-family:var(--mono)}
 .coordall{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#0a101c}
 .coordall summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:12px;font-weight:800;color:#93c5fd}.coordall summary::-webkit-details-marker{display:none}
 .coordall .cr{display:flex;align-items:center;gap:6px;padding:5px 10px;border-top:1px solid var(--line)}.coordall .cr div{flex:1;min-width:0}.coordall .cr small{display:block;font-size:10.5px;color:var(--mute)}
@@ -256,6 +266,8 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .credit{flex-shrink:0;padding:7px 12px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .credit b{color:var(--mute);font-weight:600}
 .credit button{color:var(--mute);font-size:10.5px;text-decoration:underline}
+#mkTip{position:fixed;z-index:61;pointer-events:none;background:#0b1220f2;border:2px solid var(--amber);border-radius:10px;padding:6px 9px;display:flex;gap:8px;align-items:center;max-width:300px;font-size:12px;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#mkTip .ms{width:40px;height:40px;flex:none;background:#f3f4f6;border-radius:7px;padding:2px}#mkTip .ms svg{width:100%;height:100%}#mkTip small{display:block;color:var(--amber);font-weight:800;margin-top:2px}
 #opTip{position:fixed;z-index:60;pointer-events:none;background:#0b1220f2;border:1px solid #2563eb;border-radius:10px;padding:6px;display:flex;gap:8px;align-items:center;max-width:260px}
 #opTip img,#opTip .ini{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#2563eb;display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
 #opTip b{display:block;font-size:12.5px}#opTip span{font-size:10.5px;color:var(--mute)}
@@ -649,7 +661,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.5.1</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.5.3</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -733,7 +745,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.5.1</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.5.3</p>
     </div>
   </div>
 </div>
@@ -741,7 +753,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
   <div class="mbox"><div class="mhead"><h2 id="mTitle"></h2><div id="mActions" class="row"></div><button class="ib" onclick="closeModal()"><i data-lucide="x"></i></button></div><div class="mbody" id="mBody"></div></div>
 </div>
 <div id="printArea"></div>
-<div id="opTip" class="hidden"></div>
+<div id="opTip" class="hidden"></div><div id="mkTip" class="hidden"></div>
 
 <script>
 'use strict';
@@ -785,7 +797,7 @@ const TOOLS = [
 ];
 const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.5.1 · 03/12/2026'; const APP_V='v4.5.1';
+const APP_VER = '4.5.3 · 04/12/2026'; const APP_V='v4.5.3';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -1352,7 +1364,7 @@ function setSt(k){ pushUndo(); setSecVal(S.floor,ui.selQ,'st',k); renderSectors(
 function setSecTxt(key,v){ setSecVal(S.floor,ui.selQ,key,v); renderSectorsMatrixOnly(); drawPlanLive(); save(); }
 function renderSectorsMatrixOnly(){ const ed=$('#secEditor').innerHTML; const a=document.activeElement; const idx=[...$$('#secEditor input')].indexOf(a); renderSectors(); if(idx>=0){ const inp=$$('#secEditor input')[idx]; inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length);} }
 
-function renderMarkers(){
+function renderMarkers(){ if(map&&ui.view==='map') setTimeout(()=>updateMap(false),0);
   const only=$('#mOnlyFloor').checked; const list=S.markers.filter(m=>!only||m.floor===S.floor);
   const cnt={}; S.markers.forEach(m=>cnt[m.type]=(cnt[m.type]||0)+1);
   if(!list.length){ $('#mList').innerHTML=`<div class="empty">Nessuna marcatura. Scegli un simbolo nella barra strumenti e clicca sulla pianta o sul 3D.</div>`; return; }
@@ -1371,7 +1383,7 @@ function markerCard(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; if
     <label class="lb">Nota</label><input class="inp" value="${esc(m.note||'')}" oninput="noteM('${m.id}',this.value);renderMarkers();drawPlanLive()" placeholder="es. voce udita sotto la scala">${(ll=>coordList(ll.lat,ll.lng,'Coordinate della marcatura'))(toLatLng(m.x,m.z))}`,
     `<label class="btn sm amb"><i data-lucide="camera"></i>${m.foto?'Cambia foto':'Aggiungi foto'}<input type="file" accept="image/*" class="hidden" onchange="photoM('${m.id}',this.files[0])"></label>${m.foto?`<button class="btn sm" onclick="delPhotoM('${m.id}')"><i data-lucide="image-off"></i>Togli foto</button>`:''}<button class="btn sm" onclick="closeModal();delM('${m.id}')"><i data-lucide="trash-2"></i>Elimina</button>`); }
 function delPhotoM(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; m.foto=''; renderMarkers(); save(); markerCard(id); }
-function hitMarker(px,py){ let best=null,bd=18; S.markers.filter(m=>m.floor===S.floor).forEach(m=>{ const [x,y]=w2s(plan,plan.w,plan.h)(m.x,m.z); const d=Math.hypot(x-px,y-py); if(d<bd){bd=d;best=m;} }); return best; }
+function hitMarker(px,py){ let best=null,bd=22; const sz=Math.round(Math.max(26,Math.min(46,plan.s*1.6))); S.markers.filter(m=>m.floor===S.floor).forEach(m=>{ const [x,y]=w2s(plan,plan.w,plan.h)(m.x,m.z); const d=m.type==='sym'?Math.min(Math.hypot(x-px,y-sz*0.55-py)*22/Math.max(22,sz*0.62),Math.hypot(x-px,y+8-py)):Math.hypot(x-px,y-py); if(d<bd){bd=d;best=m;} }); return best; }
 function delM(id){ pushUndo(); S.markers=S.markers.filter(x=>x.id!==id); renderMarkers(); build3D(); drawPlanLive(); save(); }
 function focusM(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; if(m.floor!==S.floor) setFloor(m.floor); setView('plan'); plan.cx=m.x; plan.cz=m.z; plan.s=Math.max(plan.s,22); drawPlanLive(); }
 
@@ -1563,6 +1575,8 @@ function drawPlan(g,W,H,V,opt={}){
   // marcature
   S.markers.forEach(m=>{ const [x,y]=T(m.x,m.z); const M=MT[m.type];
     if(m.floor!==f){ g.beginPath(); g.arc(x,y,4,0,7); g.fillStyle=hexA(M.color,0.35); g.fill(); return; }
+    if(m.id===ui.hoverM&&!opt.print){ const sz0=m.type==='sym'?Math.round(Math.max(26,Math.min(46,V.s*1.6))):18, cy=m.type==='sym'?y-sz0*0.55:y, ph=(Date.now()%900)/900;
+      g.save(); g.beginPath(); g.arc(x,cy,sz0*0.72+3+ph*9,0,7); g.lineWidth=4; g.strokeStyle=`rgba(245,165,36,${1-ph})`; g.stroke(); g.beginPath(); g.arc(x,cy,sz0*0.72+2,0,7); g.lineWidth=3; g.strokeStyle='#f5a524'; g.stroke(); g.restore(); }
     if(m.type==='sym'){ const im=symImage(m.sym,m.d), sz=Math.round(Math.max(26,Math.min(46,V.s*1.6))*(opt.print?1.15:1));
       g.save(); g.translate(x,y-sz*0.55); if(symRot(m.sym)&&V.rot) g.rotate(V.rot); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=5; if(im._ok) g.drawImage(im,-sz/2,-sz/2,sz,sz); else { g.fillStyle=M.color; g.fillRect(-sz/2,-sz/2,sz,sz); } g.restore();
       const lab=`S${m.n}${symLabel(m)?' · '+symLabel(m):''}`; g.font='800 10px "JetBrains Mono",monospace'; g.textAlign='center'; g.textBaseline='middle'; g.lineWidth=3; g.strokeStyle='rgba(255,255,255,.95)'; g.strokeText(lab,x,y+8); g.fillStyle='#111'; g.fillText(lab,x,y+8);
@@ -1646,7 +1660,7 @@ plan.cv.addEventListener('pointermove',e=>{
     plan.s=Math.max(0.6,Math.min(120,P.s*d/P.d)); const da=Math.atan2(b.py-a.py,b.px-a.px)-P.ang; plan.rot=P.rot+(Math.abs(da)>0.12?da:0);
     anchorPlan(P.w,(a.px+b.px)/2,(a.py+b.py)/2); drawPlanLive(); updateCompass(); return; }
   const w=s2w(px,py); const D=plan.drag;
-  if(!D&&e.pointerType==='mouse') opTip(hitOp(px,py),e.clientX,e.clientY);
+  if(!D&&e.pointerType==='mouse'){ const ho=hitOp(px,py); opTip(ho,e.clientX,e.clientY); mkHover(ho?null:hitMarker(px,py),e.clientX,e.clientY); }
   if(D&&D.mode==='op'){ if(Math.hypot(px-D.px,py-D.py)>5) D.moved=true; if(D.moved){ const dd=dScr2w(px-D.px,py-D.py); D.op.x=D.ox+dd.x; D.op.z=D.oz+dd.z; drawPlanLive(); } return; }
   if(D){ if(Math.hypot(px-D.px,py-D.py)>5) D.moved=true;
     if(D.mode==='wall'){ const p=snapPoint(w,{x:plan.wallPrev.x1,z:plan.wallPrev.z1}); plan.wallPrev.x2=p.x; plan.wallPrev.z2=p.z; }
@@ -1672,7 +1686,7 @@ function endPtr(e){
   if(!D.moved&&e.type==='pointerup') planClick(w,px,py);
 }
 plan.cv.addEventListener('pointerup',endPtr); plan.cv.addEventListener('pointercancel',endPtr);
-plan.cv.addEventListener('pointerleave',()=>{ plan.hover=null; opTip(null); if(!plan.drag) drawPlanLive(); });
+plan.cv.addEventListener('pointerleave',()=>{ plan.hover=null; opTip(null); mkHover(null); if(!plan.drag) drawPlanLive(); });
 plan.cv.addEventListener('wheel',e=>{ e.preventDefault(); const {px,py}=evPos(e); const w=s2w(px,py);
   if(e.shiftKey||e.altKey){ const d=(e.deltaY||e.deltaX); plan.rot=(plan.rot||0)+Math.sign(d)*Math.PI/36; anchorPlan(w,px,py); drawPlanLive(); updateCompass(); return; }
   plan.s=Math.max(0.6,Math.min(120,plan.s*Math.exp(-e.deltaY*0.0015)));
@@ -1707,7 +1721,7 @@ function planClick(w,px,py){
 function addMarker(type,x,z){
   if(type==='sym'&&(!ui.symK||!SYMOK())){ symPalette(); return; }
   pushUndo(); const m={id:'m'+Date.now()+Math.floor(Math.random()*99),type,floor:S.floor,x,z,note:'',n:S.seq++,t:new Date().toISOString()};
-  if(type==='sym'){ m.sym=ui.symK; m.d=Object.assign(SYM().defaults(ui.symK),ui.symD||{}); m.quad=quadAt(x,z); if(symRot(m.sym)&&m.sym!=='nord'){ const r=symAlign(m.sym); if(r!=null) m.d.rot=r; } symRecent(m.sym); }
+  if(type==='sym'){ m.sym=ui.symK; m.symN=SYM().simboli[ui.symK].n; m.d=Object.assign(SYM().defaults(ui.symK),ui.symD||{}); m.quad=quadAt(x,z); if(symRot(m.sym)&&m.sym!=='nord'){ const r=symAlign(m.sym); if(r!=null) m.d.rot=r; } symRecent(m.sym); }
   S.markers.push(m); renderMarkers(); build3D(); drawPlanLive(); save();
   if(type==='sym'){ toast(`S${m.n} · ${SYM().simboli[m.sym].n} · ${floorLabel(m.floor)}${m.quad&&m.quad!=='—'?' · quadrante '+m.quad:''}`); if(SYM().simboli[m.sym].campi.some(c=>c.k!=='q')) symCard(m.id); return; }
   toast(`${MT[type].code}${m.n} · ${MT[type].label} · ${floorLabel(S.floor)}`);
@@ -1715,8 +1729,11 @@ function addMarker(type,x,z){
 /* ================= SIMBOLI USAR (simboli.js condiviso con USAR-BoO-MAP) ================= */
 const SYM=()=>window.USAR_SIMBOLI; const SYMOK=()=>!!(window.USAR_SIMBOLI&&window.USAR_SIMBOLI.simboli);
 const symImgs=new Map();
-function symSvg(k,d){ return SYMOK()&&SYM().simboli[k]?SYM().svg(k,d||{}):''; }
-function symRot(k){ return SYMOK()&&SYM().simboli[k]&&SYM().simboli[k].campi.some(c=>c.t==='rot'); }
+const SYM_FALLBACK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="14" fill="#fff" stroke="#ff6a00" stroke-width="8"/><text x="50" y="68" font-family="Arial" font-size="52" font-weight="900" text-anchor="middle" fill="#ff6a00">?</text></svg>';
+// BLINDATO: se il simbolo non c'è (simboli.js non caricato o chiave cambiata) si disegna un "?" arancione e i dati restano salvati: nulla sparisce
+function symSvg(k,d){ try{ return SYMOK()&&SYM().simboli[k]?SYM().svg(k,d||{}):SYM_FALLBACK; }catch(e){ return SYM_FALLBACK; } }
+function symKnown(m){ return SYMOK()&&!!SYM().simboli[m.sym]; }
+function symRot(k){ return !!(SYMOK()&&SYM().simboli[k]&&SYM().simboli[k].campi.some(c=>c.t==='rot')); }
 // immagine dello stesso SVG per la PIANTA (canvas) e per il 3D; quando è pronta ridisegna
 function symImage(k,d){ const key=k+'|'+JSON.stringify(d||{}); let im=symImgs.get(key);
   if(!im){ im=new Image(); im.onload=()=>{ im._ok=1; if(typeof drawPlanLive==='function') drawPlanLive(); needs3D=true; }; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(symSvg(k,d)); symImgs.set(key,im); if(symImgs.size>400) symImgs.delete(symImgs.keys().next().value); }
@@ -1728,9 +1745,17 @@ function quadAt(x,z){ const t=target(); if(!t||!t.obb) return '—'; if(!pointIn
 // rotazione che allinea Lato 1 / Quadranti al Lato 1 dell'edificio (gradi, senso orario dal nord)
 function symAlign(k){ const t=target(); const g=t&&quadGeom(t); if(!g) return null; const s1=g.sides[0]; const b=(Math.atan2(s1.nx,-s1.nz)*180/Math.PI+360)%360;
   return Math.round(((k==='lato1'?b+180:k==='quad'?b+90:b)%360+360)%360); }
+// simbolo/marcatura sotto il cursore: anello arancione che pulsa + etichetta "clic per aprire"
+function mkHover(m,cx,cy){ const id=m?m.id:null, el=$('#mkTip');
+  if(id!==ui.hoverM){ ui.hoverM=id; plan.cv.style.cursor=m?(ui.tool==='select'?'pointer':'copy'):''; drawPlanLive();
+    if(id&&!mkHover.t) mkHover.t=setInterval(()=>{ if(!ui.hoverM){ clearInterval(mkHover.t); mkHover.t=0; drawPlanLive(); return; } drawPlanLive(); },70); }
+  if(!m){ el.classList.add('hidden'); return; }
+  const sym=m.type==='sym', tit=sym?`S${m.n} · ${esc(symName(m))}`:`${MT[m.type].code}${m.n} · ${MT[m.type].label}`, sub=sym&&symLabel(m)?esc(symLabel(m))+' · ':'';
+  el.innerHTML=`${sym?`<span class="ms">${symSvg(m.sym,m.d)}</span>`:`<span class="mdot" style="background:${MT[m.type].color}">${MT[m.type].code}${m.n}</span>`}<div><b>${tit}</b><br>${sub}${floorLabel(m.floor)}${m.quad&&m.quad!=='—'?' · '+(m.quad==='esterno'?'esterno':'quad. '+m.quad):''}<small>${ui.tool==='select'?'▶ Clic per aprire e modificare':'Per aprirlo scegli prima «Seleziona»'}</small></div>`;
+  el.classList.remove('hidden'); el.style.left=Math.min(innerWidth-310,cx+16)+'px'; el.style.top=Math.max(8,cy-70)+'px'; }
 function symRecent(k){ try{ const a=JSON.parse(localStorage.getItem(LS_KEY+'_symr')||'[]').filter(x=>x!==k); a.unshift(k); localStorage.setItem(LS_KEY+'_symr',JSON.stringify(a.slice(0,8))); }catch(e){} }
-function symLabel(m){ const et=SYMOK()?SYM().etichetta(m.sym,m.d||{}):''; const q=m.d&&+m.d.q>1?'×'+m.d.q:''; return [et,q].filter(Boolean).join(' '); }
-function symName(m){ return SYMOK()&&SYM().simboli[m.sym]?SYM().simboli[m.sym].n:'Simbolo'; }
+function symLabel(m){ let et=''; try{ et=symKnown(m)?SYM().etichetta(m.sym,m.d||{}):''; }catch(e){} const q=m.d&&+m.d.q>1?'×'+m.d.q:''; return [et,q].filter(Boolean).join(' '); }
+function symName(m){ return symKnown(m)?SYM().simboli[m.sym].n:((m.symN||'Simbolo')+' (non riconosciuto)'); }
 // tavolozza: categorie + ricerca + ultimi usati
 function symPalette(cat){ if(!SYMOK()){ toast('File simboli.js non caricato'); return; } ui.symCat=cat||ui.symCat||'';
   openModal('Simboli USAR',`<div class="sympal"><input class="inp" id="symQ" placeholder="Cerca: vittime, gas, worksite, cancello, RCM…" oninput="symGrid()" autocomplete="off">
@@ -1746,7 +1771,7 @@ function symGrid(){ const q=(($('#symQ')||{}).value||'').trim().toLowerCase(); c
   $('#symG').innerHTML=h||'<div class="empty">Nessun simbolo trovato</div>'; }
 function symPick(k){ ui.symK=k; ui.symD=SYM().defaults(k); closeModal(); setTool('sym'); renderTools(); toast('Tocca la pianta o il 3D per mettere: '+SYM().simboli[k].n); }
 // finestra del simbolo "intelligente": campi del simbolo + piano + quadrante + note/foto + coordinate
-function symCard(id){ const m=S.markers.find(x=>x.id===id); if(!m||!SYMOK()) return; const s=SYM().simboli[m.sym]; if(!s){ markerCard(id); return; } m.d=m.d||{};
+function symCard(id){ const m=S.markers.find(x=>x.id===id); if(!m) return; if(!SYMOK()){ toast('File simboli.js non caricato: i dati del simbolo sono conservati'); return; } const s=SYM().simboli[m.sym]; if(!s){ openModal(`S${m.n} · simbolo non riconosciuto`,`<div class="symf"><div class="pv">${SYM_FALLBACK}</div><div class="fl"><div class="hint" style="margin:0">Questo simbolo (<b>${esc(m.symN||m.sym)}</b>) non c'è nel file <b>simboli.js</b> caricato. I suoi dati sono <b>conservati</b>: tornerà normale appena il file sarà di nuovo quello giusto.</div><div class="hint">Dati salvati: ${esc(Object.entries(m.d||{}).map(([k,v])=>k+' '+v).join(' · ')||'—')} · ${floorLong(m.floor)}${m.quad?' · '+m.quad:''}</div></div></div>`,`<button class="btn sm" onclick="closeModal();delM('${id}')"><i data-lucide="trash-2"></i>Elimina</button><button class="btn sm pri" onclick="closeModal()">Chiudi</button>`); return; } m.d=m.d||{};
   const t=target(), fls=floorsOf(t);
   const campo=c=>{ const v=m.d[c.k];
     if(c.t==='num') return `<div class="fr"><label>${esc(c.n)}</label><div class="num"><button class="ib" onclick="symNum('${id}','${c.k}',-1)">−</button><b id="sf_${c.k}">${+v||0}</b><button class="ib" onclick="symNum('${id}','${c.k}',1)">+</button></div></div>`;
@@ -1754,21 +1779,30 @@ function symCard(id){ const m=S.markers.find(x=>x.id===id); if(!m||!SYMOK()) ret
     if(c.t==='chk') return `<div class="fr"><label>${esc(c.n)}</label><input type="checkbox" ${v?'checked':''} onchange="symSet('${id}','${c.k}',this.checked?'1':'')" style="width:22px;height:22px"></div>`;
     if(c.t==='rot') return `<div class="fr"><label>${esc(c.n)}</label><button class="ib" onclick="symSet('${id}','rot',((+(S.markers.find(x=>x.id==='${id}').d.rot)||0)+315)%360,1)">⟲</button><b id="sf_rot" style="min-width:42px;text-align:center">${+v||0}°</b><button class="ib" onclick="symSet('${id}','rot',((+(S.markers.find(x=>x.id==='${id}').d.rot)||0)+45)%360,1)">⟳</button></div>${m.sym!=='nord'&&t?`<div class="symact"><button class="btn sm" onclick="symSet('${id}','rot',symAlign('${m.sym}'),1)">Allinea al Lato 1 dell'edificio</button></div>`:''}`;
     return `<div class="fr"><label>${esc(c.n)}</label><input class="inp" value="${esc(v??'')}" maxlength="${c.max||24}" oninput="symSet('${id}','${c.k}',this.value)"></div>`; };
-  const vit=m.sym==='vitt'?`<div class="symact"><button class="btn sm amb" onclick="symVitt('${id}','L')">🟢 Vivo estratto</button><button class="btn sm" onclick="symVitt('${id}','D')">⚫ Deceduto recuperato</button></div><div class="hint">Estratti: vivi ${+m.d.Lx||0} · deceduti ${+m.d.Dx||0}. Quando L e D arrivano a 0 il simbolo viene barrato.</div>`:'';
+  const L_=+m.d.L||0, D_=+m.d.D||0;
+  const vit=m.sym==='vitt'?`<div class="symact"><button class="vbtn v" ${L_?'':'disabled'} onclick="symVitt('${id}','L')">🟢 VIVO ESTRATTO<small>${L_?`vivi confermati ${L_} → ${L_-1} · estratti ${+m.d.Lx||0} → ${(+m.d.Lx||0)+1}`:'nessun vivo da estrarre (L = 0)'}</small></button><button class="vbtn d" ${D_?'':'disabled'} onclick="symVitt('${id}','D')">⚫ DECEDUTO RECUPERATO<small>${D_?`deceduti ${D_} → ${D_-1} · recuperati ${+m.d.Dx||0} → ${(+m.d.Dx||0)+1}`:'nessun deceduto da recuperare (D = 0)'}</small></button></div><div class="hint">Ogni tocco viene scritto nello <b>storico</b> qui sotto, nella nota e nel report. Quando L e D arrivano a 0 il simbolo viene barrato (tutte rimosse).</div>`:'';
   const ll=toLatLng(m.x,m.z);
-  openModal(`S${m.n} · ${s.n}`,`<div class="symf"><div class="pv" id="symPv">${symSvg(m.sym,m.d)}</div><div class="fl">
+  openModal(`S${m.n} · ${s.n}`,`<div class="symok" id="symOk"></div><div class="symf"><div class="pv" id="symPv">${symSvg(m.sym,m.d)}</div><div class="fl">
       <div class="hint" style="margin:0">${esc(s.d||'')}</div>${s.campi.map(campo).join('')}${vit}
       <div class="fr"><label>Piano</label><select class="inp" onchange="symMeta('${id}','floor',+this.value)">${fls.map(f=>`<option value="${f}" ${f===m.floor?'selected':''}>${floorLong(f)}</option>`).join('')}</select></div>
       <div class="fr"><label>Quadrante (calcolato dal punto)</label><select class="inp" onchange="symMeta('${id}','quad',this.value)">${['A','B','C','D','E','esterno','—'].map(q=>`<option ${m.quad===q?'selected':''}>${q}</option>`).join('')}</select></div>
       <div class="fr"><label>Nota</label><input class="inp" value="${esc(m.note||'')}" oninput="noteM('${id}',this.value);renderMarkers();drawPlanLive()" placeholder="es. sotto la scala"></div></div></div>
     ${m.foto?`<img src="${m.foto}" style="width:100%;max-height:40vh;object-fit:contain;border-radius:8px;background:#000;margin-top:8px">`:''}
+    ${(m.log||[]).length?`<div class="symlog"><b style="font-family:inherit">Storico modifiche</b>${m.log.slice(-8).reverse().map(e=>`<div><b>${esc(e.t)}</b> · ${esc(e.x)}</div>`).join('')}</div>`:'<div class="symlog">Storico modifiche: ancora nessuna. Ogni modifica viene salvata subito e scritta qui.</div>'}
     ${coordList(ll.lat,ll.lng,'Coordinate del simbolo')}`,
     `<label class="btn sm amb"><i data-lucide="camera"></i>${m.foto?'Cambia foto':'Foto'}<input type="file" accept="image/*" class="hidden" onchange="photoM('${id}',this.files[0])"></label><button class="btn sm" onclick="closeModal();focusM('${id}')"><i data-lucide="crosshair"></i>Mostra</button><button class="btn sm" onclick="closeModal();delM('${id}')"><i data-lucide="trash-2"></i>Elimina</button><button class="btn sm pri" onclick="closeModal()">Fatto</button>`); }
-function symUpd(m){ const pv=$('#symPv'); if(pv) pv.innerHTML=symSvg(m.sym,m.d); renderMarkers(); drawPlanLive(); build3D(); save(); }
-function symSet(id,k,v,re){ const m=S.markers.find(x=>x.id===id); if(!m) return; m.d[k]=v; if(k==='rot'){ const e=$('#sf_rot'); if(e) e.textContent=(+v||0)+'°'; } symUpd(m); }
-function symNum(id,k,d){ const m=S.markers.find(x=>x.id===id); if(!m) return; const c=SYM().simboli[m.sym].campi.find(x=>x.k===k); m.d[k]=Math.max(c&&c.min!=null?c.min:0,(+m.d[k]||0)+d); const e=$('#sf_'+k); if(e) e.textContent=m.d[k]; symUpd(m); }
-function symVitt(id,w){ const m=S.markers.find(x=>x.id===id); if(!m) return; if(!(+m.d[w]>0)){ toast(w==='L'?'Nessun vivo da estrarre':'Nessun deceduto da recuperare'); return; } pushUndo(); m.d[w]=+m.d[w]-1; m.d[w+'x']=(+m.d[w+'x']||0)+1; m.note=(m.note?m.note+' · ':'')+(w==='L'?'vivo estratto ':'deceduto recuperato ')+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); symUpd(m); symCard(id); toast(w==='L'?'🟢 Vivo estratto registrato':'⚫ Recupero registrato'); }
-function symMeta(id,k,v){ const m=S.markers.find(x=>x.id===id); if(!m) return; m[k]=v; symUpd(m); }
+function symUpd(m,msg){ const pv=$('#symPv'); if(pv){ pv.innerHTML=symSvg(m.sym,m.d); pv.classList.remove('pvflash'); void pv.offsetWidth; pv.classList.add('pvflash'); } renderMarkers(); drawPlanLive(); build3D(); save();
+  if(msg){ const ora=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); m.log=m.log||[]; const k=msg.split(':')[0], last=m.log[m.log.length-1];
+    if(last&&last.k===k&&Date.now()-last.ms<20000&&!/estratto|recuperato/.test(msg)){ last.x=msg; last.ms=Date.now(); last.t=ora; } else m.log.push({t:ora,x:msg,k,ms:Date.now()}); if(m.log.length>40) m.log.shift(); save();
+    const ok=$('#symOk'); if(ok){ ok.innerHTML=`✓ Salvato alle ${ora} · ${esc(msg)} — si vede subito su PIANTA, 3D, MAPPA e report`; ok.classList.add('on'); clearTimeout(symUpd.t); symUpd.t=setTimeout(()=>ok.classList.remove('on'),4000); } } }
+// riapre la scheda (per aggiornare pulsanti e storico) mantenendo il messaggio verde e il lampeggio dei numeri cambiati
+function symReopen(id,flash){ const ok0=$('#symOk'), keep=ok0?ok0.innerHTML:''; const sc=($('#modal .mb')||{}).scrollTop||0; symCard(id); const ok=$('#symOk'); if(ok&&keep){ ok.innerHTML=keep; ok.classList.add('on'); clearTimeout(symUpd.t); symUpd.t=setTimeout(()=>ok.classList.remove('on'),4000); } (flash||[]).forEach(symFlashEl); const pv=$('#symPv'); if(pv) pv.classList.add('pvflash'); }
+function symFieldName(m,k){ const c=SYM().simboli[m.sym].campi.find(x=>x.k===k); return c?c.n:(k==='rot'?'Rotazione':k); }
+function symFlashEl(id){ const e=$('#'+id); if(e){ e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); } }
+function symSet(id,k,v,re){ const m=S.markers.find(x=>x.id===id); if(!m) return; m.d[k]=v; if(k==='rot'){ const e=$('#sf_rot'); if(e) e.textContent=(+v||0)+'°'; symFlashEl('sf_rot'); } const c=SYM().simboli[m.sym].campi.find(x=>x.k===k); let vv=v; if(c&&c.t==='sel'){ const o=c.opt.find(o=>o[0]===String(v)); if(o) vv=o[1]; } if(c&&c.t==='chk') vv=v?'sì':'no'; symUpd(m,`${symFieldName(m,k)}: ${k==='rot'?(+v||0)+'°':(vv===''?'—':vv)}`); }
+function symNum(id,k,d){ const m=S.markers.find(x=>x.id===id); if(!m) return; const c=SYM().simboli[m.sym].campi.find(x=>x.k===k); m.d[k]=Math.max(c&&c.min!=null?c.min:0,(+m.d[k]||0)+d); const e=$('#sf_'+k); if(e) e.textContent=m.d[k]; symFlashEl('sf_'+k); symUpd(m,`${symFieldName(m,k)}: ${m.d[k]}`); if(m.sym==='vitt') symReopen(id,['sf_'+k]); }
+function symVitt(id,w){ const m=S.markers.find(x=>x.id===id); if(!m) return; if(!(+m.d[w]>0)){ toast(w==='L'?'Nessun vivo da estrarre':'Nessun deceduto da recuperare'); return; } pushUndo(); m.d[w]=+m.d[w]-1; m.d[w+'x']=(+m.d[w+'x']||0)+1; m.note=(m.note?m.note+' · ':'')+(w==='L'?'vivo estratto ':'deceduto recuperato ')+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); symUpd(m,w==='L'?`🟢 Vivo estratto (ora L ${m.d.L}, estratti ${m.d.Lx})`:`⚫ Deceduto recuperato (ora D ${m.d.D}, recuperati ${m.d.Dx})`); symReopen(id,['sf_'+w,'sf_'+w+'x']); toast(w==='L'?'🟢 Vivo estratto registrato':'⚫ Recupero registrato'); }
+function symMeta(id,k,v){ const m=S.markers.find(x=>x.id===id); if(!m) return; m[k]=v; symUpd(m,k==='floor'?`Piano: ${floorLong(v)}`:`Quadrante: ${v}`); }
 /* ================= COORDINATE (geo.js condiviso con USAR-BoO-MAP) ================= */
 function coordList(lat,lng,tit){ if(!window.USAR_GEO||lat==null) return ''; const L=USAR_GEO.tutti(lat,lng);
   return `<details class="coordall"><summary>📍 ${tit||'Coordinate in tutti i formati'} (UTM, MGRS, Gauss-Boaga…) ▾</summary>${L.map(x=>`<div class="cr"><div><small>${esc(x.n)}</small><code>${esc(x.v)}</code></div><button class="ib" title="Copia" onclick="copyText('${esc(x.v).replace(/'/g,"\\'")}','Copiato: ${esc(x.n)}')"><i data-lucide="copy"></i></button></div>`).join('')}
@@ -2201,7 +2235,7 @@ function initMap(){
   [mapL.osm,mapL.sat].forEach(l=>{ l.on('tileerror',()=>{tileErr++; checkTiles();}); l.on('tileload',()=>{tileOk++;}); });
   mapL.osm.addTo(map); if(catOn) mapL.cat.addTo(map);
   mapGroup=L.layerGroup().addTo(map);
-  map.on('zoomend viewreset',mapLayersPos); setTimeout(mapLayersSync,50);
+  map.on('zoomend viewreset',mapLayersPos); map.on('zoomend',()=>{ if(ui.view==='map') updateMap(false); }); setTimeout(mapLayersSync,50);
   map.on('click',e=>{ mapPickLL=e.latlng; $('#mapPick').classList.remove('hidden'); $('#mapPickTxt').textContent=`${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
     if(catOn) cadQuery(e.latlng.lat,e.latlng.lng).then(c=>{ if(mapPickLL===e.latlng) $('#mapPickTxt').textContent+=` · F.${c.foglio} P.${c.particella}`; }).catch(()=>{});
     mapGroup.eachLayer(l=>{ if(l.options&&l.options.pick) mapGroup.removeLayer(l); }); L.circleMarker(e.latlng,{radius:8,color:'#f5a524',weight:3,fillOpacity:0.3,pick:true}).addTo(mapGroup); });
@@ -2216,7 +2250,16 @@ function updateMap(fit){
     const sd=quadGeom(t).sides[0]; L.circleMarker(ll({x:sd.mid.x+sd.nx*2,z:sd.mid.z+sd.nz*2}),{radius:7,color:'#fff',weight:2,fillColor:'#e1251b',fillOpacity:1,interactive:false}).bindTooltip('Lato 1',{permanent:false}).addTo(mapGroup);
     if(fit) map.fitBounds(L.polygon(t.pts.map(ll)).getBounds(),{maxZoom:19,padding:[60,60]}); }
   else if(fit) map.setView([S.center.lat,S.center.lng],18);
+  mapMarkers(ll);
 }
+// MAPPA: stessi simboli della PIANTA (piano attivo pieno, altri piani sbiaditi); tocco → scheda
+function mapMarkers(ll){ if(!mapGroup||!window.L) return; ll=ll||(p=>{const q=toLatLng(p.x,p.z); return [q.lat,q.lng];});
+  const zm=map.getZoom(); if(zm<16) return; const sz=zm>=20?40:zm>=19?32:zm>=18?26:20, lab=zm>=19;   // più ci si avvicina, più sono grandi; scritte da zoom 19
+  S.markers.forEach(m=>{ const op=m.floor===S.floor?1:0.45; let html, w, h;
+    if(m.type==='sym'){ w=sz; h=sz+14; html=`<div class="mmk" style="opacity:${op}"><div class="ms" style="width:${sz}px;height:${sz}px">${symSvg(m.sym,m.d)}</div>${lab?`<b>S${m.n}${symLabel(m)?' · '+esc(symLabel(m)):''}</b>`:''}</div>`; }
+    else { const M=MT[m.type]; if(!M) return; w=44; h=22; html=`<div class="mmk" style="opacity:${op}"><span class="mc" style="background:${M.color}">${M.code}${m.n}</span></div>`; }
+    L.marker(ll(m),{icon:L.divIcon({className:'mmkw',html,iconSize:[w,h],iconAnchor:[w/2,m.type==='sym'?sz/2:11]}),title:`${m.type==='sym'?symName(m):MT[m.type].label} · ${floorLabel(m.floor)}`,zIndexOffset:m.floor===S.floor?500:0})
+      .on('click',()=>m.type==='sym'?symCard(m.id):markerCard(m.id)).addTo(mapGroup); }); }
 function mapPan(dx,dy){ if(map) map.panBy([dx*180,dy*180]); }
 function mapCenter(){ if(!map) return; const t=target(); if(t) updateMap(true); else map.setView([S.center.lat,S.center.lng],18); }
 function mapFitZone(){ if(!map) return; const d=S.radius/111320, e=S.radius/(111320*Math.cos(S.center.lat*Math.PI/180)); map.fitBounds([[S.center.lat-d,S.center.lng-e],[S.center.lat+d,S.center.lng+e]]); }
