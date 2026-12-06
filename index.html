@@ -330,6 +330,12 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .scard.eserc{background:#0b1a33;border-color:#3b82f6}.scard.eserc h3{color:#93c5fd}.scard.eserc .sbtn{background:#2563eb;color:#fff}
 .scard .nm{font-size:16px;font-weight:800;color:#fff}.scard .meta{display:flex;flex-wrap:wrap;gap:6px}.scard .meta span{background:#00000040;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;color:#e2e8f0}
 .scard .warn{color:#fbbf24;font-weight:700;font-size:12.5px}
+.sgreet{display:flex;align-items:center;gap:16px;border-radius:18px;padding:16px 20px;background:linear-gradient(105deg,#c8102e 0%,#a10f26 35%,#4a1520 70%,#232b3a 100%);position:relative;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.sgreet::after{content:'';position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;border:34px solid #ffffff10;pointer-events:none}
+.sgreet img{width:70px;height:70px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}.sgreet .g1{color:#ffd9d6;font-size:14px}.sgreet .g2{color:#fff;font-size:22px;font-weight:800;line-height:1.15}.sgreet .g3{color:#ffd9d6;font-size:14px;margin-top:2px}
+.sgreet .pill{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 12px;border-radius:999px;background:#00000038;border:1px solid #ffffff30;color:#fff;font-weight:700;font-size:14px}.sgreet .pill .ic{font-size:20px;line-height:1}
+.sgreet .gb{margin-left:auto;display:flex;flex-direction:column;gap:8px;z-index:1}.sgreet .gb button{background:#0b1220cc;border:1px solid #ffffff30;color:#fff;border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+@media (max-width:820px){ .sgreet{padding:12px 14px;gap:10px;align-items:flex-start} .sgreet img{width:46px;height:46px} .sgreet>div:nth-child(2){flex:1} .sgreet .g2{font-size:19px} .sgreet .g1,.sgreet .g3{font-size:12.5px} .sgreet .gb{position:absolute;top:10px;right:10px;flex-direction:row;gap:6px} .sgreet .gb button{padding:6px 9px;font-size:15px} .sgreet .bt{display:none} .sgreet .pill{font-size:12.5px;flex-wrap:wrap;gap:5px;margin-left:-56px} }
 .snow{display:flex;gap:10px;flex-wrap:wrap}.snow div{flex:1;min-width:200px;background:#0e1626;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .snow i{width:24px;height:24px;color:#93c5fd;flex:none}.snow b{display:block;font-size:15px}.snow small{color:var(--mute);font-size:12px}
 .sarch{background:#0e1626;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sarch summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.sarch summary::-webkit-details-marker{display:none}
@@ -687,7 +693,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6.2</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -697,7 +703,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <button data-v="3d" class="on"><i data-lucide="box"></i>3D</button>
         <button data-v="plan"><i data-lucide="layout-grid"></i>PIANTA</button>
         <button data-v="map"><i data-lucide="map"></i>MAPPA</button>
-        <button data-v="meteo"><i data-lucide="wind"></i>METEO</button>
+        <button data-v="meteo"><span id="wxBtnIco" style="display:none;font-size:16px;line-height:1"></span><i data-lucide="wind" id="wxBtnWind"></i>METEO</button>
       </div>
       <div class="floors" id="floors"></div>
       <div class="sp"></div>
@@ -772,7 +778,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6.2</p>
     </div>
   </div>
 </div>
@@ -825,7 +831,7 @@ const TOOLS = [
 ];
 const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.6 · 06/12/2026'; const APP_V='v4.6';
+const APP_VER = '4.6.2 · 06/12/2026'; const APP_V='v4.6.2';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -2428,6 +2434,7 @@ function doNew(){ closeModal(); try{ archPut(); }catch(e){} if(SHARE) stopShare(
    SCHERMATA DI INIZIO · nuovo / riprendi / esercitazione / archivio (ultimi 10 sul dispositivo)
    ===================================================================== */
 const ARCH_KEY=LS_KEY+'_arch';
+function saluto(){ const h=new Date().getHours(); return h<5?'Buonasera':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'; }
 function hasWork(){ return !!(target()||(S.markers||[]).length||(S.ops||[]).length); }
 function archList(){ try{ return JSON.parse(localStorage.getItem(ARCH_KEY)||'[]'); }catch(e){ return []; } }
 function archSave(a){ for(let i=0;i<12;i++){ try{ localStorage.setItem(ARCH_KEY,JSON.stringify(a)); return true; }catch(e){ if(a.length>1) a.pop(); else return false; } } return false; }
@@ -2440,7 +2447,7 @@ function archPut(){ if(!hasWork()) return; const i=scnInfo(S); let data;
   archSave(a.slice(0,10)); }
 function agoTxt(t){ if(!t) return 'data non nota'; const m=Math.round((Date.now()-t)/60000); if(m<1) return 'adesso'; if(m<60) return m+' min fa'; const h=Math.round(m/60); if(h<24) return h+(h===1?' ora fa':' ore fa'); const d=Math.round(h/24); return d+(d===1?' giorno fa':' giorni fa'); }
 function dtTxt(t){ return new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }
-function showStart(){ if(window.__VIS||/[?&](quadro|visore)\b/.test(location.search)) return; renderStart(); $('#startScr').classList.remove('hidden'); }
+function showStart(){ if(window.__VIS||/[?&](quadro|visore)\b/.test(location.search)) return; if(!(S.wx&&Date.now()-S.wx.at<30*60000)&&(target()||S.source!=='none')) setTimeout(()=>loadWeather(false),300); renderStart(); $('#startScr').classList.remove('hidden'); }
 function hideStart(){ $('#startScr').classList.add('hidden'); setTimeout(()=>{ resize3D(); planResize(); drawPlanLive(); },60); }
 function renderStart(){ const el=$('#startScr'); if(!el) return; const w=hasWork(), i=scnInfo(S), age=S.tMod?Date.now()-S.tMod:null, old=w&&(age==null||age>24*3600000);
   const now=Date.now(), fresh=(LIVE.list||[]).filter(p=>now-(p.ts||0)<10*60000);
@@ -2448,14 +2455,19 @@ function renderStart(){ const el=$('#startScr'); if(!el) return; const w=hasWork
   const wx=S.wx&&S.wx.cur&&Date.now()-S.wx.at<3*3600000?S.wx.cur:null; const arch=archList();
   el.innerHTML=`<div class="sh"><img src="${LOGO_EMB[1]}" alt=""><img src="${LOGO_EMB[2]}" alt=""><div><b>VIGILI DEL FUOCO</b><small>USAR M SARDEGNA</small></div>
       <div class="tt"><b>USAR-TAC</b><small>Tattica · Analisi · Coordinamento</small></div></div>
-    <div class="sb"><h2>Cosa vuoi fare?<small>Scegli da dove partire. Niente va perso: l'intervento precedente resta nell'archivio qui sotto.</small></h2>
+    <div class="sb">
+    <div class="sgreet"><img src="${LOGO_EMB[2]}" alt=""><div style="min-width:0;z-index:1"><div class="g1">${saluto()},</div><div class="g2">${esc((WHO&&WHO.nome)||'operatore USAR')}</div>
+        <div class="g3">${(d=>d.charAt(0).toUpperCase()+d.slice(1))(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</div>
+        <div class="pill">📍 ${wx?`<span class="ic">${wxIcon(wx.code,wx.day??1)}</span>${Math.round(wx.t)}° ${wx.code!=null?esc(wxText(wx.code)):''} · 💨 ${Math.round(wx.ws)} km/h ${card16(wx.dir)}${wx.wg!=null?' · raff. '+Math.round(wx.wg):''}`:'meteo: scegli il luogo dell\'intervento'}</div></div>
+      <div class="gb"><button onclick="whoChange()" title="Cambia chi sta usando l'app">👤<span class="bt"> Cambia utente</span></button><button onclick="lockApp()" title="Blocca l'app: alla prossima apertura chiede il PIN">🔒<span class="bt"> Blocca</span></button></div></div>
+    <h2>Cosa vuoi fare?<small>Scegli da dove partire. Niente va perso: l'intervento precedente resta nell'archivio qui sotto.</small></h2>
     <div class="scards">
       <div class="scard nuovo"><h3><i data-lucide="siren"></i>NUOVO INTERVENTO</h3><p>Parti da zero sul luogo dell'intervento.</p>
         <button class="sbtn" onclick="startNuovo('gps')"><i data-lucide="locate-fixed"></i><span>Sono sul posto<small>usa la mia posizione GPS</small></span></button>
         <button class="sbtn alt" onclick="startNuovo('cerca')"><i data-lucide="search"></i><span>Cerca indirizzo o coordinate<small>via, località, UTM, MGRS, link mappa</small></span></button></div>
       <div class="scard riprendi ${w?(old?'old':''):'vuoto'}"><h3><i data-lucide="play"></i>RIPRENDI</h3>
-        ${w?`<div class="nm">${esc(i.nome)}</div><div class="meta"><span>🕑 ${agoTxt(S.tMod)}</span><span>👷 ${i.ops} in area</span><span>📍 ${i.mk} marcature</span><span>✅ ${i.sec} settori bonificati</span></div>
-          ${old?`<div class="warn">⚠ Intervento vecchio (${agoTxt(S.tMod)}): controlla che sia quello giusto.</div>`:''}
+        ${w?`<div class="nm">${esc(i.nome)}</div><div class="meta"><span>🕑 ${S.tMod?agoTxt(S.tMod):'data non nota'}</span><span>👷 ${i.ops} in area</span><span>📍 ${i.mk} marcature</span><span>✅ ${i.sec} settori bonificati</span></div>
+          ${old?`<div class="warn">⚠ ${S.tMod?`Intervento vecchio (${agoTxt(S.tMod)})`:'Data dell\'ultima modifica non nota (intervento di una versione precedente)'}: controlla che sia quello giusto.</div>`:''}
           <button class="sbtn" onclick="hideStart()" style="margin-top:auto"><i data-lucide="play"></i><span>Continua questo intervento</span></button>`
          :`<p>Nessun intervento in corso su questo dispositivo.</p><button class="sbtn" style="margin-top:auto" disabled><i data-lucide="play"></i><span>Niente da riprendere</span></button>`}</div>
       <div class="scard eserc"><h3><i data-lucide="graduation-cap"></i>ESERCITAZIONE</h3><p>Edificio di prova con dati finti, per addestramento e dimostrazioni. L'intervento vero resta salvato nell'archivio.</p>
@@ -2463,8 +2475,6 @@ function renderStart(){ const el=$('#startScr'); if(!el) return; const w=hasWork
     </div>
     <div class="snow">
       <div><i data-lucide="radio"></i><span><b>${fresh.length} trasmettono la posizione</b><small>${fresh.length?`telefoni ${cnt('tel')} · tracker ${cnt('mesh')} · radio ${cnt('radio')}`:'nessuno negli ultimi 10 minuti'}</small></span></div>
-      <div><i data-lucide="wind"></i><span><b>${wx?`Vento da ${card16(wx.dir)} · ${Math.round(wx.ws)} km/h`:'Meteo: —'}</b><small>${wx?`${Math.round(wx.t)}° · ultimo luogo aperto`:'si aggiorna quando scegli il luogo'}</small></span></div>
-      <div><i data-lucide="clock"></i><span><b>${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</b><small>${new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</small></span></div>
     </div>
     <details class="sarch" ${arch.length&&arch.length<4?'open':''}><summary><i data-lucide="archive"></i>Archivio interventi su questo dispositivo (${arch.length}/10) ▾</summary>
       ${arch.length?arch.map(a=>`<div class="ar"><div><b>${esc(a.nome)}</b><small>${dtTxt(a.tMod||a.t)} · ${a.ops} operatori · ${a.mk} marcature · ${a.sec} settori bonificati</small></div>
@@ -2504,7 +2514,7 @@ async function loadWeather(force){
     save();
   }catch(e){ if(S.source==='demo'&&(!S.wx||S.wx.demo)){ S.wx={demo:true,at:Date.now(),lat:ll.lat,lng:ll.lng,cur:{t:17,rh:68,pr:0,code:2,ws:24,dir:315,wg:41},hours:[0,1,2,3,4,5].map(i=>({h:String((new Date().getHours()+2*(i+1))%24).padStart(2,'0')+':00',t:17-i*0.6,pp:10+i*5,ws:22+i*2,wg:38+i*3,dir:315-i*8,code:2}))}; }
     else if(!S.wx) { $('#wxBody').innerHTML=`<div class="empty">Dati meteo non disponibili (rete).<br>Usa <b>Windy</b> dai collegamenti rapidi.</div>`; } else { S.wx.err=1; } }
-  wxBusy=false; renderWeather();
+  wxBusy=false; renderWeather(); _startRefresh();
 }
 function upwindSide(){
   const t=target(); if(!t||!S.wx||!S.wx.cur) return ''; const Q=quadGeom(t); const from=S.wx.cur.dir;
@@ -2526,6 +2536,7 @@ function renderWeather(){
     ${upwindSide()?`<p class="hint" style="margin-top:8px">Rispetto all'obiettivo: <b>${upwindSide()}</b> · polveri e fumi vanno verso ${card16(c.dir+180)}.</p>`:''}
     ${strong||storm?`<div class="wxwarn">⚠ ${storm?'Temporale in corso o previsto. ':''}${strong?'Vento forte: attenzione a gru, teli, elementi pericolanti e lavori in quota.':''}</div>`:''}`;
   chip.style.display=''; chip.innerHTML=`${wxIcon(c.code,c.day??1)} ${arrowSvg(c.dir).replace('<svg','<svg style="width:14px;height:14px"')}${card16(c.dir)} ${Math.round(c.ws)} km/h · ${Math.round(c.t)}°`;
+  { const bi=$('#wxBtnIco'), bw=$('#wxBtnWind'); if(bi){ bi.textContent=wxIcon(c.code,c.day??1); bi.style.display=bi.textContent?'':'none'; if(bw) bw.style.display=bi.textContent?'none':''; } }
   const wc=$('#windChip'); wc.innerHTML=`${wxIcon(c.code,c.day??1)} VENTO ${card16(c.dir)}<br>${Math.round(c.ws)} km/h · raff. ${Math.round(c.wg)}`; wc.classList.toggle('hidden',ui.view==='map'||ui.view==='meteo');
   updateCompass();
 }
@@ -2845,7 +2856,7 @@ async function whoAsk(){
 function whoFilter(){ const el=$('#whoList'); if(!el) return; const q=($('#whoQ').value||'').toLowerCase().trim();
   const L=_whoList.map((r,i)=>({...r,i})).filter(r=>!q||(r.nome+' '+r.sq).toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome)).slice(0,60);
   el.innerHTML=L.length?L.map(r=>`<button class="oprow" style="width:100%;text-align:left" onclick="whoPick(${r.i})"><span class="av">${esc(initials(r.nome))}</span><div class="t"><div>${esc(r.nome)}</div><small>${esc([r.ru,r.sq].filter(Boolean).join(' · '))}</small></div></button>`).join(''):'<div class="empty">Nessun nome trovato</div>'; }
-function whoSet(nome,inList,codici){ WHO={nome,inList,codici:codici||[],t:Date.now()}; try{ localStorage.setItem(LS_KEY+'_who',JSON.stringify(WHO)); }catch(e){} closeModal(); renderLink(); logAccess('primo accesso',true); toast('Benvenuto/a '+nome); setTimeout(postWho,500); }
+function whoSet(nome,inList,codici){ WHO={nome,inList,codici:codici||[],t:Date.now()}; try{ localStorage.setItem(LS_KEY+'_who',JSON.stringify(WHO)); }catch(e){} closeModal(); _startRefresh(); renderLink(); logAccess('primo accesso',true); toast('Benvenuto/a '+nome); setTimeout(postWho,500); }
 function whoPick(i){ const r=_whoList[i]; if(r) whoSet(r.nome,true,r.codici); }
 function whoOut(){ const v=($('#whoFree').value||'').trim(); if(v.length<4){ toast('Scrivi nome e cognome'); return; } whoSet(v,false); }
 function whoChange(){ try{ localStorage.removeItem(LS_KEY+'_who'); }catch(e){} WHO=null; whoAsk(); }
