@@ -148,7 +148,8 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .sympal .sgrid button:hover{border-color:var(--amber);box-shadow:0 0 0 2px #f5a52455}.sympal .sgrid .sv{width:52px;height:52px}.sympal .sgrid .sv svg{width:100%;height:100%}
 .sympal h4{margin:10px 0 4px;font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
 .symf{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}.symf .pv{background:#f3f4f6;border-radius:10px;padding:8px}.symf .pv svg{width:100%;height:auto;display:block}
-.symf .fl{display:grid;gap:7px}.symf .fr{display:flex;align-items:center;gap:6px}.symf .fr label{flex:1;font-size:12px;color:var(--mute)}.symf .fr .inp{max-width:170px}
+.symf .fl{display:grid;gap:7px}
+@media (max-width:600px){ .symf{grid-template-columns:1fr} .symf .pv{width:120px;justify-self:center} .symf .fr .inp{max-width:none} .vbtn{min-width:0} }.symf .fr{display:flex;align-items:center;gap:6px}.symf .fr label{flex:1;font-size:12px;color:var(--mute)}.symf .fr .inp{max-width:170px}
 .symf .num{display:flex;align-items:center;gap:4px}.symf .num b{min-width:30px;text-align:center;font-size:16px}
 .symact{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .symf .num .ib{width:38px;height:38px;font-size:20px;font-weight:900}.symf .num b{min-width:38px;font-size:20px;border-radius:8px;padding:2px 0}
@@ -661,7 +662,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.5.3</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.5.4</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -745,7 +746,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.5.3</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.5.4</p>
     </div>
   </div>
 </div>
@@ -797,7 +798,7 @@ const TOOLS = [
 ];
 const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.5.3 · 04/12/2026'; const APP_V='v4.5.3';
+const APP_VER = '4.5.4 · 06/12/2026'; const APP_V='v4.5.4';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -992,7 +993,9 @@ function autoSide1(b){
     if(d<bd){bd=d;best=k;} }
   return best;
 }
-function sec(f,q){ const k=f+'|'+q; return S.sectors[k] || {st:'todo',sq:'',note:''}; }
+function sec(f,q){ const k=f+'|'+q, v=S.sectors[k]; if(v&&!ST[v.st]) v.st='todo'; return v || {st:'todo',sq:'',note:''}; }
+// scenari vecchi o importati: un tipo di marcatura sconosciuto diventa "Pericolo" (con nota), invece di bloccare l'app
+function fixMarkers(){ S.markers=(S.markers||[]).filter(Boolean); S.markers.forEach(m=>{ if(!MT[m.type]){ m.note=(m.note?m.note+' · ':'')+'tipo '+m.type; m.type='hazard'; } if(m.type==='sym'&&!m.d) m.d={}; }); }
 function setSecVal(f,q,key,val){ const k=f+'|'+q; S.sectors[k]={...sec(f,q),[key]:val}; }
 
 /* ---------------- RETE: NOMINATIM + OVERPASS ---------------- */
@@ -1226,7 +1229,7 @@ function save(){ if(window.__VIS) return; clearTimeout(saveT); saveT=setTimeout(
       catch(__){ $('#saveState').textContent='non salvato'; } } }
   shareAfterSave();
 },500); }
-function restore(){ try{ const j=JSON.parse(localStorage.getItem(LS_KEY)); if(j&&j.v===2){ S={...defaultState(),...j}; S.ops=S.ops||[]; S.buildings.forEach(finalizeBuilding); return true; } }catch(e){} return false; }
+function restore(){ try{ const j=JSON.parse(localStorage.getItem(LS_KEY)); if(j&&j.v===2){ S={...defaultState(),...j}; fixMarkers(); S.ops=S.ops||[]; S.buildings.forEach(finalizeBuilding); return true; } }catch(e){} return false; }
 function pushUndo(){ if(typeof SHARE!=='undefined'&&SHARE&&SHARE.mode==='follow'){ toast('Modalità SEGUI: le modifiche si fanno sul tablet che condivide'); throw new Error('sola lettura'); }
   undoStack.push(JSON.stringify({ops:S.ops,markers:S.markers,walls:S.walls,sectors:S.sectors,buildings:S.buildings.map(b=>({...b,obb:undefined})),targetId:S.targetId,seq:S.seq})); if(undoStack.length>60) undoStack.shift(); }
 function undo(){
@@ -2315,7 +2318,8 @@ function buildTavola(){
   return {canvas:c};
 }
 function wrap(g,txt,x,y,w,lh,max){ const words=txt.split(' '); let line='',n=0; for(const wd of words){ const tl=line?line+' '+wd:wd; if(g.measureText(tl).width>w&&line){ g.fillText(line,x,y); y+=lh; line=wd; if(++n>=max-1){ break; } } else line=tl; } g.fillText(line,x,y); }
-function exportTavola(){
+function exportTavola(){ symPreload().then(_exportTavola); }
+function _exportTavola(){
   if(!target()){ toast('Nessun edificio obiettivo'); return; }
   let url; try{ url=buildTavola().canvas.toDataURL('image/png'); }catch(e){ const b=ui.base; ui.base='plastico'; url=buildTavola().canvas.toDataURL('image/png'); ui.base=b; build3D(); }
   const name=`USAR_TAVOLA_${(S.cad.foglio?'F'+S.cad.foglio+'_P'+S.cad.particella:'obiettivo')}_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'')}.png`;
@@ -2323,7 +2327,8 @@ function exportTavola(){
   openModal('Tavola operativa',`<img src="${url}" alt="Tavola">`,`<button class="btn pri sm" onclick="dl(window._tav.url,window._tav.name)"><i data-lucide="download"></i>Scarica PNG</button>`);
 }
 function dl(url,name){ try{ const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast('Download avviato · se non parte, tieni premuto sull\'immagine e salva'); }catch(e){ toast('Download non disponibile: tieni premuto sull\'immagine'); } }
-function openReport(){
+function openReport(){ symPreload().then(_openReport); }
+function _openReport(){
   const t=target(); if(!t){ toast('Nessun edificio obiettivo'); return; }
   let tav; try{ tav=buildTavola().canvas.toDataURL('image/png'); }catch(e){ const b=ui.base; ui.base='plastico'; tav=buildTavola().canvas.toDataURL('image/png'); ui.base=b; build3D(); }
   let img3=null; try{ img3=snapshot3D(1400,900); }catch(e){}
@@ -2380,7 +2385,7 @@ function exportJSON(){
   const url=URL.createObjectURL(new Blob([txt],{type:'application/json'})); const name=`USAR-TAC_scenario_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'')}.json`;
   dl(url,name);
 }
-function importJSON(file){ if(!file) return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); if(j.v!==2) throw 0; pushUndo(); S={...defaultState(),...j}; S.buildings.forEach(finalizeBuilding); loadOvFromState(); fillInputs(); refreshAll(true); toast('Scenario importato'); }catch(e){ toast('File non valido'); } }; r.readAsText(file); }
+function importJSON(file){ if(!file) return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); if(j.v!==2) throw 0; pushUndo(); S={...defaultState(),...j}; fixMarkers(); S.buildings.forEach(finalizeBuilding); loadOvFromState(); fillInputs(); refreshAll(true); toast('Scenario importato'); }catch(e){ toast('File non valido'); } }; r.readAsText(file); }
 function newScenario(){ const used=target()||(S.ops||[]).length||S.markers.length;
   openModal('Nuovo intervento',`<p style="font-size:13px;line-height:1.55">Si pulisce tutto e si torna alla <b>partenza</b>: edificio, settori, marcature, muri, operatori in area e dati intervento.<br>Restano: <b>elenco operatori</b>, collegamento al foglio, indirizzi recenti.</p>${used?'<p class="hint" style="margin-top:8px">Se lo scenario attuale ti serve ancora, premi prima <b>Esporta</b> (o fai il Report).</p>':''}`,
   `${used?'<button class="btn sm" onclick="exportJSON()"><i data-lucide="download"></i>Esporta prima</button>':''}<button class="btn pri sm" onclick="doNew()"><i data-lucide="house"></i>Nuovo intervento</button>`); }
@@ -2654,7 +2659,7 @@ function startFollow(i){ const x=window._scnList[i]; if(!x) return; closeModal()
 async function pollFollow(){ clearTimeout(followT); if(!SHARE||SHARE.mode!=='follow') return;
   try{ const j=await api('scn_get',{id:SHARE.id,since:SHARE.ts||0},null,45000);
     if(j.changed){ const d=typeof j.data==='string'?JSON.parse(j.data):j.data; const first=!SHARE.ts; const fl=S.floor;
-      const oldMk=new Set(S.markers.map(m=>m.id)); S={...defaultState(),...d}; S.ops=S.ops||[]; S.buildings.forEach(finalizeBuilding); if(VIS.on){ visFloorIn(d.floor,fl,first); if(!first) S.markers.filter(m=>!oldMk.has(m.id)).forEach(m=>toast('📍 Nuova marcatura '+MT[m.type].code+m.n+' · '+floorLabel(m.floor))); } else if(!first) S.floor=fl; loadOvFromState(); fillInputs(); SHARE.ts=j.ts; applyLive(); if(d.viewBase&&d.viewBase!==ui.base) setBase(d.viewBase); refreshAll(first); if(first) toast('Scenario «'+SHARE.name+'» caricato'); if(VIS.on){ renderVis(); if(first) visLayout(); } }
+      const oldMk=new Set(S.markers.map(m=>m.id)); S={...defaultState(),...d}; fixMarkers(); S.ops=S.ops||[]; S.buildings.forEach(finalizeBuilding); if(VIS.on){ visFloorIn(d.floor,fl,first); if(!first) S.markers.filter(m=>!oldMk.has(m.id)).forEach(m=>toast('📍 Nuova marcatura '+MT[m.type].code+m.n+' · '+floorLabel(m.floor))); } else if(!first) S.floor=fl; loadOvFromState(); fillInputs(); SHARE.ts=j.ts; applyLive(); if(d.viewBase&&d.viewBase!==ui.base) setBase(d.viewBase); refreshAll(first); if(first) toast('Scenario «'+SHARE.name+'» caricato'); if(VIS.on){ renderVis(); if(first) visLayout(); } }
     SHARE.got=Date.now(); SHARE.err=''; }catch(e){ SHARE.err=e.message; }
   saveLinkState(); renderShareBar(); if(VIS.on) renderVis(); followT=setTimeout(pollFollow,15000); }
 function stopShare(){ clearTimeout(followT); clearTimeout(pushT); SHARE=null; saveLinkState(); renderLink(); renderShareBar(); }
