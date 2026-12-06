@@ -267,6 +267,7 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .credit{flex-shrink:0;padding:7px 12px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .credit b{color:var(--mute);font-weight:600}
 .credit button{color:var(--mute);font-size:10.5px;text-decoration:underline}
+#exBanner{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:8;background:#1d4ed8;color:#fff;font:800 13px Inter,sans-serif;letter-spacing:.06em;padding:6px 16px;border-radius:999px;border:2px solid #93c5fd;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;white-space:nowrap}
 #mkTip{position:fixed;z-index:61;pointer-events:none;background:#0b1220f2;border:2px solid var(--amber);border-radius:10px;padding:6px 9px;display:flex;gap:8px;align-items:center;max-width:300px;font-size:12px;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #mkTip .ms{width:40px;height:40px;flex:none;background:#f3f4f6;border-radius:7px;padding:2px}#mkTip .ms svg{width:100%;height:100%}#mkTip small{display:block;color:var(--amber);font-weight:800;margin-top:2px}
 #opTip{position:fixed;z-index:60;pointer-events:none;background:#0b1220f2;border:1px solid #2563eb;border-radius:10px;padding:6px;display:flex;gap:8px;align-items:center;max-width:260px}
@@ -311,6 +312,30 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .pad3d button.wide{width:auto;padding:0 10px;font-size:11px;gap:6px;display:flex;align-items:center}
 .baseSeg button{padding:0 9px}
 /* MODAL */
+.start{position:fixed;inset:0;z-index:1500;background:radial-gradient(circle at 50% 0%,#1a2440,#080d17 70%);overflow:auto;display:flex;flex-direction:column}
+.start .sh{display:flex;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(90deg,#a6101e 0%,#910d1a 60%,#7a0b16 100%);flex-shrink:0}
+.start .sh img{width:46px;height:46px}.start .sh b{display:block;font:800 19px/1.1 Inter,sans-serif;letter-spacing:.06em;color:#fff}.start .sh small{display:block;color:#ffd9d6;font-weight:700;letter-spacing:.12em;font-size:12px}
+.start .sh .tt{margin-left:auto;text-align:right;color:#fff}.start .sh .tt b{font-family:var(--mono);letter-spacing:.08em}.start .sh .tt small{letter-spacing:0;font-weight:600;color:#ffd9d6}
+.start .sb{width:min(1100px,100%);margin:0 auto;padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px}
+.start h2{margin:0;font-size:22px;color:var(--text)}.start h2 small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:3px}
+.scards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid;min-height:210px}
+.scard h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px;letter-spacing:.02em}.scard p{margin:0;font-size:13px;line-height:1.45;color:#cbd5e1}
+.scard .sbtn{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:11px;border:0;font:800 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.scard .sbtn small{display:block;font-weight:600;font-size:11.5px;opacity:.85}.scard .sbtn i{width:22px;height:22px;flex:none}
+.scard.nuovo{background:#2a0c12;border-color:#dc2626}.scard.nuovo h3{color:#fca5a5}.scard.nuovo .sbtn{background:#dc2626;color:#fff}.scard.nuovo .sbtn.alt{background:#3b1219;color:#fff;border:1px solid #7f1d1d}
+.scard.riprendi{background:#2a1d06;border-color:#f59e0b}.scard.riprendi h3{color:#fcd34d}.scard.riprendi .sbtn{background:#f59e0b;color:#111}
+.scard.riprendi.old{background:#1a1f29;border-color:#64748b}.scard.riprendi.old h3{color:#cbd5e1}.scard.riprendi.old .sbtn{background:#475569;color:#fff}
+.scard.riprendi.vuoto{opacity:.55}.scard.riprendi.vuoto .sbtn{background:#334155;color:#94a3b8;cursor:default}
+.scard.eserc{background:#0b1a33;border-color:#3b82f6}.scard.eserc h3{color:#93c5fd}.scard.eserc .sbtn{background:#2563eb;color:#fff}
+.scard .nm{font-size:16px;font-weight:800;color:#fff}.scard .meta{display:flex;flex-wrap:wrap;gap:6px}.scard .meta span{background:#00000040;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;color:#e2e8f0}
+.scard .warn{color:#fbbf24;font-weight:700;font-size:12.5px}
+.snow{display:flex;gap:10px;flex-wrap:wrap}.snow div{flex:1;min-width:200px;background:#0e1626;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.snow i{width:24px;height:24px;color:#93c5fd;flex:none}.snow b{display:block;font-size:15px}.snow small{color:var(--mute);font-size:12px}
+.sarch{background:#0e1626;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sarch summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.sarch summary::-webkit-details-marker{display:none}
+.sarch .ar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}.sarch .ar div{flex:1;min-width:0}.sarch .ar small{display:block;color:var(--mute)}
+.sfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:12px}.sfoot .r{margin-left:auto}
+@media (max-width:820px){ .scards{grid-template-columns:1fr} .scard{min-height:0} .start .sh{padding:10px 12px;gap:8px} .start .sh img{width:36px;height:36px} .start .sh b{font-size:15px} .start .sh small{font-size:10px;letter-spacing:.08em} .start .sh .tt b{font-size:14px} .start .sh .tt small{display:none} .start .sb{padding:14px 12px 24px} }
 .modal{position:fixed;inset:0;z-index:2000;background:#03060cd9;display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:min(1100px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
 .mhead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -444,7 +469,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
     <span class="chip hide-m" id="netChip"><span class="led"></span><span id="netTxt">—</span></span>
     <span class="chip hide-xs"><i data-lucide="clock-3" style="width:13px;height:13px"></i><span id="clock">--:--</span></span>
     <button class="chip txchip" id="txChip" onclick="txToggle()" title="Trasmetti questo scenario al Quadro operativo e a chi fa Segui" style="cursor:pointer">📡<span class="hide-m"> Trasmetti</span></button>
-    <button class="chip" onclick="newScenario()" title="Nuovo intervento: pulisce tutto e torna alla partenza" style="cursor:pointer"><i data-lucide="house" style="width:14px;height:14px"></i><span class="hide-m">Nuovo</span></button>
+    <button class="chip" onclick="showStart()" title="Schermata di inizio: nuovo intervento, riprendi, esercitazione, archivio" style="cursor:pointer"><i data-lucide="house" style="width:14px;height:14px"></i><span class="hide-m">Inizio</span></button>
     <button class="chip hide-m" onclick="openInfo()" title="Informazioni e crediti" style="cursor:pointer"><i data-lucide="info" style="width:14px;height:14px"></i></button>
   </div>
 </header>
@@ -662,7 +687,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.5.4</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -690,6 +715,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
     </div>
     <div class="tools" id="tools"></div>
     <div class="stage" id="stage">
+      <div id="exBanner" class="hidden">🎓 ESERCITAZIONE · dati non reali</div>
       <div id="three"></div>
       <canvas id="plan" class="hidden"></canvas>
       <div id="mapview" class="hidden"></div>
@@ -746,10 +772,11 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.5.4</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6</p>
     </div>
   </div>
 </div>
+<div id="startScr" class="start hidden"></div>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
   <div class="mbox"><div class="mhead"><h2 id="mTitle"></h2><div id="mActions" class="row"></div><button class="ib" onclick="closeModal()"><i data-lucide="x"></i></button></div><div class="mbody" id="mBody"></div></div>
 </div>
@@ -798,7 +825,7 @@ const TOOLS = [
 ];
 const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.5.4 · 06/12/2026'; const APP_V='v4.5.4';
+const APP_VER = '4.6 · 06/12/2026'; const APP_V='v4.6';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -1230,7 +1257,7 @@ function save(){ if(window.__VIS) return; clearTimeout(saveT); saveT=setTimeout(
   shareAfterSave();
 },500); }
 function restore(){ try{ const j=JSON.parse(localStorage.getItem(LS_KEY)); if(j&&j.v===2){ S={...defaultState(),...j}; fixMarkers(); S.ops=S.ops||[]; S.buildings.forEach(finalizeBuilding); return true; } }catch(e){} return false; }
-function pushUndo(){ if(typeof SHARE!=='undefined'&&SHARE&&SHARE.mode==='follow'){ toast('Modalità SEGUI: le modifiche si fanno sul tablet che condivide'); throw new Error('sola lettura'); }
+function pushUndo(){ try{ S.tMod=Date.now(); }catch(e){} if(typeof SHARE!=='undefined'&&SHARE&&SHARE.mode==='follow'){ toast('Modalità SEGUI: le modifiche si fanno sul tablet che condivide'); throw new Error('sola lettura'); }
   undoStack.push(JSON.stringify({ops:S.ops,markers:S.markers,walls:S.walls,sectors:S.sectors,buildings:S.buildings.map(b=>({...b,obb:undefined})),targetId:S.targetId,seq:S.seq})); if(undoStack.length>60) undoStack.shift(); }
 function undo(){
   const s=undoStack.pop(); if(!s){ toast('Niente da annullare'); return; }
@@ -1425,7 +1452,7 @@ function renderHint(){
   if(ui.view==='meteo') h='Windy centrato sull\'obiettivo · vento al suolo (modello ECMWF)';
   $('#toolHint').textContent=h||'';
 }
-function renderVLabel(){
+function renderVLabel(){ const eb=$('#exBanner'); if(eb) eb.classList.toggle('hidden',!S.esercitazione);
   const src={osm:['#0f3d24','#5ee69a','OSM REALE'],demo:['#45300a','#ffc35c','DEMO'],manual:['#102a4d','#7cb4ff','MANUALE']};
   const t=target(); const k=t?t.src:S.source; const s=src[k];
   const v=visSplit()?'QUADRO OPERATIVO · 3D + PIANTA':(VIS.on?'QUADRO OPERATIVO · ':'')+{'3d':'VISTA 3D','plan':'PIANTA','map':'MAPPA','meteo':'METEO · WINDY'}[ui.view];
@@ -2315,6 +2342,8 @@ function buildTavola(){
   if(renderer&&h3>160){ const w3=cw-24; snapshot3D(w3,h3,cv=>g.drawImage(cv,0,0,cv.width,cv.height,cx+12,y,w3,h3));
     g.strokeStyle='#0f172a'; g.lineWidth=1.5; g.strokeRect(cx+12,y,w3,h3); g.fillStyle='#0f172a'; g.fillRect(cx+12,y,110,28); g.fillStyle='#fff'; g.font='800 14px "JetBrains Mono"'; g.fillText('VISTA 3D',cx+22,y+15); resize3D(); }
   g.fillStyle='#64748b'; g.font='500 15px Inter'; g.textAlign='left'; g.textBaseline='middle'; g.fillText('USAR-TAC v'+APP_VER+' · Ideata e realizzata da Alessio Corvino · Edifici © contributori OpenStreetMap',mx,Hc-14);
+  if(S.esercitazione){ g.save(); g.fillStyle='#1d4ed8'; g.fillRect(Wc-560,14,530,44); g.fillStyle='#fff'; g.font='800 24px Inter'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('ESERCITAZIONE · DATI NON REALI',Wc-295,37);
+    g.translate(mx+pw/2,top+ph/2); g.rotate(-0.42); g.font='900 150px Inter'; g.fillStyle='rgba(37,99,235,0.13)'; g.fillText('ESERCITAZIONE',0,0); g.restore(); }
   return {canvas:c};
 }
 function wrap(g,txt,x,y,w,lh,max){ const words=txt.split(' '); let line='',n=0; for(const wd of words){ const tl=line?line+' '+wd:wd; if(g.measureText(tl).width>w&&line){ g.fillText(line,x,y); y+=lh; line=wd; if(++n>=max-1){ break; } } else line=tl; } g.fillText(line,x,y); }
@@ -2338,7 +2367,7 @@ function _openReport(){
   const g1=quadGeom(t).sides[0];
   const lg=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 12px;background:linear-gradient(90deg,#a6101e,#7d0a16);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="${logoSrc(1)}" style="height:52px;width:52px;border:0;margin:0"><img src="${logoSrc(2)}" style="height:52px;width:52px;border:0;margin:0"><div style="flex:1;margin-left:6px"><div style="font-size:15pt;font-weight:800;letter-spacing:.08em">VIGILI DEL FUOCO</div><div style="font-size:10pt;letter-spacing:.12em">USAR M SARDEGNA</div></div><div style="text-align:right"><div style="font-size:13pt;font-weight:800">USAR-TAC</div><div style="font-size:8.5pt">Report strutturale e settorializzazione</div></div></div>`;
   const wxr=S.wx&&S.wx.cur?`<tr><th>Meteo</th><td colspan="3">Vento da ${card16(S.wx.cur.dir)} ${Math.round(S.wx.cur.ws)} km/h, raffiche ${Math.round(S.wx.cur.wg)} km/h · ${Math.round(S.wx.cur.t)}°C · ${wxText(S.wx.cur.code)} · ${esc(upwindSide()||'')} (ore ${new Date(S.wx.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})})</td></tr>`:'';
-  const html=`<div class="pg">${lg}
+  const html=`<div class="pg">${S.esercitazione?'<div style="background:#1d4ed8;color:#fff;font-weight:800;text-align:center;padding:6px;border-radius:4px;margin-bottom:6px;letter-spacing:.06em">ESERCITAZIONE · DATI NON REALI · non è un intervento reale</div>':''}${lg}
     <div style="font-size:10pt">${esc(S.meta.team)} · ${nowStr()} · Operatore: ${esc(S.meta.op||'—')}</div>
     <table><tr><th>Evento</th><td>${esc(S.meta.evento||'—')}</td><th>Obiettivo</th><td>${esc(t.name)}</td></tr>
     <tr><th>Coordinate</th><td>${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}</td><th>Catasto</th><td>${esc(S.cad.comune)} F.${esc(S.cad.foglio||'–')} P.${esc(S.cad.particella||'–')} Sub.${esc(S.cad.sub||'–')}</td></tr>
@@ -2361,6 +2390,7 @@ function _openReport(){
 function doPrint(){ try{ window.print(); }catch(e){ toast('Stampa non disponibile qui: usa la versione installata'); } }
 function summaryText(){
   const t=target(); const ll=t?toLatLng(t.c.x,t.c.z):S.center; const L=[];
+  if(S.esercitazione) L.push('🎓 ESERCITAZIONE · DATI NON REALI');
   L.push(`🟥 USAR-TAC — ${S.meta.evento||'Intervento'}`);
   L.push(`📍 ${t?.addr||S.label}`); L.push(`🌐 ${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`); L.push(`🗺 https://www.google.com/maps/search/?api=1&query=${ll.lat.toFixed(6)},${ll.lng.toFixed(6)}`);
   if(S.cad.foglio||S.cad.particella) L.push(`📑 Catasto: ${S.cad.comune} F.${S.cad.foglio} P.${S.cad.particella}${S.cad.sub?' Sub.'+S.cad.sub:''}`);
@@ -2387,12 +2417,69 @@ function exportJSON(){
 }
 function importJSON(file){ if(!file) return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); if(j.v!==2) throw 0; pushUndo(); S={...defaultState(),...j}; fixMarkers(); S.buildings.forEach(finalizeBuilding); loadOvFromState(); fillInputs(); refreshAll(true); toast('Scenario importato'); }catch(e){ toast('File non valido'); } }; r.readAsText(file); }
 function newScenario(){ const used=target()||(S.ops||[]).length||S.markers.length;
-  openModal('Nuovo intervento',`<p style="font-size:13px;line-height:1.55">Si pulisce tutto e si torna alla <b>partenza</b>: edificio, settori, marcature, muri, operatori in area e dati intervento.<br>Restano: <b>elenco operatori</b>, collegamento al foglio, indirizzi recenti.</p>${used?'<p class="hint" style="margin-top:8px">Se lo scenario attuale ti serve ancora, premi prima <b>Esporta</b> (o fai il Report).</p>':''}`,
+  openModal('Nuovo intervento',`<p style="font-size:13px;line-height:1.55">Si pulisce tutto e si torna alla <b>partenza</b>: edificio, settori, marcature, muri, operatori in area e dati intervento.<br>Restano: <b>elenco operatori</b>, collegamento al foglio, indirizzi recenti.</p>${used?'<p class="hint" style="margin-top:8px">Lo scenario attuale <b>non si perde</b>: va nell\'<b>archivio</b> della schermata di Inizio (ultimi 10), da dove si riapre.</p>':''}`,
   `${used?'<button class="btn sm" onclick="exportJSON()"><i data-lucide="download"></i>Esporta prima</button>':''}<button class="btn pri sm" onclick="doNew()"><i data-lucide="house"></i>Nuovo intervento</button>`); }
-function doNew(){ closeModal(); if(SHARE) stopShare(); const rec=S.recent; S=defaultState(); S.recent=rec; S.source='none'; S.label='Nuovo intervento · scegli il luogo'; ovImg=null; undoStack=[]; ui.selPart=null;
+function doNew(){ closeModal(); try{ archPut(); }catch(e){} if(SHARE) stopShare(); const rec=S.recent; S=defaultState(); S.recent=rec; S.source='none'; S.label='Nuovo intervento · scegli il luogo'; ovImg=null; undoStack=[]; ui.selPart=null;
   fillInputs(); loadOvFromState(); try{ refreshAll(true); }catch(e){ console.error(e); } setStep(1); setView('map'); save();
   const q=$('#q'); if(q){ q.value=''; setTimeout(()=>q.focus(),100); }
   toast('Pronto: scrivi indirizzo o coordinate, oppure “Mia posizione”'); }
+
+/* =====================================================================
+   SCHERMATA DI INIZIO · nuovo / riprendi / esercitazione / archivio (ultimi 10 sul dispositivo)
+   ===================================================================== */
+const ARCH_KEY=LS_KEY+'_arch';
+function hasWork(){ return !!(target()||(S.markers||[]).length||(S.ops||[]).length); }
+function archList(){ try{ return JSON.parse(localStorage.getItem(ARCH_KEY)||'[]'); }catch(e){ return []; } }
+function archSave(a){ for(let i=0;i<12;i++){ try{ localStorage.setItem(ARCH_KEY,JSON.stringify(a)); return true; }catch(e){ if(a.length>1) a.pop(); else return false; } } return false; }
+function scnInfo(x){ const t=(x.buildings||[]).find(b=>b.id===x.targetId); const nSec=Object.values(x.sectors||{}).filter(v=>v&&v.st==='clear').length;
+  return {nome:(x.esercitazione?'ESERCITAZIONE · ':'')+((t&&t.name)||x.label||'Intervento senza nome'), mk:(x.markers||[]).length, ops:(x.ops||[]).length, sec:nSec}; }
+function archPut(){ if(!hasWork()) return; const i=scnInfo(S); let data;
+  try{ data=JSON.stringify({...S,overlay:null,layers:[]}); }catch(e){ return; }
+  if(data.length>1500000) data=JSON.stringify({...S,overlay:null,layers:[],markers:S.markers.map(m=>({...m,foto:''}))});
+  const a=archList().filter(x=>x.tMod!==S.tMod||x.nome!==i.nome); a.unshift({id:'a'+Date.now(),t:Date.now(),tMod:S.tMod||null,nome:i.nome,mk:i.mk,ops:i.ops,sec:i.sec,data});
+  archSave(a.slice(0,10)); }
+function agoTxt(t){ if(!t) return 'data non nota'; const m=Math.round((Date.now()-t)/60000); if(m<1) return 'adesso'; if(m<60) return m+' min fa'; const h=Math.round(m/60); if(h<24) return h+(h===1?' ora fa':' ore fa'); const d=Math.round(h/24); return d+(d===1?' giorno fa':' giorni fa'); }
+function dtTxt(t){ return new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+function showStart(){ if(window.__VIS||/[?&](quadro|visore)\b/.test(location.search)) return; renderStart(); $('#startScr').classList.remove('hidden'); }
+function hideStart(){ $('#startScr').classList.add('hidden'); setTimeout(()=>{ resize3D(); planResize(); drawPlanLive(); },60); }
+function renderStart(){ const el=$('#startScr'); if(!el) return; const w=hasWork(), i=scnInfo(S), age=S.tMod?Date.now()-S.tMod:null, old=w&&(age==null||age>24*3600000);
+  const now=Date.now(), fresh=(LIVE.list||[]).filter(p=>now-(p.ts||0)<10*60000);
+  const cnt=k=>fresh.filter(p=>k==='mesh'?/mesh/i.test(p.src||''):k==='radio'?/dmr|aprs|radio/i.test(p.src||''):!/mesh|dmr|aprs|radio/i.test(p.src||'')).length;
+  const wx=S.wx&&S.wx.cur&&Date.now()-S.wx.at<3*3600000?S.wx.cur:null; const arch=archList();
+  el.innerHTML=`<div class="sh"><img src="${LOGO_EMB[1]}" alt=""><img src="${LOGO_EMB[2]}" alt=""><div><b>VIGILI DEL FUOCO</b><small>USAR M SARDEGNA</small></div>
+      <div class="tt"><b>USAR-TAC</b><small>Tattica · Analisi · Coordinamento</small></div></div>
+    <div class="sb"><h2>Cosa vuoi fare?<small>Scegli da dove partire. Niente va perso: l'intervento precedente resta nell'archivio qui sotto.</small></h2>
+    <div class="scards">
+      <div class="scard nuovo"><h3><i data-lucide="siren"></i>NUOVO INTERVENTO</h3><p>Parti da zero sul luogo dell'intervento.</p>
+        <button class="sbtn" onclick="startNuovo('gps')"><i data-lucide="locate-fixed"></i><span>Sono sul posto<small>usa la mia posizione GPS</small></span></button>
+        <button class="sbtn alt" onclick="startNuovo('cerca')"><i data-lucide="search"></i><span>Cerca indirizzo o coordinate<small>via, località, UTM, MGRS, link mappa</small></span></button></div>
+      <div class="scard riprendi ${w?(old?'old':''):'vuoto'}"><h3><i data-lucide="play"></i>RIPRENDI</h3>
+        ${w?`<div class="nm">${esc(i.nome)}</div><div class="meta"><span>🕑 ${agoTxt(S.tMod)}</span><span>👷 ${i.ops} in area</span><span>📍 ${i.mk} marcature</span><span>✅ ${i.sec} settori bonificati</span></div>
+          ${old?`<div class="warn">⚠ Intervento vecchio (${agoTxt(S.tMod)}): controlla che sia quello giusto.</div>`:''}
+          <button class="sbtn" onclick="hideStart()" style="margin-top:auto"><i data-lucide="play"></i><span>Continua questo intervento</span></button>`
+         :`<p>Nessun intervento in corso su questo dispositivo.</p><button class="sbtn" style="margin-top:auto" disabled><i data-lucide="play"></i><span>Niente da riprendere</span></button>`}</div>
+      <div class="scard eserc"><h3><i data-lucide="graduation-cap"></i>ESERCITAZIONE</h3><p>Edificio di prova con dati finti, per addestramento e dimostrazioni. L'intervento vero resta salvato nell'archivio.</p>
+        <button class="sbtn" onclick="startEserc()" style="margin-top:auto"><i data-lucide="building-2"></i><span>Apri l'edificio di prova<small>palazzina DEMO · 4 piani + interrato</small></span></button></div>
+    </div>
+    <div class="snow">
+      <div><i data-lucide="radio"></i><span><b>${fresh.length} trasmettono la posizione</b><small>${fresh.length?`telefoni ${cnt('tel')} · tracker ${cnt('mesh')} · radio ${cnt('radio')}`:'nessuno negli ultimi 10 minuti'}</small></span></div>
+      <div><i data-lucide="wind"></i><span><b>${wx?`Vento da ${card16(wx.dir)} · ${Math.round(wx.ws)} km/h`:'Meteo: —'}</b><small>${wx?`${Math.round(wx.t)}° · ultimo luogo aperto`:'si aggiorna quando scegli il luogo'}</small></span></div>
+      <div><i data-lucide="clock"></i><span><b>${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</b><small>${new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</small></span></div>
+    </div>
+    <details class="sarch" ${arch.length&&arch.length<4?'open':''}><summary><i data-lucide="archive"></i>Archivio interventi su questo dispositivo (${arch.length}/10) ▾</summary>
+      ${arch.length?arch.map(a=>`<div class="ar"><div><b>${esc(a.nome)}</b><small>${dtTxt(a.tMod||a.t)} · ${a.ops} operatori · ${a.mk} marcature · ${a.sec} settori bonificati</small></div>
+        <button class="btn sm" onclick="archOpen('${a.id}')"><i data-lucide="folder-open"></i>Apri</button><button class="btn sm ghost" onclick="archDl('${a.id}')" title="Scarica il file dello scenario"><i data-lucide="download"></i></button><button class="btn sm ghost" onclick="archDel('${a.id}')" title="Elimina"><i data-lucide="trash-2"></i></button></div>`).join('')
+       :'<div class="ar"><div><small>Vuoto. Ogni volta che inizi un nuovo intervento o un\'esercitazione, quello precedente finisce qui (ultimi 10).</small></div></div>'}</details>
+    <div class="sfoot"><button class="btn sm ghost" onclick="window.open(location.pathname+'?quadro','_blank')"><i data-lucide="monitor"></i>Apri QUADRO OPERATIVO</button><button class="btn sm ghost" onclick="openInfo()"><i data-lucide="info"></i>Guida e info</button>
+      <span class="r">USAR-TAC ${APP_V} · Ideata e realizzata da Alessio Corvino</span></div></div>`;
+  icons(); }
+function startNuovo(m){ doNew(); hideStart(); if(m==='gps') setTimeout(useGPS,250); }
+function startEserc(){ doNew(); loadDemo(); S.source='demo'; S.targetId='demo-T'; S.esercitazione=true; S.label='ESERCITAZIONE · Palazzina DEMO (dati non reali)'; S.tMod=Date.now();
+  try{ refreshAll(true); }catch(e){ console.error(e); } setStep(2); setView('3d'); save(); hideStart(); toast('🎓 Esercitazione: edificio di prova, dati non reali'); }
+function archOpen(id){ const a=archList().find(x=>x.id===id); if(!a) return; let d; try{ d=JSON.parse(a.data); }catch(e){ toast('Scenario illeggibile'); return; }
+  archPut(); S={...defaultState(),...d}; fixMarkers(); S.ops=S.ops||[]; S.buildings.forEach(finalizeBuilding); undoStack=[]; ovImg=null; fillInputs(); loadOvFromState(); try{ refreshAll(true); }catch(e){ console.error(e); } save(); hideStart(); toast('Aperto dall\'archivio: '+a.nome); }
+function archDl(id){ const a=archList().find(x=>x.id===id); if(!a) return; dl(URL.createObjectURL(new Blob([a.data],{type:'application/json'})),'USAR-TAC_'+a.nome.replace(/[^\w]+/g,'_').slice(0,40)+'_'+new Date(a.tMod||a.t).toISOString().slice(0,10)+'.json'); }
+function archDel(id){ const a=archList().find(x=>x.id===id); if(!a||!confirm('Eliminare dall\'archivio "'+a.nome+'"?')) return; archSave(archList().filter(x=>x.id!==id)); renderStart(); }
 
 /* =====================================================================
    METEO (Open-Meteo per i dati, Windy per la mappa)
@@ -2714,7 +2801,7 @@ function gateOk(key,pv,ph,pvl){
   if(!LINK||!LINK.url||LINK.url===LINK_URL){ LINK={url:LINK_URL,key}; saveLinkState(); renderLink(); if(target()) setTimeout(()=>cadLookupTarget(true),800); }
   try{ localStorage.setItem(LS_KEY+'_ph',ph); localStorage.setItem(LS_KEY+'_lk',key); if(pvl) localStorage.setItem(LS_KEY+'_pvl',pvl);
     if($('#gRem').checked) localStorage.setItem(LS_KEY+'_ok','v2'); else sessionStorage.setItem(LS_KEY+'_ok','v2'); }catch(e){}
-  $('#gate').remove(); resize3D(); planResize(); setTimeout(()=>whoCheck(true),400); setTimeout(pinCheck,5000); setTimeout(livePoll,600);   // posizioni subito dopo il PIN
+  $('#gate').remove(); resize3D(); planResize(); showStart(); setTimeout(()=>whoCheck(true),400); setTimeout(pinCheck,5000); setTimeout(livePoll,600);   // posizioni subito dopo il PIN
 }
 // se il PIN è stato cambiato nel foglio, l'app si blocca e lo richiede
 async function pinCheck(){ if(!LINK||!LINK.url||$('#gate')) return; try{ const j=await api('ping'); if(!j.pv) return;
@@ -2725,7 +2812,7 @@ async function pinCheck(){ if(!LINK||!LINK.url||$('#gate')) return; try{ const j
 setInterval(pinCheck,30*60000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) pinCheck(); });
 function gateCheck(){
   let ok=false; try{ const v=localStorage.getItem(LS_KEY+'_ok')||sessionStorage.getItem(LS_KEY+'_ok'); ok=v==='v2'||v===PIN_HASH; }catch(e){}
-  if(ok){ $('#gate').remove(); setTimeout(()=>whoCheck(false),2500); setTimeout(pinCheck,6000); return; }
+  if(ok){ $('#gate').remove(); showStart(); setTimeout(()=>whoCheck(false),2500); setTimeout(pinCheck,6000); return; }
   $('#gLogo1').src=LOGO_EMB[1]; $('#gLogo2').src=LOGO_EMB[2]; gDraw();
   document.addEventListener('keydown',e=>{ if(!$('#gate')) return; if(/^[0-9]$/.test(e.key)) gKey(e.key); else if(e.key==='Backspace') gKey('B'); });
 }
@@ -2793,12 +2880,13 @@ function applyLive(){
   if(sig(arr)!==sig(LIVE.arr)) ch=true; LIVE.arr=arr;
   return ch; }
 let _liveSig='';
+function _startRefresh(){ const e=$('#startScr'); if(e&&!e.classList.contains('hidden')){ const op=e.querySelector('.sarch')&&e.querySelector('.sarch').open, sc=e.scrollTop; renderStart(); const d=e.querySelector('.sarch'); if(d&&op) d.open=true; e.scrollTop=sc; } }
 async function livePoll(){ clearTimeout(livePoll.t); const base=liveBase();
   if(!base||!LINK||!LINK.key){ livePoll.t=setTimeout(livePoll,30000); return; }
   if(document.hidden){ livePoll.t=setTimeout(livePoll,60000); return; }   // pagina nascosta: ogni 60 s
   try{ const c=new AbortController(), tm=setTimeout(()=>c.abort(),9000); const r=await fetch(base+'/live/'+LINK.key,{cache:'no-store',signal:c.signal}); clearTimeout(tm);
     const j=await r.json(); if(!j.ok) throw new Error(j.err||'errore'); LIVE.list=j.list||[]; LIVE.byId=new Map(LIVE.list.map(p=>[String(p.id).toUpperCase(),p])); LIVE.skew=Date.now()-j.ora; LIVE.t=Date.now(); LIVE.err='';
-    const ch=applyLive()|opAutoPause(); const st=(S.ops||[]).map(o=>{ const lv=opLive(o); return lv?(lv.stale?'s':'l'):'m'; }).join('');
+    const ch=applyLive()|opAutoPause(); _startRefresh(); const st=(S.ops||[]).map(o=>{ const lv=opLive(o); return lv?(lv.stale?'s':'l'):'m'; }).join('');
     // ridisegno SEMPRE della vista attiva quando ci sono posizioni (3D, pianta, elenco): nessun bisogno di toccare
     if(ch||st!==_liveSig||(S.ops||[]).length||(LIVE.arr||[]).length){ _liveSig=st; renderOps(); drawPlanLive(); build3D(); needs3D=true; }
     if(VIS.on) renderVis(); if($('#trcStatus')) trcStatus(); }
@@ -2895,7 +2983,7 @@ function renderVisCtl(){ const c=$('#visCtl'); if(!c) return; const b=(k,v,l)=>`
     <div class="vseg"><span class="vwide" style="display:contents">${b('rot',!VIS.rot,VIS.rot?'⟳ Rotazione: sì':'⟳ Rotazione: no')}</span><button onclick="visPickScn()">📡 Scenario</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶${narrow?'':' Schermo intero'}</button><button onclick="location.href=location.pathname">✕${narrow?'':' Esci'}</button></div>`; }
 function visPickScn(){ if(LINK&&LINK.url) chooseFollow(); else toast('Collega prima il foglio (PIN)'); }
 const isVisURL=()=>QP.has('quadro')||QP.has('visore');
-function renderVis(){ const el=$('#visPanel'); if(!el||!VIS.on) return; const t=target(); const C=S.cad||{};
+function renderVis(){ const el=$('#visPanel'); if(!el||!VIS.on) return; const t=target(); const C=S.cad||{}; const eb=$('#exBanner'); if(eb) eb.classList.toggle('hidden',!S.esercitazione);
   const fl=t?floorsOf(t).slice().reverse():[];
   const secRows=fl.map(f=>`<tr><th class="${f===S.floor?'cur':''}">${floorLabel(f)}</th>${QUADS.map(q=>{ const x=sec(f,q); return `<td><span class="vchip" style="background:${ST[x.st].color}" title="${ST[x.st].full}">${q}</span>${x.sq?`<small>${esc(x.sq)}</small>`:''}</td>`; }).join('')}</tr>`).join('');
   const all=fl.length*5, done=fl.reduce((n,f)=>n+QUADS.filter(q=>sec(f,q).st==='clear').length,0);
