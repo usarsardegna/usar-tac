@@ -167,7 +167,7 @@ const KT=st.get('k');
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1), isAnd=/Android/.test(navigator.userAgent);
 const play='https://play.google.com/store/apps/details?id=org.traccar.client';
 function clean(v){ return String(v||'').trim().toUpperCase().replace(/[^A-Z0-9_\-.]/g,'').slice(0,20); }
-function saveCode(){ const c=clean($('code').value); if(c.length<3){ $('code').focus(); return; } st.set('code',c); show(); }
+function saveCode(){ const c=clean($('code').value); if(c.length<3){ $('code').focus(); return; } if(/^RQ/.test(c)){ alert('RQ… è il numero della richiesta di registrazione, non il codice tessera. Scrivi il codice VF (es. VF0012).'); $('code').focus(); return; } st.set('code',c); show(); }
 function changeCode(){ $('code').value=st.get('code'); st.del('code'); show(); }
 // RITMI DEFINITIVI (uguali per tutte le app): intervento 30 s · campo 120 s (predefinito) · risparmio 300 s
 const MODI={int:{interval:'30',nome:'🔴 IN INTERVENTO · ogni 30 s'},campo:{interval:'120',nome:'🏕️ AL CAMPO · ogni 2 min'},risp:{interval:'300',nome:'🔋 RISPARMIO · ogni 5 min'}};
