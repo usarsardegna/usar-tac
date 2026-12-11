@@ -204,7 +204,7 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .compass{top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:#0b1220e6;border:1px solid var(--line2);display:grid;place-items:center}
 .compass svg{width:36px;height:36px}
 .fpbar{top:118px;right:10px;display:flex;flex-direction:column;gap:6px}
-#toast{position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;transition:.2s;z-index:30;background:#111a2c;border:1px solid var(--amber);color:var(--text);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;pointer-events:none;max-width:90%;text-align:center}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;transition:.2s;z-index:2600;pointer-events:none;background:#111a2c;border:1px solid var(--amber);color:var(--text);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;pointer-events:none;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #loading{position:absolute;inset:0;z-index:25;background:#080d17cc;backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .spin{width:42px;height:42px;border-radius:50%;border:4px solid #ffffff22;border-top-color:var(--red);animation:sp 0.8s linear infinite}
@@ -341,7 +341,7 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .sarch{background:#0e1626;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sarch summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.sarch summary::-webkit-details-marker{display:none}
 .sarch .ar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}.sarch .ar div{flex:1;min-width:0}.sarch .ar small{display:block;color:var(--mute)}
 .sfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:12px}.sfoot .r{margin-left:auto}
-/* v4.6.4: schermata INIZIO in una sola pagina su PC e tablet (schermi bassi) */
+/* v4.6.5: schermata INIZIO in una sola pagina su PC e tablet (schermi bassi) */
 @media (min-width:821px) and (max-height:900px){
  .start .sh{padding:7px 18px} .start .sh img{width:34px;height:34px} .start .sh b{font-size:16px} .start .sh small{font-size:10.5px}
  .start .sb{padding:12px 20px 12px;gap:10px}
@@ -711,7 +711,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6.4</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6.5</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -796,7 +796,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6.4</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6.5</p>
     </div>
   </div>
 </div>
@@ -849,7 +849,7 @@ const TOOLS = [
 ];
 const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.6.4 · 11/12/2026'; const APP_V='v4.6.4';
+const APP_VER = '4.6.5 · 11/12/2026'; const APP_V='v4.6.5';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -2592,7 +2592,7 @@ function clearLogos(){ S_logos={l1:null,l2:null}; try{ localStorage.removeItem(L
    OPERATORI IN AREA (elenco locale con foto + posizione per piano)
    ===================================================================== */
 let roster=[]; const opImg=new Map();
-/* v4.6.4 · regole comuni ACCESSI v34: chiave = codice tessera VF; nomi confrontati senza maiuscole, accenti e spazi doppi; RQ non è un codice tessera */
+/* v4.6.5 · regole comuni ACCESSI v34: chiave = codice tessera VF; nomi confrontati senza maiuscole, accenti e spazi doppi; RQ non è un codice tessera */
 const normNome=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const isRQ=c=>/^RQ/i.test(String(c||'').trim());
 let ESCLUSI=new Set(); try{ ESCLUSI=new Set(JSON.parse(localStorage.getItem('usartac_v2_esclusi'))||[]); }catch(e){}
@@ -2759,7 +2759,8 @@ async function linkTest(){ LINK={url:$('#lkUrl').value.trim(),key:$('#lkKey').va
   $('#linkState').textContent='provo…'; try{ await api('ping'); saveLinkState(); toast('Foglio USAR-TAC collegato ✓'); renderLink(); syncRoster(true); if(target()) cadLookupTarget(true); }
   catch(e){ const m=e.message; LINK=null; renderLink(); toast('Collegamento non riuscito: '+m); } }
 function linkOff(){ stopShare(); LINK=null; saveLinkState(); renderLink(); }
-async function syncRoster(silent){ try{ if(!silent) toast('Scarico l\'elenco dal foglio…'); const j=await api('roster',{},null,90000); let n=0;
+function rBusy(on){ document.querySelectorAll('button[onclick^="syncRoster"]').forEach(b=>{ if(on){ if(!b._h) b._h=b.innerHTML; b.disabled=true; b.innerHTML='⏳ Scarico l\'elenco…'; } else if(b._h){ b.disabled=false; b.innerHTML=b._h; b._h=null; } }); }
+async function syncRoster(silent){ if(syncRoster.busy) return; syncRoster.busy=true; if(!silent) rBusy(true); try{ if(!silent) toast('Scarico l\'elenco dal foglio… (fino a 1 minuto)'); const j=await api('roster',{},null,90000); let n=0;
   if(j.errAccessi&&!(j.list||[]).length){ toast('Foglio accessi non letto: '+j.errAccessi); return; }
   const cod=r=>(r.codici||[]).map(c=>String(c).toUpperCase()).filter(c=>c&&!isRQ(c)), visti=new Set();
   (j.list||[]).forEach(r=>{ if(!r.nome) return; const c=cod(r);
@@ -2771,7 +2772,7 @@ async function syncRoster(silent){ try{ if(!silent) toast('Scarico l\'elenco dal
   if(!j.errAccessi) roster=roster.filter(x=>visti.has(x.id)||!(x.fs||cod(x).length));   // tolte le voci arrivate dal foglio che non ci sono più (CESSATO, SOSPESO…)
   ESCLUSI=new Set((j.esclusi||[]).map(c=>String(c).toUpperCase())); try{ localStorage.setItem('usartac_v2_esclusi',JSON.stringify([...ESCLUSI])); }catch(e){}
   saveRoster(); roster.forEach(cacheOpImg); renderOps(); if($('#rList')) rRender(); try{ localStorage.setItem(LS_KEY+'_rsync',String(Date.now())); }catch(e){}
-  if(j.errAccessi) toast('Foglio accessi non letto: '+j.errAccessi); else if(!silent) toast(n+' operatori dal foglio'+(j.conFoto!=null?' · '+j.conFoto+' con foto':'')); }catch(e){ if(!silent) toast('Elenco dal foglio non riuscito: '+e.message); } }
+  if(j.errAccessi) toast('Foglio accessi non letto: '+j.errAccessi); else if(!silent) toast('✓ Elenco aggiornato: '+n+' operatori'+(j.conFoto!=null?' · '+j.conFoto+' con foto':'')); }catch(e){ if(!silent) toast('Elenco dal foglio non riuscito: '+e.message); } finally{ syncRoster.busy=false; rBusy(false); } }
 let followT=null, pushT=null, pushBusy=false;
 setInterval(()=>{ if(SHARE&&SHARE.mode==='pub'&&!document.hidden) pushShare(); },240000);
 function shareAfterSave(){ if(!SHARE||SHARE.mode!=='pub'||!LINK) return; clearTimeout(pushT); pushT=setTimeout(pushShare,3000); }
