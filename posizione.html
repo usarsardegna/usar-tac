@@ -99,9 +99,19 @@ footer{text-align:center;font-size:11.5px;color:var(--mute);padding:14px 10px ca
   </div>
 
   <div id="app" class="hide">
+    <div class="card hide" id="okCard">
+      <label>Sei tu?</label>
+      <div style="font-size:20px;font-weight:800;margin:2px 0 4px" id="okNome"></div>
+      <div style="font-size:15px">Codice tessera: <code id="okCode" style="font-size:18px"></code></div>
+      <p class="note" id="okPrima" style="margin-top:6px"></p>
+      <button class="btn pri big" onclick="okSi()">✔ Sì, sono io</button>
+      <button class="link" style="margin-top:8px" onclick="okNo()">Non sono io</button>
+    </div>
     <div class="card" id="codeCard">
+      <div id="ciao" class="hide" style="font-size:17px;font-weight:800;margin-bottom:6px"></div>
       <label for="code">Il tuo codice tessera (quello dell'app Accessi, es. VF0012)</label>
       <input id="code" autocomplete="off" inputmode="text" maxlength="20" placeholder="VF0000">
+      <p class="note" style="margin:6px 0 0">Lo trovi sulla tua tessera: <b>VF</b> più 4 cifre.</p>
       <button class="btn pri big" onclick="saveCode()">Avanti</button>
       <p class="note" style="margin-top:10px">Serve perché il posto di comando veda il tuo nome sulla mappa. Si inserisce una volta sola.</p>
     </div>
@@ -162,12 +172,23 @@ const SERVER='https://usar-live.usarsardegna.workers.dev', LS='usarPos.';
 const $=id=>document.getElementById(id);
 const st={get(k){try{return localStorage.getItem(LS+k)||'';}catch(e){return '';}},set(k,v){try{localStorage.setItem(LS+k,v);}catch(e){}},del(k){try{localStorage.removeItem(LS+k);}catch(e){}}};
 // la chiave arriva dal pulsante della Suite (#k=…); poi resta salvata e sparisce dalla barra dell'indirizzo
-const h=new URLSearchParams(location.hash.slice(1)); if(/^[0-9a-f]{16}$/.test(h.get('k')||'')){ st.set('k',h.get('k')); history.replaceState(null,'',location.pathname); }
+const h=new URLSearchParams(location.hash.slice(1)); if(/^[0-9a-f]{16}$/.test(h.get('k')||'')) st.set('k',h.get('k'));
+// codice tessera e nome passati dalla Suite (#c=VF0046&n=Nome Cognome): si chiede solo "Sei tu?"
+function fixVF(v){ v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); const m=v.match(/^VF0*(\d{1,4})$/); return m?'VF'+m[1].padStart(4,'0'):v; }
+let PEND=null; const NOME=String(h.get('n')||'').replace(/([^\d\s])\d+(?=\s|$)/g,'$1').replace(/\s+/g,' ').trim().slice(0,60); { const c=fixVF(h.get('c')); if(/^VF\d{4}$/.test(c)) PEND={c:c,n:NOME}; }
+if(location.hash) history.replaceState(null,'',location.pathname);
 const KT=st.get('k');
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1), isAnd=/Android/.test(navigator.userAgent);
 const play='https://play.google.com/store/apps/details?id=org.traccar.client';
 function clean(v){ return String(v||'').trim().toUpperCase().replace(/[^A-Z0-9_\-.]/g,'').slice(0,20); }
-function saveCode(){ const c=clean($('code').value); if(c.length<3){ $('code').focus(); return; } if(/^RQ/.test(c)){ alert('RQ… è il numero della richiesta di registrazione, non il codice tessera. Scrivi il codice VF (es. VF0012).'); $('code').focus(); return; } st.set('code',c); show(); }
+function setCode(c){ if(st.get('code')!==c){ st.del('cfg'); } st.set('code',c); }   // codice nuovo: Traccar va configurato di nuovo
+function saveCode(){ const c=fixVF($('code').value);
+  if(/^RQ/.test(c)){ alert('RQ… è il numero della richiesta di registrazione, non il codice tessera. Scrivi il codice VF (es. VF0012).'); $('code').focus(); return; }
+  if(!/^VF\d{4}$/.test(c)){ alert('Il codice tessera è VF seguito da 4 cifre (es. VF0012). Controlla sulla tua tessera.'); $('code').focus(); return; }
+  if(!confirm('Il tuo codice tessera è '+c+'?\n\nControlla sulla tessera: se è sbagliato, sulla mappa comparirà il nome di un altro collega.')) return;
+  setCode(c); show(); }
+function okSi(){ setCode(PEND.c); PEND=null; show(); }
+function okNo(){ PEND=null; if(!st.get('code')) alert('Allora scrivi a mano il tuo codice tessera (lo trovi sulla tessera) e avvisa il logista dell\'errore.'); show(); }   // chi aveva già un codice lo tiene
 function changeCode(){ $('code').value=st.get('code'); st.del('code'); show(); }
 // RITMI DEFINITIVI (uguali per tutte le app): intervento 30 s · campo 120 s (predefinito) · risparmio 300 s
 const MODI={int:{interval:'30',nome:'🔴 IN INTERVENTO · ogni 30 s'},campo:{interval:'120',nome:'🏕️ AL CAMPO · ogni 2 min'},risp:{interval:'300',nome:'🔋 RISPARMIO · ogni 5 min'}};
@@ -203,7 +224,11 @@ function ACT(a){ return isIOS?'org.traccar.client://action/'+a:`intent://action/
 function battInit(){ const d=$('battDet'); if(!d) return; d.open=st.get('battOpen')==='1'; d.addEventListener('toggle',()=>{ d.querySelector('.bmore').textContent=d.open?'chiudi ▴':'apri ▾'; }); }
 function show(){
   if(!KT){ $('noKey').classList.remove('hide'); return; }
-  $('app').classList.remove('hide'); const c=st.get('code');
+  $('app').classList.remove('hide');
+  if(PEND&&PEND.c!==st.get('code')){ const o=st.get('code'); $('okCard').classList.remove('hide'); $('codeCard').classList.add('hide'); $('main').classList.add('hide');
+    $('okNome').textContent=PEND.n||'Codice ricevuto dalla Suite'; $('okCode').textContent=PEND.c;
+    $('okPrima').textContent=o?'Questo telefono era impostato con '+o+': se confermi, Traccar va configurato di nuovo (passo 1).':''; return; }
+  PEND=null; $('okCard').classList.add('hide'); if(NOME){ $('ciao').textContent='Ciao '+NOME+','; $('ciao').classList.remove('hide'); } const c=st.get('code');
   $('codeCard').classList.toggle('hide',!!c); $('main').classList.toggle('hide',!c); if(!c) return;
   $('codeLbl').textContent=c;
   const url=SERVER+'/t/'+KT;
