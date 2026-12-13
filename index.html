@@ -86,6 +86,8 @@ label.lb{display:block;font-size:11px;color:var(--mute);margin:8px 0 4px;font-we
 .btn.sm{height:30px;font-size:11px;padding:0 9px}
 .btn.full{width:100%}
 .btn.on{background:#3a2a0a;border-color:var(--amber);color:var(--amber)}
+.zgrid{display:flex;flex-direction:column;gap:6px;margin-top:8px}.zrow{display:flex;align-items:center;gap:8px;font-size:12px}.zrow i{width:14px;height:14px;border-radius:3px;flex:none}.zrow span{flex:1}.zbtns{display:flex;flex-wrap:wrap;gap:6px}.zbtns .tdot{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;border-radius:5px;color:#fff;font-size:9px;font-weight:800;margin-right:5px;padding:0 3px}
+.ricb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ricb button{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:#0a101c;color:var(--mute);font-weight:800;font-size:11px}.ricb button.on{background:#16a34a;color:#fff;border-color:#16a34a}
 .seg{display:inline-flex;background:#0a101c;border:1px solid var(--line2);border-radius:9px;padding:3px;gap:2px}
 .seg button{height:28px;padding:0 10px;border-radius:6px;font-size:11px;font-weight:800;color:var(--mute);display:flex;align-items:center;gap:6px;letter-spacing:.03em}
 .seg button.on{background:var(--text);color:#0b1220}
@@ -341,7 +343,7 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .sarch{background:#0e1626;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sarch summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.sarch summary::-webkit-details-marker{display:none}
 .sarch .ar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}.sarch .ar div{flex:1;min-width:0}.sarch .ar small{display:block;color:var(--mute)}
 .sfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:12px}.sfoot .r{margin-left:auto}
-/* v4.6.6: schermata INIZIO in una sola pagina su PC e tablet (schermi bassi) */
+/* v4.7.0: schermata INIZIO in una sola pagina su PC e tablet (schermi bassi) */
 @media (min-width:821px) and (max-height:900px){
  .start .sh{padding:7px 18px} .start .sh img{width:34px;height:34px} .start .sh b{font-size:16px} .start .sh small{font-size:10.5px}
  .start .sb{padding:12px 20px 12px;gap:10px}
@@ -626,12 +628,19 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
             <select class="inp" id="asrSel" onchange="setASR(this.value)">
               <option value="">—</option><option>ASR 2</option><option>ASR 3</option><option>ASR 4</option><option>ASR 5</option>
             </select></div>
+          <div><label class="lb" style="margin-top:0" title="Manuale USAR Medium, cap. 10.1">Fase del sito</label>
+            <select class="inp" id="faseSel" onchange="setFase(this.value)"><option value="">—</option><option value="val">1 · Valutazione operabilità</option><option value="ric">2 · Ricerca</option><option value="salv">3 · Salvataggio</option><option value="fine">Conclusa</option></select></div>
+          <div><label class="lb" title="Manuale USAR Medium, cap. 4.3: lettera del settore + numero (A-1). Sub-siti: B-2a, B-2b">ID sito operativo</label>
+            <input class="inp" id="sitoId" placeholder="es. A-1 · B-2a" oninput="setSito('id',this.value)" onblur="this.value=S.sito.id"></div>
+          <div><label class="lb" title="Triage ASR2 del sito (manuale cap. 4.3)">Triage sito</label>
+            <select class="inp" id="sitoTri" onchange="setSito('triage',this.value)"><option value="">—</option><option value="A">A · vivi confermati (&lt; 12 h)</option><option value="B">B · vivi confermati (&gt; 12 h)</option><option value="C">C · possibili vivi</option><option value="D">D · solo deceduti</option></select></div>
           <div><label class="lb" style="margin-top:0">Lato 1 (ingresso) · <span id="side1Btn">—</span></label><div class="row" style="gap:4px"><button class="btn sm" style="flex:1" onclick="cycleSide(-1)" title="Antiorario"><i data-lucide="rotate-ccw"></i></button><button class="btn sm amb" style="flex:1" onclick="setTool('side1')" title="Scegli sul disegno"><i data-lucide="flag"></i></button><button class="btn sm" style="flex:1" onclick="cycleSide(1)" title="Orario"><i data-lucide="rotate-cw"></i></button></div></div>
         </div>
         <div class="matrix" id="matrix"></div>
         <div class="legend-row" id="stLegend"></div>
       </div>
       <div class="card" id="secEditor"></div>
+      <div class="card" id="zoneCard"></div>
       <div class="card">
         <h3><i data-lucide="users"></i>Operatori in area<span class="r" id="opCount"></span></h3>
         <div class="grid2" style="margin-bottom:8px">
@@ -711,7 +720,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6.6</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.7.0</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -797,7 +806,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6.6</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.7.0</p>
     </div>
   </div>
 </div>
@@ -830,8 +839,14 @@ const MT = { // tipi marcatura
   void:    {label:'Spazio vuoto',         code:'SV',  color:'#2f80ed'},
   shore:   {label:'Puntellamento',        code:'P',   color:'#8b5cf6'},
   cleared: {label:'Area bonificata',      code:'OK',  color:'#0ea5a4'},
+  ritrovo: {label:'Punto di ritrovo',     code:'RIT', color:'#15803d'},   // manuale 10.2.3
+  standby: {label:'Squadra in stand-by',  code:'SB',  color:'#ea580c'},
+  sentinella:{label:'Sentinella',         code:'SEN', color:'#ca8a04'},
+  pcteam:  {label:'Posto di comando team',code:'PC',  color:'#1d4ed8'},
+  nera:    {label:'Zona NERA',            code:'ZN',  color:'#111827'},   // pericolosa non operativa, dentro la rossa
   sym:     {label:'Simbolo USAR',         code:'S',   color:'#ff6a00'},   // simboli condivisi (simboli.js)
 };
+const SITE_PT = new Set(['ritrovo','standby','sentinella','pcteam','nera']);   // punti del sito: valgono per tutti i piani
 const ST = { // stato settori
   todo:     {label:'Da ispez.',   full:'Da ispezionare',  color:'#475569'},
   progress: {label:'In corso',    full:'In corso',        color:'#d97706'},
@@ -839,6 +854,13 @@ const ST = { // stato settori
   noaccess: {label:'Non access.', full:'Non accessibile', color:'#7c3aed'},
   clear:    {label:'Bonificato',  full:'Bonificato',      color:'#16a34a'},
 };
+/* ---- Manuale Formazione USAR Medium (CNVVF) ---- */
+const CROLLO = {nd:'Non valutato', base:'Cedimento alla base (piano morbido)', tot:'Crollo totale', parz:'Crollo parziale', pancake:'Pancake', incl:'Piano inclinato', tenda:'Collasso a tenda', v:'Collasso a V', rot:'Rotazione esterna', sbalzo:'Collasso a sbalzo', tendina:'Collasso a tendina'};   // cap. 4.3.2
+const STATICA = {nd:'Non valutata', stab:'Stabile', instab:'Instabile', estr:'Estremamente instabile'};   // cap. 10.2.3
+const FASI = {'':'—', val:'1 · Valutazione operabilità', ric:'2 · Ricerca', salv:'3 · Salvataggio', fine:'Conclusa'};   // cap. 10.1
+const TRIAGE_SITO = {'':'—', A:'A · vivi confermati (< 12 h)', B:'B · vivi confermati (> 12 h)', C:'C · possibili vivi', D:'D · solo deceduti'};   // cap. 4.3 (ASR2)
+const RICERCA = {co:'Call-out', k9:'Cinofili (K9)', str:'Strumentale'};   // cap. 10.3
+const ZONE = [['rossa','Zona ROSSA · operativa pericolosa','#dc2626'],['arancione','Zona ARANCIONE · ritrovo, stand-by, logistica','#f97316'],['gialla','Zona GIALLA · posto di comando, riposo','#eab308'],['verde','Zona VERDE · 118, autorità, familiari','#16a34a']];   // cap. 10.2.2
 const STYPE = {nd:'Non determinata', ca:'Telaio in C.A.', mur:'Muratura portante', pref:'Prefabbricato C.A.', acc:'Acciaio', mista:'Mista', legno:'Legno'};
 const DMG = {nd:'Non valutato', none:'Nessun danno visibile', lieve:'Danno lieve', grave:'Danno grave', parz:'Crollo parziale', tot:'Crollo totale'};
 const QUADS = ['A','B','C','D','E'];
@@ -848,14 +870,15 @@ const TOOLS = [
   ['wall','pen-line','Muro'],['wing','square-dashed','Ala'],['footprint','pentagon','Sagoma'],['measure','ruler','Misura'],['erase','eraser','Gomma'],
   '|',['undo','undo-2','Annulla']
 ];
-const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
-const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.6.6 · 13/12/2026'; const APP_V='v4.6.6';
+const SHORT = {eplace:'Settore E',sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
+const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing','eplace'];
+const APP_VER = '4.7.0 · 13/12/2026'; const APP_V='v4.7.0';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
   footprint:'Clic per aggiungere i vertici · clic sul primo punto (o INVIO) per chiudere · ESC annulla',
   measure:'Clic su due punti per misurare la distanza',
+  eplace:'Tocca sulla pianta il punto dove sono SCALE o ASCENSORI: lì va il settore E',
   side1:'Clic sul lato dell\'INGRESSO PRINCIPALE: diventa il Lato 1 e i settori A–D si ricalcolano in senso orario',
   erase:'Clic su una marcatura o un muro per eliminarlo',
   ovmove:'Trascina l\'immagine selezionata per spostarla · poi premi Seleziona',
@@ -869,7 +892,7 @@ const PRESET = {label:'Cagliari – Piazza Yenne (esempio)', lat:39.21635, lng:9
 function defaultState(){
   return { v:2, center:{lat:PRESET.lat,lng:PRESET.lng}, label:PRESET.label, radius:120,
     buildings:[], roads:[], source:'none', targetId:null, floor:0,
-    markers:[], walls:[], ops:[], sectors:{}, asr:'', seq:1,
+    markers:[], walls:[], ops:[], sectors:{}, asr:'', seq:1, sito:{id:'',triage:''}, fase:'', zone:{on:false,m:[5,15,30,50]},
     cad:{comune:'',foglio:'',particella:'',sub:''},
     meta:{evento:'',team:'USAR M Sardegna',op:'',note:''},
     overlay:null, layers:[], recent:[] };
@@ -928,8 +951,12 @@ function quadGeom(b){
   const sides=[0,1,2,3].map(n=>{ const [a,c]=edge(s+n); const m=mid(a,c); let dx=c.x-a.x,dz=c.z-a.z; const L=Math.hypot(dx,dz)||1; return {n:n+1,a,b:c,mid:m,nx:dz/L,nz:-dx/L,len:L}; });
   const quads=[0,1,2,3].map(i=>{ const k=s+1+i; const Pk=P[(k%4+4)%4]; const [pa,pb]=edge(k-1); const [qa,qb]=edge(k);
     const poly=[o.c, mid(pa,pb), Pk, mid(qa,qb)]; return {q:QUADS[i], poly, label:{x:o.c.x+(Pk.x-o.c.x)*0.5, z:o.c.z+(Pk.z-o.c.z)*0.5}}; });
-  const k=0.24; const E=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,c])=>({x:o.c.x+a*o.hu*k*o.u.x+c*o.hv*k*o.v.x, z:o.c.z+a*o.hu*k*o.u.z+c*o.hv*k*o.v.z}));
-  quads.push({q:'E',poly:E,label:o.c});
+  const ec=(b.eC&&isFinite(b.eC.x))?b.eC:o.c;   // E dove sono scale/ascensori (posizionato a mano) oppure al centro
+  const hu=b.eC?(b.eSz||6)/2:o.hu*0.24, hv=b.eC?(b.eSz||6)/2:o.hv*0.24;
+  const E=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,c])=>({x:ec.x+a*hu*o.u.x+c*hv*o.v.x, z:ec.z+a*hu*o.u.z+c*hv*o.v.z}));
+  if(hasE(b)){ quads.forEach((q,i)=>{ if(pointInPoly(q.label,E)){ const Pk=P[((s+1+i)%4+4)%4]; let dx=Pk.x-ec.x, dz=Pk.z-ec.z; const d=Math.hypot(dx,dz)||1; const r=Math.min(d*0.72, Math.hypot(hu,hv)+2.2);
+      q.label={x:ec.x+dx/d*r, z:ec.z+dz/d*r}; } });   // l'etichetta del quadrante non finisce sotto l'E
+    quads.push({q:'E',poly:E,label:ec,man:!!b.eC}); }
   return {sides,quads,o};
 }
 function bearingName(nx,nz){ const deg=(Math.atan2(nx,-nz)*180/Math.PI+360)%360; const n=['NORD','NORD-EST','EST','SUD-EST','SUD','SUD-OVEST','OVEST','NORD-OVEST']; return n[Math.round(deg/45)%8]; }
@@ -1045,6 +1072,14 @@ function autoSide1(b){
     if(d<bd){bd=d;best=k;} }
   return best;
 }
+/* Quadrante E (INSARAG, Annex B26): area centrale – atrio, ascensori, vano scala – SOLO negli edifici a più piani.
+   Automatico: c'è se piani + interrati >= 2. Si può forzare in EDIFICIO (eMode 'si' / 'no'). Se l'E è già stato usato
+   (stato, squadra o marcature) resta visibile, così nessun dato sparisce. */
+function eUsato(){ return Object.keys(S.sectors||{}).some(k=>/\|E$/.test(k)&&(S.sectors[k].st!=='todo'||S.sectors[k].sq||S.sectors[k].note))||(S.markers||[]).some(m=>m.quad==='E'); }
+function hasE(b){ if(!b) return true; if(b.eMode==='si') return true; if(b.eMode==='no') return eUsato(); return ((b.levels||1)+(b.basement||0))>=2||eUsato(); }
+function quadsOf(b){ return hasE(b)?QUADS:QUADS.slice(0,4); }
+function setESz(v){ const t=target(); if(!t) return; pushUndo(); if(!v){ delete t.eC; delete t.eSz; } else t.eSz=v; refreshAll(false); }
+function setEMode(k){ const t=target(); if(!t) return; pushUndo(); if(k==='auto') delete t.eMode; else t.eMode=k; refreshAll(false); }
 function sec(f,q){ const k=f+'|'+q, v=S.sectors[k]; if(v&&!ST[v.st]) v.st='todo'; return v || {st:'todo',sq:'',note:''}; }
 // scenari vecchi o importati: un tipo di marcatura sconosciuto diventa "Pericolo" (con nota), invece di bloccare l'app
 function fixMarkers(){ S.markers=(S.markers||[]).filter(Boolean); S.markers.forEach(m=>{ if(!MT[m.type]){ m.note=(m.note?m.note+' · ':'')+'tipo '+m.type; m.type='hazard'; } if(m.type==='sym'&&!m.d) m.d={}; }); }
@@ -1303,7 +1338,7 @@ function setNet(){
 }
 function renderHeader(){
   const t=target(); const cad=S.cad.foglio||S.cad.particella?` · F.${S.cad.foglio||'–'} P.${S.cad.particella||'–'}`:'';
-  $('#hdrSub').textContent=(S.meta.evento?S.meta.evento+' · ':'')+(t?t.name:S.label)+cad;
+  $('#hdrSub').textContent=(S.meta.evento?S.meta.evento+' · ':'')+(S.sito&&S.sito.id?S.sito.id+' · ':'')+(t?t.name:S.label)+cad+(S.fase?' · '+FASI[S.fase]:'');
 }
 function renderLinks(){
   const {lat,lng}=S.center; const t=target(); const ll=t?toLatLng(t.c.x,t.c.z):S.center;
@@ -1323,11 +1358,30 @@ async function copyText(t,msg){ try{ await navigator.clipboard.writeText(t); toa
 function fillInputs(){
   $('#cadComune').value=S.cad.comune; $('#cadFoglio').value=S.cad.foglio; $('#cadPart').value=S.cad.particella; $('#cadSub').value=S.cad.sub;
   $('#mEvento').value=S.meta.evento; $('#mTeam').value=S.meta.team; $('#mOp').value=S.meta.op; $('#mNote').value=S.meta.note;
-  $('#asrSel').value=S.asr||''; if($('#opLimit')) $('#opLimit').value=S.opLimit||40;
+  $('#asrSel').value=S.asr||''; S.sito=S.sito||{id:'',triage:''}; if($('#faseSel')) $('#faseSel').value=S.fase||''; if($('#sitoId')&&document.activeElement!==$('#sitoId')) $('#sitoId').value=S.sito.id||''; if($('#sitoTri')) $('#sitoTri').value=S.sito.triage||''; renderZoneCard(); if($('#opLimit')) $('#opLimit').value=S.opLimit||40;
 }
 function setCad(){ S.cad={...S.cad,comune:$('#cadComune').value,foglio:$('#cadFoglio').value,particella:$('#cadPart').value,sub:$('#cadSub').value,auto:false}; renderCadAuto(); renderHeader(); save(); }
 function setMeta(){ S.meta={evento:$('#mEvento').value,team:$('#mTeam').value,op:$('#mOp').value,note:$('#mNote').value}; renderHeader(); save(); }
 function setASR(v){ S.asr=v; save(); }
+function setFase(v){ pushUndo(); S.fase=v; save(); refreshAll(false); }
+// ID sito (manuale cap. 4.3): lettera settore + numero, sub-sito con lettera minuscola: A-1, B-2a
+function sitoNorm(v){ v=String(v||'').trim().replace(/\s+/g,''); const m=v.match(/^([A-Za-z])[-–_]?(\d{1,3})([A-Za-z]?)$/); return m?m[1].toUpperCase()+'-'+(+m[2])+m[3].toLowerCase():v.toUpperCase().slice(0,12); }
+function setSito(k,v){ S.sito=S.sito||{id:'',triage:''}; if(k==='id'){ const n=sitoNorm(v); S.sito.id=n; const ok=!n||/^[A-Z]-\d+[a-z]?$/.test(n); const el=$('#sitoId'); if(el) el.style.borderColor=ok?'':'#f59e0b'; if(el) el.title=ok?'':'Formato del manuale: lettera del settore + numero (A-1); sub-sito B-2a'; } else S.sito[k]=v; save(); }
+function sitoTxt(){ const s=S.sito||{}; return [s.id?'Sito '+s.id:'', s.triage?'triage '+s.triage:'', S.fase?FASI[S.fase]:''].filter(Boolean).join(' · '); }
+/* ---- ZONE del sito (manuale cap. 10.2.2): rossa, arancione, gialla, verde attorno all'edificio ---- */
+function zoneM(){ S.zone=S.zone||{on:false,m:[5,15,30,50]}; return S.zone.m; }
+function toggleZone(){ pushUndo(); S.zone=S.zone||{on:false,m:[5,15,30,50]}; S.zone.on=!S.zone.on; save(); renderZoneCard(); drawPlanLive(); if(map&&ui.view==='map') updateMap(false); }
+function adjZone(i,d){ const m=zoneM(); m[i]=Math.max(i?m[i-1]+2:1,Math.min(500,m[i]+d)); for(let k=i+1;k<4;k++) if(m[k]<=m[k-1]) m[k]=m[k-1]+2; save(); renderZoneCard(); drawPlanLive(); if(map&&ui.view==='map') updateMap(false); }
+function zoneRect(t,d){ const o=t.obb; return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,c])=>({x:o.c.x+a*(o.hu+d)*o.u.x+c*(o.hv+d)*o.v.x, z:o.c.z+a*(o.hu+d)*o.u.z+c*(o.hv+d)*o.v.z})); }
+function renderZoneCard(){ const el=$('#zoneCard'); if(!el) return; const on=S.zone&&S.zone.on, m=zoneM();
+  el.innerHTML=`<h3><i data-lucide="target"></i>Zone e punti del sito<span class="r">manuale 10.2</span></h3>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ${on?'amb':''}" onclick="toggleZone()">${on?'✓ Zone mostrate':'Mostra le zone'}</button></div>
+    ${on?`<div class="zgrid">${ZONE.map(([k,l,c],i)=>`<div class="zrow"><i style="background:${c}"></i><span>${l}</span><div class="stepper"><button onclick="adjZone(${i},-1)">−</button><span>${m[i]} m</span><button onclick="adjZone(${i},1)">+</button></div></div>`).join('')}</div>
+      <p class="hint">Distanze dal muro dell'edificio. La zona rossa si delimita con il nastro: si entra solo da soccorritori.</p>`:''}
+    <label class="lb">Punti del sito</label>
+    <div class="zbtns">${['ritrovo','standby','sentinella','pcteam','nera'].map(k=>`<button class="btn sm" onclick="setTool('${k}')"><span class="tdot" style="background:${MT[k].color}">${MT[k].code}</span>${MT[k].label}</button>`).join('')}</div>
+    <p class="hint">Ritrovo, stand-by e logistica in zona arancione; sentinella in un punto elevato; posto di comando in zona gialla. La zona nera è dentro la rossa: pericoli da mitigare prima di operare.</p>`;
+  icons(); }
 
 function renderTarget(){
   const t=target(), el=$('#targetCard');
@@ -1352,10 +1406,19 @@ function renderTarget(){
       <div><label class="lb">Interrati</label><div class="stepper"><button onclick="adj('basement',-1)">−</button><span>${t.basement||0}</span><button onclick="adj('basement',1)">+</button></div></div>
       <div><label class="lb">Interpiano</label><div class="stepper"><button onclick="adj('fh',-0.1)">−</button><span>${t.fh.toFixed(1)}</span><button onclick="adj('fh',0.1)">+</button></div></div>
     </div>
+    <div style="margin-top:6px"><label class="lb" title="INSARAG: il quadrante E (atrio, ascensori, vano scala) si usa negli edifici a più piani">Settore E · area centrale (atrio, scale, ascensori)</label>
+      <div class="seg" id="eSeg">${[['auto','Automatico'],['si','Sì'],['no','No']].map(([k,v])=>`<button class="${(t.eMode||'auto')===k?'on':''}" onclick="setEMode('${k}')">${v}</button>`).join('')}</div>
+      ${hasE(t)?`<div class="row" style="gap:4px;margin-top:6px;flex-wrap:wrap"><button class="btn sm amb" onclick="setTool('eplace')" title="Tocca sulla pianta dove sono scale o ascensori"><i data-lucide="map-pin"></i>${t.eC?'Sposta E':'Posiziona E su scale/ascensori'}</button>${t.eC?`<div class="seg">${[[4,'Piccolo 4 m'],[6,'Medio 6 m'],[9,'Grande 9 m']].map(([v,l])=>`<button class="${(t.eSz||6)===v?'on':''}" onclick="setESz(${v})">${l}</button>`).join('')}</div><button class="btn sm" onclick="setESz(0)" title="Rimette l'E al centro dell'edificio">Al centro</button>`:''}</div>`:''}
+      <small style="color:var(--mute);display:block;margin-top:4px">${hasE(t)?'<b>E attivo</b>'+(t.eC?' · posizionato a mano su scale/ascensori':' · al centro (posizionalo dove sono scale/ascensori, se li conosci)'):'<b>E non usato</b>'}${(t.eMode||'auto')==='auto'?' · in automatico c\'è solo negli edifici con più di un piano (INSARAG)':''}${t.eMode==='no'&&eUsato()?' · resta visibile perché contiene già dati':''}</small></div>
     <div class="grid2">
       <div><label class="lb">Struttura</label><select class="inp" onchange="setB('stype',this.value)">${Object.entries(STYPE).map(([k,v])=>`<option value="${k}" ${t.stype===k?'selected':''}>${v}</option>`).join('')}</select></div>
       <div><label class="lb">Stato / danno</label><select class="inp" onchange="setB('damage',this.value)">${Object.entries(DMG).map(([k,v])=>`<option value="${k}" ${t.damage===k?'selected':''}>${v}</option>`).join('')}</select></div>
     </div>
+    <div class="grid2">
+      <div><label class="lb" title="Manuale USAR Medium, cap. 4.3.2">Tipologia di crollo</label><select class="inp" onchange="setB('crollo',this.value)">${Object.entries(CROLLO).map(([k,v])=>`<option value="${k}" ${(t.crollo||'nd')===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div><label class="lb" title="Manuale USAR Medium, cap. 10.2.3: instabile = serve un puntellamento speditivo">Staticità</label><select class="inp" onchange="setB('statica',this.value);refreshAll(false)">${Object.entries(STATICA).map(([k,v])=>`<option value="${k}" ${(t.statica||'nd')===k?'selected':''}>${v}</option>`).join('')}</select></div>
+    </div>
+    ${t.statica==='instab'?'<p class="hint" style="color:#fbbf24">⚠ Struttura instabile: prima di entrare serve un <b>puntellamento speditivo</b> della parte interessata.</p>':t.statica==='estr'?'<p class="hint" style="color:#f87171">⛔ Estremamente instabile: il puntellamento speditivo non basta in tempi accettabili, servono ulteriori risorse.</p>':''}
     <label class="lb" style="margin-top:12px">Corpi / ali con piani diversi</label>
     ${hasParts?partsOf(t).map((p,i)=>`<div class="partrow ${ui.selPart===i?'sel':''}" onclick="editPart(${i})" title="Tocca per cambiare piani o tipo"><span class="pd" style="${isFloors(p)?'':'background:#94a3b8'}">${i+1}</span><div style="flex:1;font-size:12px"><b>${esc(p.name)}</b> · <span style="color:var(--amber)">${partLabel(p)}</span><br><span class="hint">${Math.round(partArea(p))} m²${isFloors(p)?' · h '+(p.levels*t.fh).toFixed(1)+' m':''} · tocca per cambiare</span></div>
         ${isFloors(p)?`<div class="stepper" onclick="event.stopPropagation()"><button onclick="adjPart(${i},-1)">−</button><span>${p.levels}P</span><button onclick="adjPart(${i},1)">+</button></div>`:`<i data-lucide="pencil" style="color:var(--mute)"></i>`}</div>`).join('')+
@@ -1393,16 +1456,17 @@ function renderFloors(){
 }
 function setFloor(f){ S.floor=f; renderFloors(); renderSectors(); renderMarkers(); renderVLabel(); build3D(); drawPlanLive(); save(); }
 
-function renderSectors(){
+function syncSito(){ S.sito=S.sito||{id:'',triage:''}; if($('#faseSel')) $('#faseSel').value=S.fase||''; if($('#sitoId')&&document.activeElement!==$('#sitoId')) $('#sitoId').value=S.sito.id||''; if($('#sitoTri')) $('#sitoTri').value=S.sito.triage||''; }
+function renderSectors(){ syncSito(); renderZoneCard();
   const t=target(); const fl=floorsOf(t).slice().reverse();
-  const m=$('#matrix'); m.style.gridTemplateColumns='44px repeat(5,1fr)';
-  let h=`<div class="h"></div>`+QUADS.map(q=>`<div class="h">${q}</div>`).join('');
+  const QQ=quadsOf(t); const m=$('#matrix'); m.style.gridTemplateColumns=`44px repeat(${QQ.length},1fr)`;
+  let h=`<div class="h"></div>`+QQ.map(q=>`<div class="h">${q}</div>`).join('');
   fl.forEach(f=>{ h+=`<div class="fl ${f===S.floor?'on':''}" onclick="setFloor(${f})">${floorLabel(f)}</div>`;
-    QUADS.forEach(q=>{ const s=sec(f,q); h+=`<div class="c ${f===S.floor&&q===ui.selQ?'sel':''}" style="background:${ST[s.st].color}" onclick="selCell(${f},'${q}')" title="${floorLong(f)} · ${q}: ${ST[s.st].full}${s.sq?' · '+esc(s.sq):''}">${s.sq?esc(s.sq.slice(0,6)):''}</div>`; }); });
+    QQ.forEach(q=>{ const s=sec(f,q); h+=`<div class="c ${f===S.floor&&q===ui.selQ?'sel':''}" style="background:${ST[s.st].color}" onclick="selCell(${f},'${q}')" title="${floorLong(f)} · ${q}: ${ST[s.st].full}${s.sq?' · '+esc(s.sq):''}">${s.sq?esc(s.sq.slice(0,6)):''}</div>`; }); });
   m.innerHTML=h;
   $('#stLegend').innerHTML=Object.values(ST).map(s=>`<span><i style="background:${s.color}"></i>${s.full}</span>`).join('');
   // riepilogo
-  let tot=0,cl=0; floorsOf(t).forEach(f=>QUADS.forEach(q=>{tot++; if(sec(f,q).st==='clear') cl++;}));
+  let tot=0,cl=0; floorsOf(t).forEach(f=>QQ.forEach(q=>{tot++; if(sec(f,q).st==='clear') cl++;}));
   $('#secSum').textContent=`${cl}/${tot} bonificati`;
   if(t){ const g=quadGeom(t); $('#side1Btn').textContent=bearingName(g.sides[0].nx,g.sides[0].nz); }
   const s=sec(S.floor,ui.selQ);
@@ -1410,12 +1474,16 @@ function renderSectors(){
     <div class="stbtns">${Object.entries(ST).map(([k,v])=>`<button class="${s.st===k?'on':''}" style="background:${v.color}" onclick="setSt('${k}')">${v.label}</button>`).join('')}</div>
     <div class="grid2"><div><label class="lb">Squadra</label><input class="inp" list="squads" value="${esc(s.sq)}" oninput="setSecTxt('sq',this.value)" placeholder="Es. USAR-1"></div>
     <div><label class="lb">Note</label><input class="inp" value="${esc(s.note)}" oninput="setSecTxt('note',this.value)" placeholder="Es. scala inagibile"></div></div>
+    <label class="lb" title="Manuale USAR Medium, cap. 10.3">Ricerca eseguita in questo settore</label>
+    <div class="ricb">${Object.entries(RICERCA).map(([k,v])=>`<button class="${(s.ric||{})[k]?'on':''}" onclick="setRic('${k}')">${(s.ric||{})[k]?'✓ ':''}${v}</button>`).join('')}</div>
     <datalist id="squads">${['USAR-1','USAR-2','USAR-3','USAR-4','CANI-1','CANI-2','TEC-1','SAN-1'].map(x=>`<option value="${x}">`).join('')}</datalist>
     <p class="hint" style="margin-top:8px">Suggerimento: clic diretto sul settore nella <b>PIANTA</b> per selezionarlo.</p>`;
   icons();
 }
 function selCell(f,q){ ui.selQ=q; if(f!==S.floor) setFloor(f); else { renderSectors(); drawPlanLive(); } }
 function setSt(k){ pushUndo(); setSecVal(S.floor,ui.selQ,'st',k); renderSectors(); drawPlanLive(); build3D(); save(); }
+function setRic(k){ pushUndo(); const s=sec(S.floor,ui.selQ); const r={...(s.ric||{})}; if(r[k]) delete r[k]; else r[k]=Date.now(); setSecVal(S.floor,ui.selQ,'ric',r); renderSectors(); save(); }
+function ricTxt(s){ return Object.keys(s.ric||{}).filter(k=>RICERCA[k]).map(k=>RICERCA[k]).join(', '); }
 function setSecTxt(key,v){ setSecVal(S.floor,ui.selQ,key,v); renderSectorsMatrixOnly(); drawPlanLive(); save(); }
 function renderSectorsMatrixOnly(){ const ed=$('#secEditor').innerHTML; const a=document.activeElement; const idx=[...$$('#secEditor input')].indexOf(a); renderSectors(); if(idx>=0){ const inp=$$('#secEditor input')[idx]; inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length);} }
 
@@ -1572,6 +1640,12 @@ function drawPlan(g,W,H,V,opt={}){
   }
   if(t){
     const Q=quadGeom(t);
+    if(S.zone&&S.zone.on&&t.obb){ const m=zoneM(); g.save();   // zone del sito (manuale 10.2.2), dalla più esterna
+      for(let i=3;i>=0;i--){ const [k,l,c]=ZONE[i]; pathPoly(g,zoneRect(t,m[i]),T); g.fillStyle=hexA(c,0.06); g.fill(); g.setLineDash(i?[10,6]:[]); g.lineWidth=i?2:3.5; g.strokeStyle=c; g.stroke();
+        const R=zoneRect(t,m[i]); const sd=((t.side1??0)%4+4)%4; const A=R[(sd+2)%4], B2=R[(sd+3)%4]; const [x0,y0]=T(A.x,A.z), [x1,y1]=T(B2.x,B2.z); /* etichetta sul lato 3, opposto al fronte */ g.setLineDash([]); g.font='800 11px Inter,sans-serif'; const txt='ZONA '+k.toUpperCase(); const tw=g.measureText(txt).width+10;
+        const lx=x0+(x1-x0)*0.28, ly=y0+(y1-y0)*0.28; g.fillStyle=c; g.fillRect(lx-tw/2,ly-9,tw,18); g.fillStyle=i===2?'#111':'#fff'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,lx,ly); }
+      g.restore(); }
+    S.markers.filter(m=>m.type==='nera').forEach(m=>{ const [x,y]=T(m.x,m.z); g.save(); g.beginPath(); g.arc(x,y,Math.max(10,(m.r||4)*V.s),0,7); g.fillStyle='rgba(17,24,39,.35)'; g.fill(); g.lineWidth=2.5; g.setLineDash([6,4]); g.strokeStyle='#111827'; g.stroke(); g.restore(); });
     if(S.gpsAcc>8&&S.center&&!opt.print){ const [gx,gy]=T(0,0); g.save(); g.beginPath(); g.arc(gx,gy,S.gpsAcc*V.s,0,7); g.fillStyle='rgba(37,99,235,.08)'; g.fill(); g.setLineDash([5,4]); g.lineWidth=1.5; g.strokeStyle='#2563eb'; g.stroke(); g.restore(); g.beginPath(); g.arc(gx,gy,5,0,7); g.fillStyle='#2563eb'; g.fill(); g.lineWidth=2; g.strokeStyle='#fff'; g.stroke(); }
     if(window._nearOn&&!opt.print){ (window._near||[]).forEach((id,i)=>{ const b=S.buildings.find(x=>x.id===id); if(!b) return; const on=id===S.targetId;
       if(!on){ g.beginPath(); b.pts.forEach((p,k)=>{ const [x,y]=T(p.x,p.z); k?g.lineTo(x,y):g.moveTo(x,y); }); g.closePath(); g.lineWidth=2; g.strokeStyle='#e2e8f0'; g.setLineDash([]); g.stroke(); }
@@ -1614,7 +1688,7 @@ function drawPlan(g,W,H,V,opt={}){
     // assi settori
     const o=Q.o; g.save(); g.setLineDash([7,5]); g.lineWidth=1.4; g.strokeStyle='#e1251b';
     [[o.u,o.hu],[o.v,o.hv]].forEach(([d,h])=>{ const a=T(o.c.x-d.x*(h+1.5),o.c.z-d.z*(h+1.5)), b=T(o.c.x+d.x*(h+1.5),o.c.z+d.z*(h+1.5)); g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.stroke(); });
-    g.setLineDash([2,4]); g.lineWidth=1; g.strokeStyle=hexA('#e1251b',0.6); pathPoly(g,o.P,T); g.stroke(); pathPoly(g,Q.quads[4].poly,T); g.stroke(); g.restore();
+    g.setLineDash([2,4]); g.lineWidth=1; g.strokeStyle=hexA('#e1251b',0.6); pathPoly(g,o.P,T); g.stroke(); if(Q.quads[4]){ pathPoly(g,Q.quads[4].poly,T); g.stroke(); } g.restore();
     // lettere settori
     const rr=Math.max(11,Math.min(20,V.s*1.2));
     Q.quads.forEach(q=>{ const [x,y]=T(q.label.x,q.label.z); const s=sec(f,q.q); g.beginPath(); g.arc(x,y,q.q==='E'?rr*0.8:rr,0,7);
@@ -1629,7 +1703,7 @@ function drawPlan(g,W,H,V,opt={}){
   }
   // marcature
   S.markers.forEach(m=>{ const [x,y]=T(m.x,m.z); const M=MT[m.type];
-    if(m.floor!==f){ g.beginPath(); g.arc(x,y,4,0,7); g.fillStyle=hexA(M.color,0.35); g.fill(); return; }
+    if(m.floor!==f&&!SITE_PT.has(m.type)){ g.beginPath(); g.arc(x,y,4,0,7); g.fillStyle=hexA(M.color,0.35); g.fill(); return; }
     if(m.id===ui.hoverM&&!opt.print){ const sz0=m.type==='sym'?Math.round(Math.max(26,Math.min(46,V.s*1.6))):18, cy=m.type==='sym'?y-sz0*0.55:y, ph=(Date.now()%900)/900;
       g.save(); g.beginPath(); g.arc(x,cy,sz0*0.72+3+ph*9,0,7); g.lineWidth=4; g.strokeStyle=`rgba(245,165,36,${1-ph})`; g.stroke(); g.beginPath(); g.arc(x,cy,sz0*0.72+2,0,7); g.lineWidth=3; g.strokeStyle='#f5a524'; g.stroke(); g.restore(); }
     if(m.type==='sym'){ const im=symImage(m.sym,m.d), sz=Math.round(Math.max(26,Math.min(46,V.s*1.6))*(opt.print?1.15:1));
@@ -1755,6 +1829,8 @@ function planClick(w,px,py){
   if(tool==='footprint'){
     if(plan.fp.length>=3){ const [fx,fy]=w2s(plan,plan.w,plan.h)(plan.fp[0].x,plan.fp[0].z); if(Math.hypot(fx-px,fy-py)<14){ closeFootprint(); return; } }
     plan.fp.push(snapPoint(w,plan.fp.at(-1))); drawPlanLive(); return; }
+  if(tool==='eplace'){ if(!t||!pointInPoly(w,t.pts)){ toast('Tocca un punto DENTRO l\'edificio, dove sono scale o ascensori'); return; }
+    pushUndo(); t.eC={x:w.x,z:w.z}; if(!t.eSz) t.eSz=6; t.eMode='si'; setTool('select'); refreshAll(false); toast('Settore E posizionato su scale/ascensori'); return; }
   if(tool==='side1'){ if(!t){ toast('Nessun obiettivo'); return; } const k=nearestSide(w); setSide1(k); setTool('select'); return; }
   if(tool==='split'){ const q=snapPoint(w); plan.snap=null; plan.split=plan.split||[]; plan.split.push(q); if(plan.split.length===2){ const [a,b]=plan.split; plan.split=[]; if(Math.hypot(b.x-a.x,b.z-a.z)<0.5){ toast('Punti troppo vicini'); return; } splitTarget(a,b); } else { toast('Ora tocca il secondo punto della linea di taglio'); drawPlanLive(); } return; }
   if(tool==='oper'){ opPick(w.x,w.z); return; }
@@ -2130,7 +2206,7 @@ function build3DTarget(t){ const C=TC(); {
     fls.forEach(f=>{
       if(ui.cut&&f>S.floor) return;
       const act=f===S.floor; const y=floorBase(t,f);
-      const st=QUADS.map(q=>sec(f,q).st); const allClear=st.every(s=>s==='clear'); const anyDanger=st.includes('danger');
+      const st=quadsOf(t).map(q=>sec(f,q).st); const allClear=st.every(s=>s==='clear'); const anyDanger=st.includes('danger');
       let col=act?C.floorAct3:C.floor3; if(!act&&allClear) col=0x86efac; if(!act&&anyDanger&&!allClear) col=ui.theme==='plastico'?0xfecaca:0x5b1a1a;
       const op=ui.xray?(act?0.55:0.16):(act?0.92:(ui.cut?0.95:0.9));
       const mat=new THREE.MeshStandardMaterial({color:col,roughness:0.6,transparent:op<1,opacity:op,depthWrite:!ui.xray||act});
@@ -2301,6 +2377,8 @@ function toggleCatasto(){ if(!map) return; catOn=!catOn; $('#bCat').classList.to
 function updateMap(fit){
   if(!map) return; mapGroup.clearLayers(); const t=target(); const ll=p=>{const q=toLatLng(p.x,p.z); return [q.lat,q.lng];};
   S.buildings.forEach(b=>{ if(t&&b.id===t.id) return; L.polygon(b.pts.map(ll),{color:'#0f172a',weight:1,fillColor:'#ffffff',fillOpacity:0.15,interactive:false}).addTo(mapGroup); });
+  if(t&&S.zone&&S.zone.on&&t.obb){ const m=zoneM(); for(let i=3;i>=0;i--){ const [k,l,c]=ZONE[i]; L.polygon(zoneRect(t,m[i]).map(ll),{color:c,weight:i?2:3,dashArray:i?'8 6':null,fillColor:c,fillOpacity:0.04,interactive:false}).addTo(mapGroup); } }
+  S.markers.filter(m=>m.type==='nera').forEach(m=>{ const q=toLatLng(m.x,m.z); (L.circle||L.circleMarker)([q.lat,q.lng],{radius:m.r||4,color:'#111827',weight:2,dashArray:'6 4',fillColor:'#111827',fillOpacity:0.3,interactive:false}).addTo(mapGroup); });
   if(t){ L.polygon(t.pts.map(ll),{color:'#e1251b',weight:3,fillColor:'#e1251b',fillOpacity:0.12,interactive:false}).addTo(mapGroup);
     const sd=quadGeom(t).sides[0]; L.circleMarker(ll({x:sd.mid.x+sd.nx*2,z:sd.mid.z+sd.nz*2}),{radius:7,color:'#fff',weight:2,fillColor:'#e1251b',fillOpacity:1,interactive:false}).bindTooltip('Lato 1',{permanent:false}).addTo(mapGroup);
     if(fit) map.fitBounds(L.polygon(t.pts.map(ll)).getBounds(),{maxZoom:19,padding:[60,60]}); }
@@ -2374,19 +2452,19 @@ function buildTavola(){
   const cx=mx+pw+30, cw=Wc-cx-mx; let y=top;
   const row=(k,v)=>{ g.font='700 15px Inter'; g.fillStyle='#64748b'; g.fillText(k.toUpperCase(),cx+12,y+16); g.font='700 19px Inter'; g.fillStyle='#0f172a'; wrap(g,String(v||'—'),cx+12,y+42,cw-24,22,2); y+=72; g.strokeStyle='#cbd5e1'; g.lineWidth=1; g.beginPath(); g.moveTo(cx,y-6); g.lineTo(cx+cw,y-6); g.stroke(); };
   g.strokeStyle='#0f172a'; g.lineWidth=3; g.strokeRect(cx,top,cw,ph);
-  y+=8; row('Evento',S.meta.evento); row('Obiettivo',t?t.name:S.label);
+  y+=8; row('Evento',S.meta.evento); row('Obiettivo',(S.sito&&S.sito.id?S.sito.id+' · ':'')+(t?t.name:S.label));
   const ll=t?toLatLng(t.c.x,t.c.z):S.center; row('Coordinate WGS84',`${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`);
   row('Catasto',`${S.cad.comune||''} F.${S.cad.foglio||'–'} P.${S.cad.particella||'–'} Sub.${S.cad.sub||'–'}`);
   if(t){ const g1=quadGeom(t).sides[0]; row('Edificio',`${t.levels} p. f.t. + ${t.basement||0} int. · h ${bHeight(t).toFixed(1)} m · ${Math.round(t.area)} m²`);
-    row('Struttura / danno',`${STYPE[t.stype]} · ${DMG[t.damage]}`); row('Lato 1 (fronte)','esposto a '+bearingName(g1.nx,g1.nz)+(S.asr?' · '+S.asr:'')); }
+    row('Struttura / danno',`${STYPE[t.stype]} · ${DMG[t.damage]}`); if((t.crollo&&t.crollo!=='nd')||(t.statica&&t.statica!=='nd')) row('Crollo / staticità',[t.crollo&&t.crollo!=='nd'?CROLLO[t.crollo]:'',t.statica&&t.statica!=='nd'?STATICA[t.statica]:''].filter(Boolean).join(' · ')); row('Lato 1 (fronte)','esposto a '+bearingName(g1.nx,g1.nz)+(S.asr?' · '+S.asr:'')+(S.sito&&S.sito.triage?' · triage '+S.sito.triage:'')+(S.fase?' · fase '+FASI[S.fase]:'')); }
   if(S.wx&&S.wx.cur){ const w=S.wx.cur; row('Meteo ('+new Date(S.wx.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+')',`Vento da ${card16(w.dir)} ${Math.round(w.ws)} km/h, raff. ${Math.round(w.wg)} · ${Math.round(w.t)}°C · ${wxText(w.code)}`); }
   // legenda settori + marcature conteggi
   y+=6; g.font='800 15px Inter'; g.fillStyle='#0f172a'; g.fillText('SETTORI '+floorLabel(S.floor),cx+12,y+10); y+=24;
-  QUADS.forEach((q,i)=>{ const s=sec(S.floor,q); const yy=y+i*30; g.fillStyle=ST[s.st].color; g.fillRect(cx+12,yy,22,22); g.fillStyle='#fff'; g.font='800 14px Inter'; g.textAlign='center'; g.fillText(q,cx+23,yy+12); g.textAlign='left';
+  quadsOf(target()).forEach((q,i)=>{ const s=sec(S.floor,q); const yy=y+i*30; g.fillStyle=ST[s.st].color; g.fillRect(cx+12,yy,22,22); g.fillStyle='#fff'; g.font='800 14px Inter'; g.textAlign='center'; g.fillText(q,cx+23,yy+12); g.textAlign='left';
     g.fillStyle='#0f172a'; g.font='600 15px Inter'; g.fillText(`${ST[s.st].full}${s.sq?' · '+s.sq:''}${s.note?' · '+s.note:''}`.slice(0,46),cx+44,yy+12); });
   y+=5*30+14; g.font='800 15px Inter'; g.fillStyle='#0f172a'; g.fillText('MARCATURE',cx+12,y); y+=22;
   const cnt={}; S.markers.forEach(m=>cnt[m.type]=(cnt[m.type]||0)+1);
-  Object.entries(MT).forEach(([k,m],i)=>{ const col=i%2, rr=Math.floor(i/2); const xx=cx+12+col*(cw/2-6), yy=y+rr*28; g.fillStyle=m.color; g.fillRect(xx,yy-10,30,20); g.fillStyle='#fff'; g.font='800 11px "JetBrains Mono"'; g.textAlign='center'; g.fillText(m.code,xx+15,yy+1); g.textAlign='left'; g.fillStyle='#0f172a'; g.font='600 14px Inter'; g.fillText(`${m.label.replace(/ \(.\)/,'')}: ${cnt[k]||0}`,xx+38,yy+1); });
+  Object.entries(MT).filter(([k])=>k!=='sym'&&(S.markers.some(x=>x.type===k)||(!S.markers.some(x=>x.type!=='sym'&&MT[x.type])&&['access','hazard','victimL','victimV','victimD','void','shore','cleared'].includes(k)))).forEach(([k,m],i)=>{ const col=i%2, rr=Math.floor(i/2); const xx=cx+12+col*(cw/2-6), yy=y+rr*28; g.fillStyle=m.color; g.fillRect(xx,yy-10,30,20); g.fillStyle='#fff'; g.font='800 11px "JetBrains Mono"'; g.textAlign='center'; g.fillText(m.code,xx+15,yy+1); g.textAlign='left'; g.fillStyle='#0f172a'; g.font='600 14px Inter'; g.fillText(`${m.label.replace(/ \(.\)/,'')}: ${cnt[k]||0}`,xx+38,yy+1); });
   // vista 3D in basso a destra
   y+=4*28+10; const h3=top+ph-y-12;
   if(renderer&&h3>160){ const w3=cw-24; snapshot3D(w3,h3,cv=>g.drawImage(cv,0,0,cv.width,cv.height,cx+12,y,w3,h3));
@@ -2412,7 +2490,7 @@ function _openReport(){
   let tav; try{ tav=buildTavola().canvas.toDataURL('image/png'); }catch(e){ const b=ui.base; ui.base='plastico'; tav=buildTavola().canvas.toDataURL('image/png'); ui.base=b; build3D(); }
   let img3=null; try{ img3=snapshot3D(1400,900); }catch(e){}
   const ll=toLatLng(t.c.x,t.c.z); const fls=floorsOf(t).slice().reverse();
-  const secRows=fls.map(f=>`<tr><td><b>${floorLong(f)}</b></td>${QUADS.map(q=>{const s=sec(f,q); return `<td style="background:${hexA(ST[s.st].color,0.18)}">${ST[s.st].full}${s.sq?'<br><b>'+esc(s.sq)+'</b>':''}${s.note?'<br><i>'+esc(s.note)+'</i>':''}</td>`;}).join('')}</tr>`).join('');
+  const QQ=quadsOf(t); const secRows=fls.map(f=>`<tr><td><b>${floorLong(f)}</b></td>${QQ.map(q=>{const s=sec(f,q); return `<td style="background:${hexA(ST[s.st].color,0.18)}">${ST[s.st].full}${s.sq?'<br><b>'+esc(s.sq)+'</b>':''}${s.note?'<br><i>'+esc(s.note)+'</i>':''}${ricTxt(s)?'<br><small>🔎 '+esc(ricTxt(s))+'</small>':''}</td>`;}).join('')}</tr>`).join('');
   const mRows=S.markers.slice().sort((a,b)=>b.floor-a.floor).map(m=>{const p=toLatLng(m.x,m.z); return `<tr><td>${m.type==='sym'?`<span style="display:inline-block;width:11mm;height:11mm;vertical-align:middle">${symSvg(m.sym,m.d)}</span><br>`:''}<b>${MT[m.type].code}${m.n}</b></td><td>${m.type==='sym'?esc(symName(m))+(symLabel(m)?' · <b>'+esc(symLabel(m))+'</b>':'')+(m.quad&&m.quad!=='—'?'<br>'+(m.quad==='esterno'?'esterno':'quadrante '+m.quad):''):MT[m.type].label}</td><td>${floorLong(m.floor)}</td><td>${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</td><td>${esc(m.note||'')}${m.foto?`<br><img src="${m.foto}" style="width:42mm;border:1px solid #999;margin-top:3px">`:''}</td><td>${new Date(m.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td></tr>`;}).join('')||'<tr><td colspan="6">Nessuna marcatura</td></tr>';
   const g1=quadGeom(t).sides[0];
   const lg=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 12px;background:linear-gradient(90deg,#a6101e,#7d0a16);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact"><img src="${logoSrc(1)}" style="height:52px;width:52px;border:0;margin:0"><img src="${logoSrc(2)}" style="height:52px;width:52px;border:0;margin:0"><div style="flex:1;margin-left:6px"><div style="font-size:15pt;font-weight:800;letter-spacing:.08em">VIGILI DEL FUOCO</div><div style="font-size:10pt;letter-spacing:.12em">USAR M SARDEGNA</div></div><div style="text-align:right"><div style="font-size:13pt;font-weight:800">USAR-TAC</div><div style="font-size:8.5pt">Report strutturale e settorializzazione</div></div></div>`;
@@ -2423,11 +2501,14 @@ function _openReport(){
     <tr><th>Coordinate</th><td>${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}</td><th>Catasto</th><td>${esc(S.cad.comune)} F.${esc(S.cad.foglio||'–')} P.${esc(S.cad.particella||'–')} Sub.${esc(S.cad.sub||'–')}</td></tr>
     <tr><th>Geometria</th><td>${Math.round(t.area)} m² · perim. ${Math.round(t.perim)} m · h ${bHeight(t).toFixed(1)} m</td><th>Piani</th><td>${t.levels} f.t. + ${t.basement||0} interrati${t.est?' (stimati)':''}</td></tr>
     <tr><th>Struttura</th><td>${STYPE[t.stype]}</td><th>Danno</th><td>${DMG[t.damage]}</td></tr>
+    <tr><th>Tipologia di crollo</th><td>${CROLLO[t.crollo||'nd']}</td><th>Staticità</th><td>${STATICA[t.statica||'nd']}</td></tr>
+    <tr><th>Sito operativo</th><td>${esc((S.sito&&S.sito.id)||'—')}${S.sito&&S.sito.triage?' · triage '+esc(TRIAGE_SITO[S.sito.triage]):''}</td><th>Fase</th><td>${esc(FASI[S.fase||'']||'—')}</td></tr>
     <tr><th>Lato 1</th><td>esposto a ${bearingName(g1.nx,g1.nz)}</td><th>ASR</th><td>${esc(S.asr||'—')}</td></tr>
+    ${S.zone&&S.zone.on?`<tr><th>Zone del sito</th><td colspan="3">${ZONE.map(([k],i)=>'zona '+k+' '+zoneM()[i]+' m').join(' · ')} dal muro dell'edificio</td></tr>`:''}
     ${wxr}<tr><th>Fonte dati</th><td colspan="3">${{osm:'OpenStreetMap (impronta reale)',demo:'DEMO — dati non reali',manual:'Sagoma disegnata dall\'operatore'}[t.src]}</td></tr></table>
     <h2>Tavola</h2><img src="${tav}"></div>
     <div class="pg"><h2>Vista 3D</h2>${img3?`<img src="${img3}" style="max-height:110mm;object-fit:contain">`:''}
-    <h2>Settori per piano (A–D orari dal lato 1, E centro)</h2><table><tr><th>Piano</th>${QUADS.map(q=>`<th>${q}</th>`).join('')}</tr>${secRows}</table>
+    <h2>Settori per piano (A–D in senso orario dal lato 1${QQ.length>4?', E area centrale: atrio, scale, ascensori':''})</h2><table><tr><th>Piano</th>${QQ.map(q=>`<th>${q}</th>`).join('')}</tr>${secRows}</table>
     <h2>Marcature</h2><table><tr><th>ID</th><th>Tipo</th><th>Piano</th><th>Coordinate</th><th>Nota</th><th>Ora</th></tr>${mRows}</table>
     ${(S.opLog||[]).length?`<h2>Registro uscite dall'area</h2><table><tr><th>Nome</th><th>Squadra</th><th>Entrato</th><th>Uscito</th><th>Minuti</th></tr>${S.opLog.map(l=>`<tr><td>${esc(l.nome)}</td><td>${esc(l.squadra)}</td><td>${new Date(l.tIn).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td><td>${new Date(l.tOut).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}${l.auto?' <small>(auto GPS)</small>':''}</td><td>${Math.round((new Date(l.tOut)-new Date(l.tIn))/60000)}</td></tr>`).join('')}</table>${S.opLog.some(l=>l.auto)?'<p style="font-size:9pt;color:#555">(auto GPS) = uscita registrata da sola: operatore fuori dal perimetro da più di 5 minuti secondo la posizione in tempo reale.</p>':''}`:''}
     ${(S.ops||[]).length?`<h2>Operatori in area</h2><table><tr><th>Nome</th><th>Squadra</th><th>Ruolo</th><th>Piano</th><th>Entrato</th><th>Minuti</th></tr>${S.ops.map(o=>`<tr><td><b>${esc(o.nome)}</b></td><td>${esc(o.squadra||'')}</td><td>${esc(o.ruolo||'')}</td><td>${floorLong(o.floor)}</td><td>${new Date(o.tIn||o.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</td><td>${minsIn(o)}</td></tr>`).join('')}</table>`:''}
@@ -2446,8 +2527,8 @@ function summaryText(){
   if(S.cad.foglio||S.cad.particella) L.push(`📑 Catasto: ${S.cad.comune} F.${S.cad.foglio} P.${S.cad.particella}${S.cad.sub?' Sub.'+S.cad.sub:''}`);
   if(t){ const g1=quadGeom(t).sides[0]; L.push(`🏢 ${t.levels} piani f.t. + ${t.basement||0} interrati · h ${bHeight(t).toFixed(1)} m · impronta ${Math.round(t.area)} m²${t.est?' (piani stimati)':''}`);
     if(t.parts&&t.parts.length) L.push(`   ↳ ${partsOf(t).map(p=>p.name+': '+partLabel(p)).join(' · ')}`);
-    L.push(`🧱 ${STYPE[t.stype]} · ${DMG[t.damage]}${S.asr?' · '+S.asr:''}`); L.push(`➊ Lato 1 (fronte) esposto a ${bearingName(g1.nx,g1.nz)}`);
-    const act=[]; floorsOf(t).slice().reverse().forEach(f=>QUADS.forEach(q=>{ const s=sec(f,q); if(s.st!=='todo') act.push(`${floorLabel(f)}-${q}: ${ST[s.st].full}${s.sq?' ('+s.sq+')':''}`); }));
+    L.push(`🧱 ${STYPE[t.stype]} · ${DMG[t.damage]}${t.crollo&&t.crollo!=='nd'?' · '+CROLLO[t.crollo]:''}${t.statica&&t.statica!=='nd'?' · '+STATICA[t.statica]:''}${S.asr?' · '+S.asr:''}`); if(sitoTxt()) L.push('🆔 '+sitoTxt()); L.push(`➊ Lato 1 (fronte) esposto a ${bearingName(g1.nx,g1.nz)}`);
+    const act=[]; floorsOf(t).slice().reverse().forEach(f=>quadsOf(t).forEach(q=>{ const s=sec(f,q); if(s.st!=='todo'||ricTxt(s)) act.push(`${floorLabel(f)}-${q}: ${ST[s.st].full}${s.sq?' ('+s.sq+')':''}${ricTxt(s)?' · ricerca: '+ricTxt(s):''}`); }));
     if(act.length){ L.push('▦ Settori:'); act.forEach(a=>L.push('  • '+a)); } }
   if(S.wx&&S.wx.cur){ const w=S.wx.cur; L.push(`🌬${S.wx.demo?' [DEMO]':''} Vento da ${card16(w.dir)} ${Math.round(w.ws)} km/h (raff. ${Math.round(w.wg)}) · ${Math.round(w.t)}°C · ${wxIcon(w.code,w.day??1)} ${wxText(w.code)}`); const up=upwindSide(); if(up) L.push(`   ↳ ${up}`); }
   const c=k=>S.markers.filter(m=>m.type===k).length;
@@ -2618,7 +2699,7 @@ function clearLogos(){ S_logos={l1:null,l2:null}; try{ localStorage.removeItem(L
    OPERATORI IN AREA (elenco locale con foto + posizione per piano)
    ===================================================================== */
 let roster=[]; const opImg=new Map();
-/* v4.6.6 · regole comuni ACCESSI v34: chiave = codice tessera VF; nomi confrontati senza maiuscole, accenti e spazi doppi; RQ non è un codice tessera */
+/* v4.7.0 · regole comuni ACCESSI v34: chiave = codice tessera VF; nomi confrontati senza maiuscole, accenti e spazi doppi; RQ non è un codice tessera */
 const normNome=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const isRQ=c=>/^RQ/i.test(String(c||'').trim());
 let ESCLUSI=new Set(); try{ ESCLUSI=new Set(JSON.parse(localStorage.getItem('usartac_v2_esclusi'))||[]); }catch(e){}
@@ -3053,8 +3134,8 @@ function visPickScn(){ if(LINK&&LINK.url) chooseFollow(); else toast('Collega pr
 const isVisURL=()=>QP.has('quadro')||QP.has('visore');
 function renderVis(){ const el=$('#visPanel'); if(!el||!VIS.on) return; const t=target(); const C=S.cad||{}; const eb=$('#exBanner'); if(eb) eb.classList.toggle('hidden',!S.esercitazione);
   const fl=t?floorsOf(t).slice().reverse():[];
-  const secRows=fl.map(f=>`<tr><th class="${f===S.floor?'cur':''}">${floorLabel(f)}</th>${QUADS.map(q=>{ const x=sec(f,q); return `<td><span class="vchip" style="background:${ST[x.st].color}" title="${ST[x.st].full}">${q}</span>${x.sq?`<small>${esc(x.sq)}</small>`:''}</td>`; }).join('')}</tr>`).join('');
-  const all=fl.length*5, done=fl.reduce((n,f)=>n+QUADS.filter(q=>sec(f,q).st==='clear').length,0);
+  const QV=quadsOf(t); const secRows=fl.map(f=>`<tr><th class="${f===S.floor?'cur':''}">${floorLabel(f)}</th>${QV.map(q=>{ const x=sec(f,q); return `<td><span class="vchip" style="background:${ST[x.st].color}" title="${ST[x.st].full}">${q}</span>${x.sq?`<small>${esc(x.sq)}</small>`:''}</td>`; }).join('')}</tr>`).join('');
+  const all=fl.length*QV.length, done=fl.reduce((n,f)=>n+QV.filter(q=>sec(f,q).st==='clear').length,0);
   const mk={}; S.markers.forEach(m=>mk[m.type]=(mk[m.type]||0)+1);
   const mkHtml=Object.keys(MT).filter(k=>mk[k]).map(k=>`<span class="vmk"><b style="background:${MT[k].color}">${MT[k].code}</b>${mk[k]}</span>`).join('')||'<span class="hint">nessuna</span>';
   const ops=(S.ops||[]).slice().sort((a,b)=>minsIn(b)-minsIn(a));
@@ -3062,7 +3143,7 @@ function renderVis(){ const el=$('#visPanel'); if(!el||!VIS.on) return; const t=
   const w=S.wx&&S.wx.cur;
   el.innerHTML=`<div class="vhead"><img src="${logoSrc(1)}" alt=""><img src="${logoSrc(2)}" alt=""><div><b>VIGILI DEL FUOCO</b><small>USAR M SARDEGNA</small><small class="vq">QUADRO OPERATIVO · USAR-TAC</small></div><div class="vclock" id="visClock">${new Date().toLocaleTimeString('it-IT')}</div></div>
     <div class="vbox"><div class="vev">${esc(S.meta.evento||'Intervento')}</div><div class="vsub">${esc(t?t.name:(S.label||''))}${C.foglio?' · F.'+esc(C.foglio)+' P.'+esc(C.particella||''):''}</div>
-      <div class="vsub">${S.meta.op?'Capo squadra: '+esc(S.meta.op)+' · ':''}${t?(t.levels+' piani'+(t.basement?' + '+t.basement+' int.':'')):''}${S.asr?' · ASR '+esc(String(S.asr)):''}</div></div>
+      <div class="vsub">${S.meta.op?'Capo squadra: '+esc(S.meta.op)+' · ':''}${t?(t.levels+' piani'+(t.basement?' + '+t.basement+' int.':'')):''}${S.asr?' · ASR '+esc(String(S.asr)):''}</div>${sitoTxt()?`<div class="vsub"><b>${esc(sitoTxt())}</b></div>`:''}${t&&t.statica&&t.statica!=='nd'&&t.statica!=='stab'?`<div class="vsub" style="color:#fbbf24">⚠ ${esc(STATICA[t.statica])}</div>`:''}</div>
     <div class="vbox vscn"><div class="vh">Scenario <span>${SHARE&&SHARE.mode==='follow'?(VIS.manual?'scelto a mano':'automatico'):'questo dispositivo'}</span></div>
       <div class="vsrc">${SHARE&&SHARE.mode==='follow'?`<b style="color:#4ade80">📡 trasmesso</b> · ${esc(SHARE.name)}<small>ultimo segnale ${SHARE.ts?minsAgo(SHARE.ts):'…'} · controllato ${SHARE.got?new Date(SHARE.got).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'…'}${SHARE.err?' · ⚠ '+esc(SHARE.err.slice(0,40)):''}</small>`:`<b style="color:#fbbf24">🖥 locale</b> · nessuno scenario trasmesso ${LINK&&LINK.url?'in questo momento':'(foglio non collegato)'}<small>si aggancia da solo quando il funzionario preme "📡 Trasmetti"</small>`}</div>
       <div class="vbtns"><button onclick="visChoose()">Scegli</button><button class="${VIS.manual?'':'on'}" onclick="visAutoOn()">Automatico</button><button onclick="visLocal()">Questo PC</button></div></div>
