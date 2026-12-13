@@ -341,7 +341,7 @@ input[type=range]{width:100%;accent-color:var(--amber)}
 .sarch{background:#0e1626;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sarch summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:8px}.sarch summary::-webkit-details-marker{display:none}
 .sarch .ar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}.sarch .ar div{flex:1;min-width:0}.sarch .ar small{display:block;color:var(--mute)}
 .sfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:12px}.sfoot .r{margin-left:auto}
-/* v4.6.5: schermata INIZIO in una sola pagina su PC e tablet (schermi bassi) */
+/* v4.6.6: schermata INIZIO in una sola pagina su PC e tablet (schermi bassi) */
 @media (min-width:821px) and (max-height:900px){
  .start .sh{padding:7px 18px} .start .sh img{width:34px;height:34px} .start .sh b{font-size:16px} .start .sh small{font-size:10.5px}
  .start .sb{padding:12px 20px 12px;gap:10px}
@@ -711,7 +711,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
         <p class="hint" style="margin-top:8px">Il lavoro si salva da solo su questo dispositivo. Esporta il file per passarlo a un altro tablet o all'UCL.</p>
       </div>
     </section>
-    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6.5</b></span><button onclick="openInfo()">Info</button></div>
+    <div class="credit"><span>Ideata e realizzata da <b>Alessio Corvino</b> · <b id="verLbl">v4.6.6</b></span><button onclick="openInfo()">Info</button></div>
   </aside>
 
   <!-- VIEWPORT -->
@@ -759,6 +759,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="ov mapctl hidden" id="mapCtl">
         <div class="seg"><button data-b="osm" class="on">Stradale</button><button data-b="sat">Satellite</button></div>
         <button class="ibtn" id="bCat" onclick="toggleCatasto()" title="Mostra i confini catastali (più lento)"><i data-lucide="landmark"></i>Catasto</button>
+        <button class="ibtn" id="bPun" onclick="togglePuntelli()" title="Puntellamenti inviati dall'app USAR-SHORE (sola lettura)"><i data-lucide="construction"></i>Puntelli</button>
       </div>
       <div class="ov mapnote hidden" id="meteoNote">Il widget Windy non si apre in questa anteprima. Funziona nella versione installata · <a id="meteoNoteLnk" target="_blank" rel="noopener" style="color:#ffc35c">apri Windy</a></div>
       <div class="ov mapnote hidden" id="mapNote">Le mappe non si caricano in questa anteprima (rete bloccata). Funzionano nella versione installata.</div>
@@ -796,7 +797,7 @@ body.vis-ui #visCtl{opacity:1;pointer-events:auto}
       <div class="gdots" id="gDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="gkeys"><button onclick="gKey('1')">1</button><button onclick="gKey('2')">2</button><button onclick="gKey('3')">3</button><button onclick="gKey('4')">4</button><button onclick="gKey('5')">5</button><button onclick="gKey('6')">6</button><button onclick="gKey('7')">7</button><button onclick="gKey('8')">8</button><button onclick="gKey('9')">9</button><button onclick="gKey('C')" style="font-size:14px">CANC</button><button onclick="gKey('0')">0</button><button onclick="gKey('B')" style="font-size:18px">⌫</button></div>
       <label class="hint row" style="justify-content:center;gap:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="gRem" checked> Ricorda questo dispositivo</label>
-      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6.5</p>
+      <p class="hint" style="margin-top:12px;font-size:10px">Ideata e realizzata da Alessio Corvino · v4.6.6</p>
     </div>
   </div>
 </div>
@@ -849,7 +850,7 @@ const TOOLS = [
 ];
 const SHORT = {sym:'Simboli',select:'Seleziona',side1:'Lato 1',oper:'Operat.',access:'Accesso',hazard:'Pericolo',victimL:'Viva',victimV:'Potenz.',victimD:'Deced.',void:'Vuoto',shore:'Puntell.',cleared:'Bonif.',wall:'Muro',wing:'Ala',footprint:'Sagoma',measure:'Misura',erase:'Gomma',undo:'Annulla'};
 const PLAN_ONLY = ['wall','footprint','measure','erase','ovmove','ovpt','split','wing'];
-const APP_VER = '4.6.5 · 11/12/2026'; const APP_V='v4.6.5';
+const APP_VER = '4.6.6 · 13/12/2026'; const APP_V='v4.6.6';
 const HINTS = {
   select:'Clic su un edificio = OBIETTIVO · doppio clic = centra lì · trascina = ruota (✋ Sposta per spostare) · rotella/pizzico = zoom',
   wall:'Trascina per tracciare un muro sul piano attivo · si aggancia a spigoli e muri esistenti',
@@ -2288,7 +2289,7 @@ function initMap(){
   mapL.cat=L.tileLayer.wms('https://wms.cartografia.agenziaentrate.gov.it/inspire/wms/ows01.php',{layers:'CP.CadastralParcel,fabbricati,vestizioni',format:'image/png',transparent:true,version:'1.3.0',crs:L.CRS.EPSG4326,maxZoom:21,minZoom:15,opacity:0.95,attribution:'Catasto © Agenzia Entrate'});
   [mapL.osm,mapL.sat].forEach(l=>{ l.on('tileerror',()=>{tileErr++; checkTiles();}); l.on('tileload',()=>{tileOk++;}); });
   mapL.osm.addTo(map); if(catOn) mapL.cat.addTo(map);
-  mapGroup=L.layerGroup().addTo(map);
+  mapGroup=L.layerGroup().addTo(map); punGroup=L.layerGroup().addTo(map); if(PUN.on){ $('#bPun').classList.add('on'); punCarica(); }
   map.on('zoomend viewreset',mapLayersPos); map.on('zoomend',()=>{ if(ui.view==='map') updateMap(false); }); setTimeout(mapLayersSync,50);
   map.on('click',e=>{ mapPickLL=e.latlng; $('#mapPick').classList.remove('hidden'); $('#mapPickTxt').textContent=`${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
     if(catOn) cadQuery(e.latlng.lat,e.latlng.lng).then(c=>{ if(mapPickLL===e.latlng) $('#mapPickTxt').textContent+=` · F.${c.foglio} P.${c.particella}`; }).catch(()=>{});
@@ -2314,6 +2315,31 @@ function mapMarkers(ll){ if(!mapGroup||!window.L) return; ll=ll||(p=>{const q=to
     else { const M=MT[m.type]; if(!M) return; w=44; h=22; html=`<div class="mmk" style="opacity:${op}"><span class="mc" style="background:${M.color}">${M.code}${m.n}</span></div>`; }
     L.marker(ll(m),{icon:L.divIcon({className:'mmkw',html,iconSize:[w,h],iconAnchor:[w/2,m.type==='sym'?sz/2:11]}),title:`${m.type==='sym'?symName(m):MT[m.type].label} · ${floorLabel(m.floor)}`,zIndexOffset:m.floor===S.floor?500:0})
       .on('click',()=>m.type==='sym'?symCard(m.id):markerCard(m.id)).addTo(mapGroup); }); }
+/* ---------- STRATO PUNTELLI (da USAR-SHORE, sola lettura) ---------- */
+let punGroup=null; const PUN={on:false,list:[],t:null,at:0}; try{ PUN.on=localStorage.getItem(LS_KEY+'_pun')==='1'; }catch(e){}
+const punSi=v=>v===true||/^(true|si|sì|1|x|vero)$/i.test(String(v==null?'':v).trim());
+const punTxt=v=>String(v==null?'':v).replace(/^'/,'');
+function punData(v){ if(!v) return ''; const d=new Date(v); return isNaN(d)?punTxt(v):d.toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+function punStato(p){ return punSi(p.smontato)?{c:'#94a3b8',t:'Smontato'}:punSi(p.daControllare)?{c:'#ef4444',t:'Da controllare'}:{c:'#22c55e',t:'Controllato'}; }
+function punIcona(col){ return `<svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="15" fill="#0b1220" stroke="${col}" stroke-width="2.5"/><path d="M9 25 L22 8" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M6 26h10M18 7h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`; }
+function togglePuntelli(){ if(!LINK||!LINK.url){ toast('Per i puntelli serve il collegamento al foglio USAR-TAC (4 · REPORT)'); return; }
+  PUN.on=!PUN.on; try{ localStorage.setItem(LS_KEY+'_pun',PUN.on?'1':'0'); }catch(e){} $('#bPun').classList.toggle('on',PUN.on);
+  if(PUN.on) punCarica(true); else { clearTimeout(PUN.t); if(punGroup) punGroup.clearLayers(); } }
+async function punCarica(avvisa){ clearTimeout(PUN.t); if(!PUN.on) return;
+  try{ const j=await api('puntelli',{},null,30000); if(!j.ok) throw new Error(j.err||'errore'); PUN.list=j.list||[]; PUN.at=Date.now(); punDisegna();
+    if(avvisa) toast(PUN.list.length?'Puntelli: '+PUN.list.length+' sul foglio':'Nessun puntellamento ancora inviato da USAR-SHORE');
+  }catch(e){ if(avvisa) toast('Puntelli non letti: '+e.message); }
+  PUN.t=setTimeout(()=>punCarica(false),60000); }   // si aggiorna da solo ogni minuto
+function punDisegna(){ if(!punGroup||!window.L) return; punGroup.clearLayers(); if(!PUN.on) return;
+  PUN.list.forEach((p,i)=>{ const la=Number(p.lat), lo=Number(p.lon); if(!isFinite(la)||!isFinite(lo)||(!la&&!lo)) return; const st=punStato(p);
+    L.marker([la,lo],{icon:L.divIcon({className:'mmkw',html:punIcona(st.c),iconSize:[30,30],iconAnchor:[15,15]}),title:`Puntello · ${punTxt(p.tipo)||''} · ${st.t}`,zIndexOffset:300})
+      .on('click',()=>punScheda(i)).addTo(punGroup); }); }
+function punScheda(i){ const p=PUN.list[i]; if(!p) return; const st=punStato(p);
+  const r=(k,v)=>v===''||v==null?'':`<tr><td style="color:var(--mute);padding:3px 10px 3px 0;white-space:nowrap">${k}</td><td style="padding:3px 0"><b>${esc(String(v))}</b></td></tr>`;
+  openModal('Puntello · '+(punTxt(p.tipo)||'—'),`<div style="display:inline-block;padding:3px 10px;border-radius:99px;background:${st.c}22;color:${st.c};font-weight:800;margin-bottom:8px">● ${st.t}</div>
+    <table style="font-size:14px;border-collapse:collapse">${r('Tipo',punTxt(p.tipo))}${r('Sistema',punTxt(p.sistema))}${r('Struttura',punTxt(p.struttura))}${r('Lato',punTxt(p.lato))}${r('Piano',punTxt(p.piano))}${r('Punto',punTxt(p.punto))}${r('Montato',punData(p.montato))}${r('Ultimo controllo',punData(p.ultimoControllo))}${r('Esito',punTxt(p.esito))}${r('Smontato',punSi(p.smontato)?'sì':'')}</table>
+    ${p.riepilogo?`<div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--panel2,#1b2538);white-space:pre-wrap;font-size:13.5px">${esc(punTxt(p.riepilogo))}</div>`:''}
+    <p style="font-size:12px;color:var(--mute);margin-top:10px">Dati inviati dall'app USAR-SHORE · sola lettura${p.aggiornato?' · aggiornato '+esc(punData(p.aggiornato)):''}</p>`); }
 function mapPan(dx,dy){ if(map) map.panBy([dx*180,dy*180]); }
 function mapCenter(){ if(!map) return; const t=target(); if(t) updateMap(true); else map.setView([S.center.lat,S.center.lng],18); }
 function mapFitZone(){ if(!map) return; const d=S.radius/111320, e=S.radius/(111320*Math.cos(S.center.lat*Math.PI/180)); map.fitBounds([[S.center.lat-d,S.center.lng-e],[S.center.lat+d,S.center.lng+e]]); }
@@ -2592,7 +2618,7 @@ function clearLogos(){ S_logos={l1:null,l2:null}; try{ localStorage.removeItem(L
    OPERATORI IN AREA (elenco locale con foto + posizione per piano)
    ===================================================================== */
 let roster=[]; const opImg=new Map();
-/* v4.6.5 · regole comuni ACCESSI v34: chiave = codice tessera VF; nomi confrontati senza maiuscole, accenti e spazi doppi; RQ non è un codice tessera */
+/* v4.6.6 · regole comuni ACCESSI v34: chiave = codice tessera VF; nomi confrontati senza maiuscole, accenti e spazi doppi; RQ non è un codice tessera */
 const normNome=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const isRQ=c=>/^RQ/i.test(String(c||'').trim());
 let ESCLUSI=new Set(); try{ ESCLUSI=new Set(JSON.parse(localStorage.getItem('usartac_v2_esclusi'))||[]); }catch(e){}
